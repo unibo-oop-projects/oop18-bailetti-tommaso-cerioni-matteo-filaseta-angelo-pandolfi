@@ -182,5 +182,8 @@ gradle-app.setting
 ### Gradle Patch ###
 **/build/
 
+### Custom Rules ###
+.pmd
+.checkstyle
 
 # End of https://www.gitignore.io/api/osx,java,linux,gradle,windows,eclipse
