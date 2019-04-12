@@ -1,11 +1,11 @@
 package it.unibo.modularcheckers.engine;
 
-import java.util.List;
+import java.util.Set;
 import java.util.Optional;
 
 /**Engine is an Interface that model a sort of "referee" for every game played.
  * The rule-set is chosen based on the game, and any move can be executed only if the Engine
- * decide it is legal
+ * decide it is legal.
  */
 public interface Engine {
 
@@ -13,7 +13,7 @@ public interface Engine {
      * @param coordinate The coordinate of the chosen piece.
      * @return A list containing all the possible moves doable by the selected piece.
      */
-    List<Move> getAvailableMoves(Coordinate coordinate);
+    Set<Move> getAvailableMoves(Coordinate coordinate);
 
     /** This method is called to know who's turn is it.
      * @return The Color that has to do the move in the turn in which this method is called.
