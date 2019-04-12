@@ -2,6 +2,10 @@ package it.unibo.modularcheckers.engine;
 
 import java.util.Set;
 import java.util.Optional;
+import it.unibo.modularcheckers.model.Coordinate;
+import it.unibo.modularcheckers.model.Color;
+import it.unibo.modularcheckers.model.Move;
+import it.unibo.modularcheckers.model.Player;
 
 /**Engine is an Interface that model a sort of "referee" for every game played.
  * The rule-set is chosen based on the game, and any move can be executed only if the Engine
@@ -22,10 +26,9 @@ public interface Engine {
 
     /** After the method {@link #getAvailableMoves(Coordinate) getAvailableMoves} is called,
      * a piece can do one of the moves returned by it. If the move is legal, this method can do it.
-     * @param coordinate The coordinate of the piece to move.
      * @param move The move that has to be done.
      */
-    void makeMove(Coordinate coordinate, Move move);
+    void makeMove(Move move);
 
     /** Start the game.
      */
