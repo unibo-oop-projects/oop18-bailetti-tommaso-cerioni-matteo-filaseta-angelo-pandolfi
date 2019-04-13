@@ -28,4 +28,38 @@ public abstract class AbstractPlayer implements Player {
      */
     public abstract Move chooseMove(Set<Move> possibleMoves);
 
+    /**{@inheritDoc}
+     */
+    @Override
+    public final int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + ((playerName == null) ? 0 : playerName.hashCode());
+        return result;
+    }
+
+    /**{@inheritDoc}
+     */
+    @Override
+    public final boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final AbstractPlayer other = (AbstractPlayer) obj;
+        if (playerName == null) {
+            if (other.playerName != null) {
+                return false;
+            }
+        } else if (!playerName.equals(other.playerName)) {
+            return false;
+        }
+        return true;
+    }
+
 }
