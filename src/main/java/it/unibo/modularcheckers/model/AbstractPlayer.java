@@ -18,7 +18,7 @@ public abstract class AbstractPlayer implements Player {
     /** Get the Player name.
      * @return the Player name. 
      */
-    public final String getPlayerName() {
+    public final String getName() {
         return playerName;
     }
 
