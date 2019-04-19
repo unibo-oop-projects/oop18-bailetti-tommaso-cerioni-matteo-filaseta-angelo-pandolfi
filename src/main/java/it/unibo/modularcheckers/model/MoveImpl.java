@@ -15,17 +15,22 @@ public class MoveImpl implements Move {
      * @param steps sorted list of steps
      */
     public MoveImpl(final List<Coordinate> steps) {
+        if (steps == null) {
+            throw new NullPointerException("the steps cannot be null");
+        }
+        if (steps.size() <= 1) {
+            throw new IllegalArgumentException("the move must have at least 2 steps");
+        }
         this.steps = Collections.unmodifiableList(steps);
     }
 
-    
     /**
      * MoveImpl constructor.
      * @param steps sorted array of steps.
      */
     public MoveImpl(final Coordinate... steps) {
         this(Arrays.asList(steps));
-    }    
+    }
 
     /**
      * {@inheritDoc}
