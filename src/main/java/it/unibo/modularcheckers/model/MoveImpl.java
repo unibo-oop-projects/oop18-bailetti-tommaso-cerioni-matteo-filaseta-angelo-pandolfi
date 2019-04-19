@@ -12,18 +12,27 @@ public class MoveImpl implements Move {
 
     /**
      * MoveImpl constructor.
-     * @param steps ordered array of steps.
+     * @param steps sorted list of steps
+     */
+    public MoveImpl(final List<Coordinate> steps) {
+        this.steps = Collections.unmodifiableList(steps);
+    }
+
+    
+    /**
+     * MoveImpl constructor.
+     * @param steps sorted array of steps.
      */
     public MoveImpl(final Coordinate... steps) {
-        this.steps = Arrays.asList(steps);
-    }
+        this(Arrays.asList(steps));
+    }    
 
     /**
      * {@inheritDoc}
      */
     @Override
     public List<Coordinate> getSteps() {
-        return Collections.unmodifiableList(this.steps);
+        return this.steps;
     }
 
     /**
