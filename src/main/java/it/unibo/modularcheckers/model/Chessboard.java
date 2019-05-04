@@ -1,5 +1,7 @@
 package it.unibo.modularcheckers.model;
 
+import java.util.Map;
+
 /**
  *  Interface for the Chessboard class.
  */
@@ -18,5 +20,11 @@ public interface Chessboard {
       * @return a pair with the x and y components of the chessboard size.
       */
      Pair<Integer, Integer> getSize();
+     
+     /**
+      * Get all the blocks of a chessboard.
+      * @return the unmodifiable map of the blocks.
+      */
+     Map<Coordinate, Block> getBlocks();
    
 }
