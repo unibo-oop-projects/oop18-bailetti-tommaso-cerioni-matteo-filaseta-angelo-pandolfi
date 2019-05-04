@@ -13,11 +13,9 @@ public class MoveImpl implements Move {
     /**
      * MoveImpl constructor.
      * @param steps sorted list of steps
+     * @throws IllegalArgumentException steps size must have at least 2 steps
      */
     public MoveImpl(final List<Coordinate> steps) {
-        if (steps == null) {
-            throw new NullPointerException("the steps cannot be null");
-        }
         if (steps.size() <= 1) {
             throw new IllegalArgumentException("the move must have at least 2 steps");
         }
