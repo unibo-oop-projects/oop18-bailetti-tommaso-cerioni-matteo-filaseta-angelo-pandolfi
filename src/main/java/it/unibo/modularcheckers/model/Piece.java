@@ -15,5 +15,5 @@ public interface Piece {
      * Get the color of the piece.
      * @return color of the piece.
      */
-    PieceType getColor();
+    Color getColor();
 }
