@@ -1,7 +1,6 @@
 package it.unibo.modularcheckers.engine;
 
 import java.util.Set;
-import java.util.Optional;
 import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.Color;
 import it.unibo.modularcheckers.model.Move;
@@ -22,7 +21,7 @@ public interface Engine {
     /** This method is called to know who's turn is it.
      * @return The Color that has to do the move in the turn in which this method is called.
      */
-    Color getTurno();
+    Color getActualTurn();
 
     /** After the method {@link #getAvailableMoves(Coordinate) getAvailableMoves} is called,
      * a piece can do one of the moves returned by it. If the move is legal, this method can do it.
@@ -30,18 +29,14 @@ public interface Engine {
      */
     void makeMove(Move move);
 
-    /** Start the game.
-     */
-    void start();
-
     /** Undo the last move done. This is useful if a Player committed an error or just for practice.
      */
     void undoMove();
 
-    /** Check if a player won the game, turn by turn.
-     * @return An Optional<Empty> if there's no winner yet and an Optional<Player> instance if
-     * a player matches the win condition. Note that the win condition is different in every game.
+    /** Check if the game ended, turn by turn.
+     * @return An Empty Set if there's no winner yet, a set with only one Player if someone won, 
+     * or a Set with more Players if there was a Tie. 
      */
-    Optional<Player> winCondition();
+    Set<Player> winCondition();
 
 }
