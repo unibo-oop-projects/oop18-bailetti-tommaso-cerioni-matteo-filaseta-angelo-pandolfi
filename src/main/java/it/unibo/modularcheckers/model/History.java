@@ -16,8 +16,26 @@ public class History {
      * Constructs an empty list of Moves.
      */
     public History() {
-        this.actions = new ArrayList<Move>();
+        this.actions = new ArrayList<>();
         this.currentMove = 0;
+    }
+
+    /**
+     * Returns the iterator for the moves list.
+     *
+     * @return Iterator of the list
+     */
+    public Iterator<Move> getIterator() {
+        return this.actions.iterator();
+    }
+
+    /**
+     * Returns the last move in the List.
+     *
+     * @return last element of the List
+     */
+    public Move getLastMove() {
+        return getMove(this.currentMove);
     }
 
     /**
@@ -31,15 +49,6 @@ public class History {
     }
 
     /**
-     * Returns the last move in the List.
-     *
-     * @return last element of the List
-     */
-    public Move getLastMove() {
-        return getMove(this.currentMove);
-    }
-
-    /**
      * Sets the next move to the bottom of the List.
      *
      * @param move the move to be added to bottom
@@ -47,15 +56,6 @@ public class History {
     public void setMove(final Move move) {
         this.actions.add(move);
         this.currentMove++;
-    }
-
-    /**
-     * Returns the iterator for the moves list.
-     *
-     * @return Iterator of the list
-     */
-    public Iterator<Move> getIterator() {
-        return this.actions.iterator();
     }
 
     /**
@@ -67,5 +67,16 @@ public class History {
     public void setMove(final Move move, final int index) {
         this.actions.subList(index, this.currentMove).clear();
         setMove(move);
+    }
+
+    /**
+     * Deletes from list and returns the last move removed.
+     *
+     * @return the last move that has been removed
+     */
+    public Move undoLastMove() {
+        final Move m = new MoveImpl(this.actions.remove(this.actions.size() - 1).getSteps());
+        this.currentMove--;
+        return m;
     }
 }
