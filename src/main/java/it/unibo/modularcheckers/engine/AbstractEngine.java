@@ -14,6 +14,7 @@ import it.unibo.modularcheckers.model.Color;
 import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.History;
 import it.unibo.modularcheckers.model.Move;
+import it.unibo.modularcheckers.model.MoveImpl;
 import it.unibo.modularcheckers.model.Piece;
 import it.unibo.modularcheckers.model.Player;
 
@@ -79,7 +80,15 @@ public abstract class AbstractEngine implements Engine {
 
     @Override
     public final void undoMove() {
-        //TODO
+        final List<Coordinate> moveCoord = this.history.undoLastMove().getSteps();
+        final Coordinate lastCoordinate = moveCoord.remove(moveCoord.size() - 1);
+        final Piece pieceToMove = this.logicBoard.getBlock(lastCoordinate).getPiece().get();
+        this.logicBoard.getBlock(moveCoord.get(moveCoord.size() - 1)).setPiece(pieceToMove);
+        //TODO revive dead pieces
+        if (moveCoord.size() >= 2) { //if there were more than 2 coordinate in the move
+            this.history.setMove(new MoveImpl(moveCoord));
+        }
+        IntStream.range(0, players.size() - 1).boxed().forEach(p -> turns.next()); //reset turn
     }
 
     @Override
