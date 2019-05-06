@@ -5,7 +5,6 @@ import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.fail;
 
 import java.util.Arrays;
-import java.util.Collections;
 
 import org.junit.Test;
 
@@ -60,22 +59,17 @@ public class MoveClassTest {
      */
     @Test
     public void testEquals() {
-        final Move m0 = new MoveImpl(Collections.emptyList());
+        final Move m0 = new MoveImpl(Arrays.asList(new Coordinate(6, 1), new Coordinate(5, 2)));
         final Move m1 = new MoveImpl(Arrays.asList(new Coordinate(6, 1), new Coordinate(5, 2)));
-        final Move m2 = new MoveImpl(Arrays.asList(new Coordinate(6, 1), new Coordinate(5, 2)));
-        final Move m3 = new MoveImpl(Arrays.asList(new Coordinate(6, 1), new Coordinate(5, 3)));
-        final Move m4 = new MoveImpl(Arrays.asList(new Coordinate(6, 1), 
+        final Move m2 = new MoveImpl(Arrays.asList(new Coordinate(6, 1), new Coordinate(5, 3)));
+        final Move m3 = new MoveImpl(Arrays.asList(new Coordinate(6, 1), 
                                     new Coordinate(5, 2), new Coordinate(4, 3)));
-        assertNotEquals(m0, m1);
+        assertEquals("M0 must be equals to M1", m0, m1);
         assertNotEquals(m0, m2);
         assertNotEquals(m0, m3);
-        assertNotEquals(m0, m4);
-        assertEquals("M1 must be equals to M2", m1, m2);
         assertNotEquals(m1, m3);
-        assertNotEquals(m1, m4);
         assertNotEquals(m2, m3);
-        assertNotEquals(m2, m4);
-        assertNotEquals(m3, m4);
+
     }
     //CHECKSTYLE: MagicNumber ON
 }
