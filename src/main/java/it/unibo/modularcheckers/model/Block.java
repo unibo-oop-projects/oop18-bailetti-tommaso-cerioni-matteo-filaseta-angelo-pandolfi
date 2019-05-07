@@ -27,5 +27,5 @@ public interface Block {
      * Check if the block contains a piece.
      * @return true if the piece exists.
      */
-    Boolean pieceExists();
+    boolean pieceExists();
 }

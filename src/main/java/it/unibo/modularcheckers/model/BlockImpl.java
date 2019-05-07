@@ -46,7 +46,7 @@ public class BlockImpl implements Block {
      * @return true if piece exists.
      */
     @Override
-    public Boolean pieceExists() {
+    public boolean pieceExists() {
         return this.piece.isPresent();
     }
 }
