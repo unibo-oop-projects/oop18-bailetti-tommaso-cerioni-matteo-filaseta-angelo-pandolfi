@@ -22,9 +22,13 @@ public interface Chessboard {
      Pair<Integer, Integer> getSize();
 
      /**
-      * Get all the blocks of a chessboard.
+      * Get all the blocks of the chessboard.
       * @return the unmodifiable map of the blocks.
       */
      Map<Coordinate, Block> getBlocks();
 
+     /**
+      * Remove all the pieces of the chessboard.
+      */
+     void reset();
 }
