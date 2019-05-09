@@ -10,14 +10,6 @@ public class BlockImpl implements Block {
     private Optional<Piece> piece = Optional.empty();
 
     /**
-     * BlockImpl Constructor with piece parameter.
-     * @param piece the initial piece. 
-     */
-    public BlockImpl(final Piece piece) {
-        this.setPiece(piece);
-    }
-
-    /**
      * return the Optional of the piece over the block.
      */
     @Override
