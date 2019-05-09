@@ -28,8 +28,6 @@ public abstract class AbstractEngine implements Engine {
     private final History history;
     /** Every color is associated to a Player. */
     private final Map<Color, Player> players;
-    /** Pieces that are on board for each player. */
-    private final Map<Color, List<Piece>> piecesOnBoard;
     /** Pieces that are NOT on board for each player. */
     private final Map<Color, List<Piece>> piecesRemoved;
     /** The turns sequence. */
@@ -55,9 +53,6 @@ public abstract class AbstractEngine implements Engine {
         this.history = new History();
         this.players = IntStream.range(0, colorList.size()).boxed().
                 collect(Collectors.toMap(i -> colorList.get(i), i -> playerList.get(i)));
-        this.piecesOnBoard = colorList.stream().collect(Collectors.toMap(c -> c, c -> Collections.emptyList()));
-        logicBoard.getBlocks().values().stream().filter(b -> b.getPiece().
-                   isPresent()).map(b -> b.getPiece().get()).forEach(p -> piecesOnBoard.get(p.getColor()).add(p));
         this.piecesRemoved = colorList.stream().collect(Collectors.toMap(c -> c, c -> Collections.emptyList()));
         this.turns = Stream.generate(colorList::stream).flatMap(c -> c).iterator();
         this.actualTurn = turns.next();
@@ -121,6 +116,10 @@ public abstract class AbstractEngine implements Engine {
      * @return the piecesOnBoard
      */
     protected Map<Color, List<Piece>> getPiecesOnBoard() {
+        Map<Color, List<Piece>> piecesOnBoard;
+        piecesOnBoard = getPlayers().keySet().stream().collect(Collectors.toMap(c -> c, c -> Collections.emptyList()));
+        logicBoard.getBlocks().values().stream().filter(b -> b.getPiece().
+                   isPresent()).map(b -> b.getPiece().get()).forEach(p -> piecesOnBoard.get(p.getColor()).add(p));
         return piecesOnBoard;
     }
 
