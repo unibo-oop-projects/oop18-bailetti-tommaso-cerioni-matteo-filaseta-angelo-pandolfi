@@ -38,5 +38,9 @@ public interface Engine {
      * or a Set with more Players if there was a Tie. 
      */
     Set<Player> winCondition();
+    
+    /** Removes all the pieces of the player that decide to surrender.
+     */
+    void surrender();
 
 }

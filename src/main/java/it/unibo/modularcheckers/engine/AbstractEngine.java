@@ -65,7 +65,7 @@ public abstract class AbstractEngine implements Engine {
 
     @Override
     public final void makeMove(final Move move) {
-        //TODO
+
     }
 
     /** Additional controls based on the game. Called at the end of every Move made.
@@ -89,6 +89,13 @@ public abstract class AbstractEngine implements Engine {
     @Override
     public abstract Set<Player> winCondition();
 
+    @Override
+    public final void surrender() {
+        getLogicBoard().getBlocks().keySet().stream().
+            filter(k -> getLogicBoard().getBlock(k).getPiece().isPresent()).
+            filter(k -> getLogicBoard().getBlock(k).getPiece().get().getColor().equals(getActualTurn())).
+            forEach(k -> getLogicBoard().getBlock(k).removePiece());
+    }
     // GETTERS AND SETTERS METHOD
 
     /**
