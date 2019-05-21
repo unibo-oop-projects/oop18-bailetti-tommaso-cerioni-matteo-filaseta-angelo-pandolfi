@@ -11,10 +11,7 @@ import java.util.stream.Stream;
 
 import it.unibo.modularcheckers.model.Chessboard;
 import it.unibo.modularcheckers.model.Color;
-import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.History;
-import it.unibo.modularcheckers.model.Move;
-import it.unibo.modularcheckers.model.MoveImpl;
 import it.unibo.modularcheckers.model.Piece;
 import it.unibo.modularcheckers.model.Player;
 
@@ -56,38 +53,14 @@ public abstract class AbstractEngine implements Engine {
         this.piecesRemoved = colorList.stream().collect(Collectors.toMap(c -> c, c -> Collections.emptyList()));
         this.turns = Stream.generate(colorList::stream).flatMap(c -> c).iterator();
         this.actualTurn = turns.next();
-        this.setStatus(GameStatus.IN_PROGRESS);
+        this.setStatus(GameStatus.NOT_IN_PROGRESS);
         this.winners = Collections.emptySet();
     }
 
     @Override
-    public abstract Set<Move> getAvailableMoves(Coordinate coordinate);
-
-    @Override
-    public final void makeMove(final Move move) {
-
+    public void start() {
+        // TODO Auto-generated method stub
     }
-
-    /** Additional controls based on the game. Called at the end of every Move made.
-     * @param condition to check a certain situation, for example if a piece is eaten
-     */
-    protected abstract void afterMove(boolean condition);
-
-    @Override
-    public final void undoMove() {
-        final List<Coordinate> moveCoord = this.history.undoLastMove().getSteps();
-        final Coordinate lastCoordinate = moveCoord.remove(moveCoord.size() - 1);
-        final Piece pieceToMove = this.logicBoard.getBlock(lastCoordinate).getPiece().get();
-        this.logicBoard.getBlock(moveCoord.get(moveCoord.size() - 1)).setPiece(pieceToMove);
-        //TODO revive dead pieces
-        if (moveCoord.size() >= 2) { //if there were more than 2 coordinate in the move
-            this.history.setMove(new MoveImpl(moveCoord));
-        }
-        IntStream.range(0, players.size() - 1).boxed().forEach(p -> turns.next()); //reset turn
-    }
-
-    @Override
-    public abstract Set<Player> winCondition();
 
     @Override
     public final void surrender() {
@@ -96,7 +69,22 @@ public abstract class AbstractEngine implements Engine {
             filter(k -> getLogicBoard().getBlock(k).getPiece().get().getColor().equals(getActualTurn())).
             forEach(k -> getLogicBoard().getBlock(k).removePiece());
     }
-    // GETTERS AND SETTERS METHOD
+
+    /** Additional controls based on the game. Called at the end of every Move made.
+     * @param condition to check a certain situation, for example if a piece is eaten
+     */
+    protected abstract void afterMove(boolean condition);
+
+    /** 
+     * Check if the game ended, turn by turn, using the strategy pattern.
+     * @return An Empty Set if there's no winner yet, a set with only one Player if someone won, 
+     * or a Set with more Players if there was a Tie. 
+     */
+    protected abstract Set<Player> winCondition();
+
+    /*
+    /GETTERS AND SETTERS METHOD
+   */
 
     /**
      * @return the logicBoard

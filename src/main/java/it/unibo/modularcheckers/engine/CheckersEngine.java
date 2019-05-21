@@ -7,18 +7,16 @@ import java.util.stream.Collectors;
 
 import it.unibo.modularcheckers.model.Chessboard;
 import it.unibo.modularcheckers.model.Color;
-import it.unibo.modularcheckers.model.Coordinate;
-import it.unibo.modularcheckers.model.Move;
 import it.unibo.modularcheckers.model.Player;
 
-/** The Engine designated to play the game "Checkers".
- *
+/** 
+ * The Engine designated to play the game "Checkers".
  */
 public class CheckersEngine extends AbstractEngine {
 
     /** Counts the moves that any Color do without eating something, for tie condition. */
     private final Map<Color, Integer> movesCounter;
-    /** Max Number of moves doable before a Tie condition. */
+    /** Max Number of moves before a Tie condition. */
     private static final int MOVES_BEFORE_TIE = 40;
 
     /**
@@ -34,19 +32,11 @@ public class CheckersEngine extends AbstractEngine {
     }
 
     @Override
-    /** Logic for the game Checkers.
-     */
-    public Set<Move> getAvailableMoves(final Coordinate coordinate) {
-        // TODO 
-        return null;
-    }
-
-    @Override
 
     /* A winner is declared if only a color have any piece left on the board.
      * @see it.unibo.modularcheckers.engine.AbstractEngine#winCondition()
      */ 
-    public Set<Player> winCondition() {
+    protected Set<Player> winCondition() {
         if (getPiecesOnBoard().values().stream().filter(l -> !l.isEmpty()).count() == 1) {
             setStatus(GameStatus.PLAYER_WON);
             final Color winnerColor = getPiecesOnBoard().keySet().stream().
