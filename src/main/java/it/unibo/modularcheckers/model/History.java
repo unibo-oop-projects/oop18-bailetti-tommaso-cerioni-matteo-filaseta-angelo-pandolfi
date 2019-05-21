@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+import it.unibo.modularcheckers.model.move.Move;
+
 /**
  * Tracks all of the movements in the game.
  */
@@ -73,10 +75,11 @@ public class History {
      * Deletes from list and returns the last move removed.
      *
      * @return the last move that has been removed
-     */
+
     public Move undoLastMove() {
         final Move m = new MoveImpl(this.actions.remove(this.actions.size() - 1).getSteps());
         this.currentMove--;
         return m;
     }
+    */
 }
