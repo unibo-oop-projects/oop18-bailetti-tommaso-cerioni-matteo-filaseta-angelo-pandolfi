@@ -5,8 +5,8 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
-import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -14,9 +14,12 @@ import org.junit.Test;
 
 import it.unibo.modularcheckers.model.AIPlayer;
 import it.unibo.modularcheckers.model.Coordinate;
+import it.unibo.modularcheckers.model.Pair;
 import it.unibo.modularcheckers.model.Player;
-import it.unibo.modularcheckers.model.Move;
-import it.unibo.modularcheckers.model.MoveImpl;
+import it.unibo.modularcheckers.model.move.Step;
+import it.unibo.modularcheckers.model.move.StepImpl;
+import it.unibo.modularcheckers.util.CoordinateFactory;
+import it.unibo.modularcheckers.util.InfiniteXCoordinateFactory;
 
 
 /**
@@ -24,26 +27,21 @@ import it.unibo.modularcheckers.model.MoveImpl;
  */
 public class PlayerTest {
 
-    private final Random r = new Random();
-    private static final int MIN_MOVE_SIZE = 2;
-    private static final int RANDOM_BOUND_COORDINATE = 5;
-    private static final int RANDOM_BOUND_MOVE = 10;
-    private static final int AI_CYCLE_TEST = 50;
+    private final Random randGen = new Random();
+    private final CoordinateFactory coordFactory = new InfiniteXCoordinateFactory();
+    private static final int MAX_MOVABLE_PIECES = 10;
+    private static final int MAX_STEPS = 3;
+    private static final int TEST_ITERATIONS = 50;
 
-    /**
-     * 
-     * @param size the size of the move, must be >= 2 or 0.
-     * @return the Move created.
-     */
-    private Move randomMove(final int size) {
-        if (size == 0 || size >= MIN_MOVE_SIZE) {
-            final List<Coordinate> randomCoordinates = Stream.generate(() -> 
-            new Coordinate(r.nextInt(), r.nextInt())).
-            limit(size).collect(Collectors.toList());
-            return new MoveImpl(randomCoordinates);
-        }
-       throw new IllegalArgumentException();
+    private Map<Coordinate, List<Step>> generatePossibleSteps() {
+        return Stream.generate(() -> coordFactory.next()).limit(MAX_MOVABLE_PIECES).
+               collect(Collectors.toMap(
+                        c -> c, //Key
+                        c -> Stream.generate(() -> new StepImpl(coordFactory.next())).
+                        limit(randGen.nextInt(MAX_STEPS)).collect(Collectors.toList()) //Value
+               ));
     }
+
     /**
      * test Player Equals.
      */
@@ -68,12 +66,17 @@ public class PlayerTest {
     @Test
     public void testAIPlayer() {
         final Player p0 = new AIPlayer("Mario");
-        final Set<Move> possibleMoves = Stream.generate(() -> 
-                                  randomMove(r.nextInt(RANDOM_BOUND_COORDINATE) + MIN_MOVE_SIZE)).
-                                  limit(r.nextInt(RANDOM_BOUND_MOVE) + 1).collect(Collectors.toSet());
-        for (int i = 0; i < AI_CYCLE_TEST; i++) {
-            assertTrue("Move not found in possibleMoves.", possibleMoves.contains(p0.chooseMove(possibleMoves)));
+        Map<Coordinate, List<Step>> possibleSteps;
+        Pair<Coordinate, Step> stepChosen;
+        for (int i = 0; i < TEST_ITERATIONS; i++) {
+            possibleSteps = generatePossibleSteps();
+            System.out.println(possibleSteps.toString());
+            stepChosen = p0.chooseStep(possibleSteps);
+            assertTrue("Testing if the step is present in the pool...",
+                    possibleSteps.get(stepChosen.getX()).contains(stepChosen.getY()));
+            System.out.println("Is" + stepChosen.toString() + " in " + possibleSteps.toString() + "?");
         }
         System.out.println("testAIPlayer Passed! OK!");
     }
+
 }
