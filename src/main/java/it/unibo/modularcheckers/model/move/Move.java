@@ -4,7 +4,7 @@ import java.util.List;
 
 /**
  * Interface for the Move Class. The first move contains the starting coordinate of the piece moving.
- * The following 
+ * The following contains all the coordinate where the piece is going.
  */
 public interface Move extends Iterable<Step> {
 
