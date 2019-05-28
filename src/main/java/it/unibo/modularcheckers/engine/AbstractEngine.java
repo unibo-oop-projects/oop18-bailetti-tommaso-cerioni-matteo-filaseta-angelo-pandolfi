@@ -1,19 +1,19 @@
 package it.unibo.modularcheckers.engine;
 
 import java.util.Collections;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
-import java.util.stream.Stream;
 
 import it.unibo.modularcheckers.model.Chessboard;
 import it.unibo.modularcheckers.model.Color;
 import it.unibo.modularcheckers.model.History;
 import it.unibo.modularcheckers.model.Piece;
 import it.unibo.modularcheckers.model.Player;
+import it.unibo.modularcheckers.model.TurnIterator;
+import it.unibo.modularcheckers.model.TurnIteratorSequential;
 
 /** The abstract Engine can be subclassed to create Engines with different rule-set.
  *
@@ -25,12 +25,12 @@ public abstract class AbstractEngine implements Engine {
     private final History history;
     /** Every color is associated to a Player. */
     private final Map<Color, Player> players;
+    /** Player that are alive during the game. */
+    private final Set<Player> alivePlayers;
     /** Pieces that are NOT on board for each player. */
     private final Map<Color, List<Piece>> piecesRemoved;
     /** The turns sequence. */
-    private final Iterator<Color> turns;
-    /** The actual turn. */
-    private Color actualTurn;
+    private final TurnIterator turnSequence;
     /** Status of the Game. */
     private GameStatus status;
     /**  Contains the Player that won, the players that tied, or nothing is game is still in progress.*/
@@ -43,16 +43,16 @@ public abstract class AbstractEngine implements Engine {
      */
     public AbstractEngine(final Chessboard logicBoard, final List<Color> colorList,
                           final List<Player> playerList) {
-        if (colorList.size() != playerList.size()) {
-            throw new IllegalArgumentException();
+        if (colorList.size() != playerList.size() || colorList.size() <= 1) {
+            throw new IllegalArgumentException(" Wrong playerList or/and colorList size.");
         }
         this.logicBoard = logicBoard;
         this.history = new History();
         this.players = IntStream.range(0, colorList.size()).boxed().
                 collect(Collectors.toMap(i -> colorList.get(i), i -> playerList.get(i)));
+        this.alivePlayers  = playerList.stream().collect(Collectors.toSet());
         this.piecesRemoved = colorList.stream().collect(Collectors.toMap(c -> c, c -> Collections.emptyList()));
-        this.turns = Stream.generate(colorList::stream).flatMap(c -> c).iterator();
-        this.actualTurn = turns.next();
+        this.turnSequence = new TurnIteratorSequential(colorList);
         this.setStatus(GameStatus.NOT_IN_PROGRESS);
         this.winners = Collections.emptySet();
     }
@@ -64,10 +64,7 @@ public abstract class AbstractEngine implements Engine {
 
     @Override
     public final void surrender() {
-        getLogicBoard().getBlocks().keySet().stream().
-            filter(k -> getLogicBoard().getBlock(k).getPiece().isPresent()).
-            filter(k -> getLogicBoard().getBlock(k).getPiece().get().getColor().equals(getActualTurn())).
-            forEach(k -> getLogicBoard().getBlock(k).removePiece());
+
     }
 
     /** Additional controls based on the game. Called at the end of every Move made.
@@ -81,6 +78,39 @@ public abstract class AbstractEngine implements Engine {
      * or a Set with more Players if there was a Tie. 
      */
     protected abstract Set<Player> winCondition();
+
+    /**
+     * Delete a player and his pieces from the game.
+     * @param deafColor the color of the player to kill.
+     * @return the player killed.
+     */
+    protected Player killPlayer(final Color deafColor) {
+        if (getAlivePlayers().remove(getPlayers().get(deafColor))) {
+            getLogicBoard().getBlocks().keySet().stream().
+            filter(k -> getLogicBoard().getBlock(k).getPiece().isPresent()).
+            filter(k -> getLogicBoard().getBlock(k).getPiece().get().getColor().equals(deafColor)).
+            forEach(k -> {
+                //Add all the pieces to piecesRemoved.
+                getPiecesRemoved().get(deafColor).
+                    add(getLogicBoard().getBlock(k).getPiece().get());
+              //Remove the pieces from the board.
+                getLogicBoard().getBlock(k).removePiece();
+            });
+            return getPlayers().get(deafColor);
+        }
+        throw new IllegalArgumentException(" The player is not present or is alredy dead!");
+    }
+
+    /**
+     * Delete a player and his pieces from the game.
+     * @param deafPlayer the player to kill.
+     * @return the player killed
+     */
+    protected Player killPlayer(final Player deafPlayer) {
+        return this.killPlayer(getPlayers().keySet().stream().
+                    filter(k -> getPlayers().get(k).
+                    equals(deafPlayer)).findFirst().get());
+    }
 
     /*
     /GETTERS AND SETTERS METHOD
@@ -108,6 +138,13 @@ public abstract class AbstractEngine implements Engine {
     }
 
     /**
+     * @return the alivePlayers
+     */
+    protected Set<Player> getAlivePlayers() {
+        return alivePlayers;
+    }
+
+    /**
      * @return the piecesOnBoard
      */
     protected Map<Color, List<Piece>> getPiecesOnBoard() {
@@ -126,25 +163,15 @@ public abstract class AbstractEngine implements Engine {
     }
 
     /**
-     * @return the turns
+     * @return the turnSequence
      */
-    protected Iterator<Color> getTurns() {
-        return turns;
+    protected TurnIterator getTurnSequence() {
+        return turnSequence;
     }
 
-    /**
-     * @param actualTurn the actualTurn to set
-     */
-    protected void setActualTurn(final Color actualTurn) {
-        this.actualTurn = actualTurn;
-    }
-
-    /**
-     * @return the actualTurn
-     */
     @Override
     public final Color getActualTurn() {
-        return actualTurn;
+        return this.turnSequence.getActualTurn();
     }
 
     /**
