@@ -64,10 +64,10 @@ public abstract class AbstractEngine implements Engine {
 
     @Override
     public final void surrender() {
-
+    	this.killPlayer(this.getActualTurn());
     }
 
-    /** Additional controls based on the game. Called at the end of every Move made.
+    /** Additional controls based on, the game. Called at the end of every Move made.
      * @param condition to check a certain situation, for example if a piece is eaten
      */
     protected abstract void afterMove(boolean condition);
