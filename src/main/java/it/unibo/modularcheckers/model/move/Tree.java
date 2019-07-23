@@ -24,6 +24,6 @@ public interface Tree<X> {
      * Return all the children of the first level of the tree.
      * @return a list containing only the first level of the tree.
      */
-    List<Step> getFirstChildren();
+    List<X> getFirstChildren();
 
 }

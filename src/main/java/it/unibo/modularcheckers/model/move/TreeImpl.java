@@ -1,0 +1,62 @@
+package it.unibo.modularcheckers.model.move;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+
+/**
+ * Basic implementation of Tree.
+ * 
+ * @param <X> the generic value of the root.
+ */
+public class TreeImpl<X> implements Tree<X> {
+
+    private final X root;
+    private final List<Tree<X>> children;
+
+    /**
+     * Create a Tree and its children.
+     * 
+     * @param root     the value of the root.
+     * @param children all the sub-tree.
+     */
+    public TreeImpl(final X root, final List<Tree<X>> children) {
+        this.root = root;
+        this.children = children;
+    }
+
+    /**
+     * Create a Tree without children.
+     * 
+     * @param root the value of the root.
+     */
+    public TreeImpl(final X root) {
+        this.root = root;
+        this.children = new ArrayList<Tree<X>>();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public X getRoot() {
+        return root;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public List<Tree<X>> getChildren() {
+        return children;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public List<X> getFirstChildren() {
+        return this.getChildren().stream().map(t -> t.getRoot()).collect(Collectors.toList());
+    }
+
+}
