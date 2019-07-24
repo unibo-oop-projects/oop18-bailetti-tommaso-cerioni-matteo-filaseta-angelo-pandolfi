@@ -23,8 +23,8 @@ public class AIPlayer extends AbstractPlayer {
      * are required here.
      */
     @Override
-    public Tree<Step> chooseStep(final Tree<Step> allSteps) {
-        return allSteps.getChildren().stream().findAny().get();
+    public Pair<Step, Step> chooseStep(final Tree<Step> allSteps) {
+        return new Pair<>(allSteps.getRoot(), allSteps.getChildren().stream().findAny().get().getRoot());
     }
 
 }

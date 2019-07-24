@@ -20,8 +20,9 @@ public interface Player {
      * move is made of 2 or more steps, {
      * 
      * @param allSteps a tree containing all the possible steps.
-     * @return a child of allSteps, which is the step chosen by the player.
+     * @return A pair of step, the first is the actual position, the second is the
+     *         step chosen.
      * 
      */
-    Tree<Step> chooseStep(Tree<Step> allSteps);
+    Pair<Step, Step> chooseStep(Tree<Step> allSteps);
 }

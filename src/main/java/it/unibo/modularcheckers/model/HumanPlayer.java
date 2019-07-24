@@ -22,8 +22,8 @@ public class HumanPlayer extends AbstractPlayer {
      * Return the step chosen by the player that interact with the view.
      */
     @Override
-    public final Tree<Step> chooseStep(final Tree<Step> allSteps) {
-        // TODO Auto-generated method stub
+    public final Pair<Step, Step> chooseStep(final Tree<Step> allSteps) {
+        // TODO
         return null;
     }
 
