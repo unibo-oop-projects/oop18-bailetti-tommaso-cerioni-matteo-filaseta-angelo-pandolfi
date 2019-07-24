@@ -1,9 +1,7 @@
 package it.unibo.modularcheckers.model;
 
-import java.util.List;
-import java.util.Map;
-
 import it.unibo.modularcheckers.model.move.Step;
+import it.unibo.modularcheckers.model.move.Tree;
 
 /**
  * Random player. The move to execute is chosen randomly.
@@ -12,20 +10,21 @@ public class AIPlayer extends AbstractPlayer {
 
     /**
      * Superclass constructor.
+     * 
      * @param playerName the player name.
      */
     public AIPlayer(final String playerName) {
         super(playerName);
     }
 
-    @Override
     /**
-     * Return a random decision.
+     * Return a random decision. There will always be a child. When the move is
+     * created the check is on the the children of the Tree returned. No more checks
+     * are required here.
      */
-    public Pair<Coordinate, Step> chooseStep(final Map<Coordinate, List<Step>> allSteps) {
-        return allSteps.entrySet().stream().filter(e -> !e.getValue().isEmpty()).
-        map(e -> new Pair<>(e.getKey(), e.getValue().stream().findAny().get())).findAny().get();
-
+    @Override
+    public Tree<Step> chooseStep(final Tree<Step> allSteps) {
+        return allSteps.getChildren().stream().findAny().get();
     }
 
 }
