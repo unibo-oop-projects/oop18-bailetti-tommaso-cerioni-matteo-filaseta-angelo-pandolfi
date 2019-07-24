@@ -9,11 +9,16 @@ import java.util.stream.IntStream;
 
 import it.unibo.modularcheckers.model.Chessboard;
 import it.unibo.modularcheckers.model.Color;
+import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.History;
+import it.unibo.modularcheckers.model.Pair;
 import it.unibo.modularcheckers.model.Piece;
 import it.unibo.modularcheckers.model.Player;
 import it.unibo.modularcheckers.model.TurnIterator;
 import it.unibo.modularcheckers.model.TurnIteratorSequential;
+import it.unibo.modularcheckers.model.move.MoveFactory;
+import it.unibo.modularcheckers.model.move.MoveFactoryImpl;
+import it.unibo.modularcheckers.model.move.Step;
 
 /**
  * The abstract Engine can be sub-classed to create Engines with different
@@ -35,6 +40,8 @@ public abstract class AbstractEngine implements Engine {
     private final TurnIterator turnSequence;
     /** Status of the Game. */
     private GameStatus status;
+    /** Move Factory to insert moves in History. */
+    private final MoveFactory moveFactory;
     /**
      * Contains the Player that won, the players that tied, or nothing is game is
      * still in progress.
@@ -61,12 +68,58 @@ public abstract class AbstractEngine implements Engine {
         this.piecesRemoved = colorList.stream().collect(Collectors.toMap(c -> c, c -> Collections.emptyList()));
         this.turnSequence = new TurnIteratorSequential(colorList);
         this.setStatus(GameStatus.NOT_IN_PROGRESS);
+        this.moveFactory = new MoveFactoryImpl();
         this.winners = Collections.emptySet();
     }
 
     @Override
     public final Color nextTurn() {
         return this.getTurnSequence().next();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public final void executeStep(final Pair<Step, Step> steps) {
+        // Kill the pieces.
+        killPiece(steps.getX());
+        killPiece(steps.getY());
+        // Move the piece.
+        final Piece piecetoMove = getLogicBoard().getBlock(steps.getX().getCoordinate()).removePiece();
+        getLogicBoard().getBlock(steps.getY().getCoordinate()).setPiece(piecetoMove);
+        // Add the two steps to the move factory.
+        getMoveFactory().addStep(steps.getX());
+        getMoveFactory().addStep(steps.getY());
+    }
+
+    /**
+     * Kill the pieces contained in the step passed. This method is always used in
+     * combination with {@link #killPiece(Coordinate)}.
+     * 
+     * @param step The step containing the piece to kill
+     */
+    private void killPiece(final Step step) {
+        if (step.getDeadPiece().isPresent()) {
+            killPiece(step.getDeadPiece().get().getX());
+        }
+    }
+
+    /**
+     * Kill the piece in the chosen coordinate. Add the piece to removedPieces
+     * Map.This method is often used in combination with {@link #killPiece(Step)}.
+     * 
+     * @param coord The coordinate where the piece to kill is.
+     */
+    private void killPiece(final Coordinate coord) {
+        final Piece killedPiece = getLogicBoard().getBlocks().get(coord).getPiece().get();
+        final Color deadPieceColor = killedPiece.getColor();
+        // Add the piece to piecesRemoved.
+        this.getPiecesRemoved().get(deadPieceColor).add(killedPiece);
+        // Remove the piece from the board.
+        getLogicBoard().getBlocks().get(coord).removePiece();
+        // Check if the player is still alive.
+        isPlayerStillAlive(deadPieceColor);
     }
 
     @Override
@@ -126,6 +179,19 @@ public abstract class AbstractEngine implements Engine {
     protected Player killPlayer(final Player deafPlayer) {
         return this.killPlayer(
                 getPlayers().keySet().stream().filter(k -> getPlayers().get(k).equals(deafPlayer)).findFirst().get());
+    }
+
+    /**
+     * Check if a player is still alive. If not, remove it from AlivePlayer.
+     * 
+     * @param color
+     */
+    private boolean isPlayerStillAlive(final Color color) {
+        if (getPiecesOnBoard().get(color).isEmpty()) {
+            getAlivePlayers().remove(getPlayers().get(color));
+            return false;
+        }
+        return true;
     }
 
     /*
@@ -202,6 +268,13 @@ public abstract class AbstractEngine implements Engine {
      */
     protected final void setStatus(final GameStatus status) {
         this.status = status;
+    }
+
+    /**
+     * @return the move factory.
+     */
+    protected MoveFactory getMoveFactory() {
+        return moveFactory;
     }
 
     /**

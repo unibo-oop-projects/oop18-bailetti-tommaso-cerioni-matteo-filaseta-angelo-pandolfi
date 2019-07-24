@@ -81,4 +81,5 @@ public class CheckersEngine extends AbstractEngine {
             this.movesCounter.replace(getActualTurn(), this.movesCounter.get(getActualTurn()) + 1);
         }
     }
+
 }
