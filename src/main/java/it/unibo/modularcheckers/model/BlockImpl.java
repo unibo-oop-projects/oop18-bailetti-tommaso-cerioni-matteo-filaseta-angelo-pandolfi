@@ -29,12 +29,15 @@ public class BlockImpl implements Block {
      * remove the piece over the block.
      */
     @Override
-    public void removePiece() {
+    public Piece removePiece() {
+        final Piece p = this.piece.get();
         this.piece = Optional.empty();
+        return p;
     }
 
     /**
      * check if exists the piece over the block.
+     * 
      * @return true if piece exists.
      */
     @Override
@@ -42,4 +45,3 @@ public class BlockImpl implements Block {
         return this.piece.isPresent();
     }
 }
- 
