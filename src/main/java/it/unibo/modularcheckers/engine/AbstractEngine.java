@@ -16,7 +16,7 @@ import it.unibo.modularcheckers.model.TurnIterator;
 import it.unibo.modularcheckers.model.TurnIteratorSequential;
 
 /**
- * The abstract Engine can be subclassed to create Engines with different
+ * The abstract Engine can be sub-classed to create Engines with different
  * rule-set.
  *
  */
@@ -65,8 +65,13 @@ public abstract class AbstractEngine implements Engine {
     }
 
     @Override
-    public void start() {
-        // TODO Auto-generated method stub
+    public final Color nextTurn() {
+        return this.getTurnSequence().next();
+    }
+
+    @Override
+    public final void start() {
+        this.setStatus(GameStatus.IN_PROGRESS);
     }
 
     @Override
