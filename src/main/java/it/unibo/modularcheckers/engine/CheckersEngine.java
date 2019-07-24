@@ -36,6 +36,12 @@ public class CheckersEngine extends AbstractEngine {
         this.movesCounter = colorList.stream().collect(Collectors.toMap(c -> c, c -> 0));
     }
 
+    /**
+     * Same as the other constructor, but the configuration are taken from an XML
+     * file.
+     * 
+     * @param playerList the players of the game.
+     */
     public CheckersEngine(final List<Player> playerList) {
         super(new ChessboardImpl(), new ArrayList<Color>(), playerList);
         // TODO ADD XML INSTEAD

@@ -1,33 +1,37 @@
 package it.unibo.modularcheckers.controller;
 
 import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
 
-import it.unibo.modularcheckers.model.AIPlayer;
 import it.unibo.modularcheckers.model.GameType;
-import it.unibo.modularcheckers.model.HumanPlayer;
 import it.unibo.modularcheckers.model.Player;
-import it.unibo.modularcheckers.model.PlayerType;
 
 /**
- * Basic controller implementation.
+ * Basic game controller implementation.
  */
-public class GameControllerImpl implements Controller {
+public class GameControllerImpl implements GameController {
 
-    private GameLoop gameLoop;
+    private final GameLoop gameLoop;
 
-    @Override
-    public final List<Player> insertPlayers(final Map<String, PlayerType> players) {
-        return players.entrySet().stream()
-                .map(e -> e.getValue().equals(PlayerType.HUMAN_PLAYER) ? new HumanPlayer(e.getKey())
-                        : new AIPlayer(e.getKey()))
-                .collect(Collectors.toList());
-    }
+    /**
+     * Constructor to create the GameLoop.
+     * 
+     * @param players the players which play the game.
+     * @param game    the game to play, used to create the Engine. NOTE: At the
+     *                moment it is only possible to use the Engine that corresponds
+     *                to the GameLoop type.
+     */
+    public GameControllerImpl(final List<Player> players, final GameType game) {
+        super();
+        switch (game) {
+        case CHECKERS:
+            this.gameLoop = new CheckersGameLoop(players, game);
+            break;
+        case CHESS:
+            throw new IllegalArgumentException("Function not yet implemented.");
+        default:
+            throw new IllegalArgumentException("Unknown Game.");
+        }
 
-    @Override
-    public void createNewGame(final GameType game) {
-        // TODO
     }
 
     @Override
@@ -37,5 +41,6 @@ public class GameControllerImpl implements Controller {
 
     @Override
     public void endGame() {
+        // TODO, is this needed
     }
 }

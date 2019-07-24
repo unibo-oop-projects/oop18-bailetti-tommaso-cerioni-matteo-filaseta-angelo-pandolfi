@@ -20,6 +20,7 @@ public class StartViewImpl implements StartView {
 
     /**
      * Builds the view.
+     * 
      * @param obs observer of the view, spoiler: is the controller
      */
     public StartViewImpl(final StartViewObservable obs) {

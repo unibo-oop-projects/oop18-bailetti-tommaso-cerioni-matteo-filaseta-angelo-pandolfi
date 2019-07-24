@@ -31,7 +31,6 @@ public abstract class AbstractGameLoop implements GameLoop {
             throw new IllegalArgumentException("Function not yet implemented.");
         default:
             throw new IllegalArgumentException("Unknown Game.");
-
         }
     }
 
