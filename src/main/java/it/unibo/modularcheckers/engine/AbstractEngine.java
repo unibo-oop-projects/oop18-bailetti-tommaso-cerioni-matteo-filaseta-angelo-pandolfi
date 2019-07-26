@@ -1,6 +1,8 @@
 package it.unibo.modularcheckers.engine;
 
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -19,6 +21,7 @@ import it.unibo.modularcheckers.model.TurnIteratorSequential;
 import it.unibo.modularcheckers.model.move.MoveFactory;
 import it.unibo.modularcheckers.model.move.MoveFactoryImpl;
 import it.unibo.modularcheckers.model.move.Step;
+import it.unibo.modularcheckers.model.move.Tree;
 
 /**
  * The abstract Engine can be sub-classed to create Engines with different
@@ -65,16 +68,29 @@ public abstract class AbstractEngine implements Engine {
         this.players = IntStream.range(0, colorList.size()).boxed()
                 .collect(Collectors.toMap(i -> colorList.get(i), i -> playerList.get(i)));
         this.alivePlayers = playerList.stream().collect(Collectors.toSet());
-        this.piecesRemoved = colorList.stream().collect(Collectors.toMap(c -> c, c -> Collections.emptyList()));
+        this.piecesRemoved = colorList.stream().collect(Collectors.toMap(c -> c, c -> new ArrayList<>()));
         this.turnSequence = new TurnIteratorSequential(colorList);
         this.setStatus(GameStatus.NOT_IN_PROGRESS);
         this.moveFactory = new MoveFactoryImpl();
-        this.winners = Collections.emptySet();
+        this.winners = new HashSet<>();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public final Color nextTurn() {
         return this.getTurnSequence().next();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public final Map<Coordinate, Tree<Step>> calculateAllSteps() {
+        final Map<Coordinate, Tree<Step>> completeSteps = getLogicBoard().getBlocks().keySet().stream()
+                .collect(Collectors.toMap(c -> c, null));
+        return Collections.unmodifiableMap(completeSteps);
     }
 
     /**
@@ -122,11 +138,17 @@ public abstract class AbstractEngine implements Engine {
         isPlayerStillAlive(deadPieceColor);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public final void start() {
         this.setStatus(GameStatus.IN_PROGRESS);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public final void surrender() {
         this.killPlayer(this.getActualTurn());

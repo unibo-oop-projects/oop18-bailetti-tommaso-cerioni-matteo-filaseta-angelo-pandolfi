@@ -1,8 +1,12 @@
 package it.unibo.modularcheckers.engine;
 
+import java.util.Map;
+
 import it.unibo.modularcheckers.model.Color;
+import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.Pair;
 import it.unibo.modularcheckers.model.move.Step;
+import it.unibo.modularcheckers.model.move.Tree;
 
 /**
  * Engine is an Interface that model a sort of "referee" for every game played.
@@ -27,6 +31,14 @@ public interface Engine {
     Color nextTurn();
 
     /**
+     * Calculate the Tree of Steps for every piece on the board.
+     * 
+     * @return A map where every piece in that coordinate have his relative
+     *         Step-Tree.
+     */
+    Map<Coordinate, Tree<Step>> calculateAllSteps();
+
+    /**
      * Execute the steps chosen by the player. (Method ChooseStep)
      * 
      * @param steps X: the step containing the coordinate where the piece is. Y: The
@@ -43,13 +55,5 @@ public interface Engine {
      * Removes all the pieces of the player that decide to surrender.
      */
     void surrender();
-
-    /**
-     * Execute the step passed. This method can be called multiple time if a move is
-     * made of more than 2 steps.
-     * 
-     * @param steps X: the position of the piece (dead pieces available for special
-     *              modes) Y: the effective movement.
-     */
 
 }

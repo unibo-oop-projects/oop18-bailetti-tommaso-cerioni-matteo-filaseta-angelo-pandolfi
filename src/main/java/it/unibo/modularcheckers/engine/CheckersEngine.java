@@ -48,13 +48,12 @@ public class CheckersEngine extends AbstractEngine {
         this.movesCounter = getPlayers().keySet().stream().collect(Collectors.toMap(c -> c, c -> 0));
     }
 
-    @Override
-
     /*
      * A winner is declared if only a color have any piece left on the board.
      * 
      * @see it.unibo.modularcheckers.engine.AbstractEngine#winCondition()
      */
+    @Override
     protected Set<Player> winCondition() {
         if (getPiecesOnBoard().values().stream().filter(l -> !l.isEmpty()).count() == 1) {
             setStatus(GameStatus.PLAYER_WON);
