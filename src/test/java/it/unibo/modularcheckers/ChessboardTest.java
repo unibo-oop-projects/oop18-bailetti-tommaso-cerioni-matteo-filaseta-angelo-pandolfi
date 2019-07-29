@@ -5,9 +5,12 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.fail;
 
+import org.junit.Test;
+
 import it.unibo.modularcheckers.model.Block;
 import it.unibo.modularcheckers.model.BlockImpl;
 import it.unibo.modularcheckers.model.Chessboard;
+import it.unibo.modularcheckers.model.ChessboardImpl;
 import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.Pair;
 
@@ -18,13 +21,13 @@ import it.unibo.modularcheckers.model.Pair;
 public class ChessboardTest {
 
     private static Chessboard initChessboard(final int x, final int y) {
-        //return new ChessboardImpl(new Pair<Integer, Integer>(x, y)); REMOVE COMMENT AND RETURN NULL
-        return null;
+        return new ChessboardImpl(x, y);
     }
 
     /**
      * test the size and the initialization of the chessboard and related blocks.
      */
+    @Test
     public void testBasic() {
         final Chessboard chessboard = initChessboard(10, 10);
         assertEquals("chessboard size must be the size passed in constructor", chessboard.getSize(), new Pair<Integer, Integer>(10, 10));
@@ -38,6 +41,7 @@ public class ChessboardTest {
     /**
      * test the unmodifiable map returned by getBlocks methods.
      */
+    @Test
     public void testUnmodifiableMap() {
         final Chessboard chessboard = initChessboard(8, 8);
         try {
@@ -49,7 +53,8 @@ public class ChessboardTest {
     /**
      * test the reset method.
      */
-    /*public void testReset() {
+    /*@Test
+    public void testReset() {
         final Chessboard chessboard = initChessboard(8, 8);
         final Coordinate c = new Coordinate(1, 1);
         chessboard.getBlock(c).setPiece(new PieceImpl(9)); TODO REMOVE COMMENT AND USE A REAL PIECE !
