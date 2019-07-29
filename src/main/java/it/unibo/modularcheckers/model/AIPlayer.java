@@ -1,32 +1,30 @@
 package it.unibo.modularcheckers.model;
 
-import java.util.Optional;
-import java.util.Set;
-import it.unibo.modularcheckers.exception.NoMovesException;
+import it.unibo.modularcheckers.model.move.Step;
+import it.unibo.modularcheckers.model.move.Tree;
 
-/** A player that choose the move randomly.
+/**
+ * Random player. The move to execute is chosen randomly.
  */
 public class AIPlayer extends AbstractPlayer {
 
     /**
-     * Sole constructor. Same as the Superclass constructor.
-     * @param playerName The name of the player.
+     * Superclass constructor.
+     * 
+     * @param playerName the player name.
      */
     public AIPlayer(final String playerName) {
         super(playerName);
     }
 
-    /*
-     * The move is chosen randomly from the Set containing all the possible moves.
-     * @see it.unibo.modularcheckers.model.AbstractPlayer#chooseMove(java.util.Set)
+    /**
+     * Return a random decision. There will always be a child. When the move is
+     * created the check is on the the children of the Tree returned. No more checks
+     * are required here.
      */
     @Override
-    public Move chooseMove(final Set<Move> possibleMoves) {
-        final Optional<Move> moveChosen = possibleMoves.stream().findAny();
-        if (moveChosen.isPresent()) {
-            return moveChosen.get();
-        }
-        throw new NoMovesException();
+    public Pair<Step, Step> chooseStep(final Tree<Step> allSteps) {
+        return new Pair<>(allSteps.getRoot(), allSteps.getChildren().stream().findAny().get().getRoot());
     }
 
 }

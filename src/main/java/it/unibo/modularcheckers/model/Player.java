@@ -1,25 +1,28 @@
 package it.unibo.modularcheckers.model;
 
-import java.util.Set;
+import it.unibo.modularcheckers.model.move.Step;
+import it.unibo.modularcheckers.model.move.Tree;
 
-/** The Players playing the game.
+/**
+ * The Players playing the game.
  */
 public interface Player {
 
-    /** Get the name of the Player.
+    /**
+     * Get the name of the Player.
+     * 
      * @return A string containing the name of the Player.
      */
     String getName();
 
-    /** The player chooses one of the possible moves for the piece selected.
-     *  All the possible moves are passed by the Engine, using the method
-     *  {@link it.unibo.modularcheckers.engine.Engine#getAvailableMoves(Coordinate)}.
-     *  The move chosen is then sent again to the Engine, which will use it in the method
-     *  {@link it.unibo.modularcheckers.engine.Engine#makeMove(Move)} to make the move.
-     * @param possibleMoves The set containing all the possible moves.
-     * @return The move choosen by the player.
+    /**
+     * The player choose the step from all the possible pool of legal steps. Note: A
+     * move is made of 2 or more steps, {
+     * 
+     * @param allSteps a tree containing all the possible steps.
+     * @return A pair of step, the first is the actual position, the second is the
+     *         step chosen.
+     * 
      */
-    Move chooseMove(Set<Move> possibleMoves);
-
-
+    Pair<Step, Step> chooseStep(Tree<Step> allSteps);
 }

@@ -1,0 +1,29 @@
+package it.unibo.modularcheckers.model.move;
+
+import java.util.List;
+
+/**
+ * Represents a generic tree.
+ * @param <X> the generic class of the nodes.
+ */
+public interface Tree<X> {
+
+    /**
+     * Get the root of the tree.
+     * @return the root of the tree.
+     */
+    X getRoot();
+
+    /**
+     * Get all the children of the tree.
+     * @return a list containing the children of the tree.
+     */
+    List<Tree<X>> getChildren();
+
+    /**
+     * Return all the children of the first level of the tree.
+     * @return a list containing only the first level of the tree.
+     */
+    List<X> getFirstChildren();
+
+}

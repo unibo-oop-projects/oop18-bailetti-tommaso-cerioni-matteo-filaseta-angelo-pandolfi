@@ -1,7 +1,5 @@
 package it.unibo.modularcheckers.model;
 
-import java.util.Set;
-
 /** 
  */
 public abstract class AbstractPlayer implements Player {
@@ -21,12 +19,6 @@ public abstract class AbstractPlayer implements Player {
     public final String getName() {
         return playerName;
     }
-
-    /** The move is chosen based on the type of the player (Human, AI, etc.).
-     *  @param possibleMoves all the possible moves of the piece selected.
-     *  @return the move chosen by the player.
-     */
-    public abstract Move chooseMove(Set<Move> possibleMoves);
 
     /**{@inheritDoc}
      */

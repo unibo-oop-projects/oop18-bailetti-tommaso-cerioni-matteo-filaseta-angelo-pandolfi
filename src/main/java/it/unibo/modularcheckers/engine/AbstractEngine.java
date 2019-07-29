@@ -1,26 +1,33 @@
 package it.unibo.modularcheckers.engine;
 
+import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Iterator;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
-import java.util.stream.Stream;
 
 import it.unibo.modularcheckers.model.Chessboard;
 import it.unibo.modularcheckers.model.Color;
 import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.History;
-import it.unibo.modularcheckers.model.Move;
-import it.unibo.modularcheckers.model.MoveImpl;
+import it.unibo.modularcheckers.model.Pair;
 import it.unibo.modularcheckers.model.Piece;
 import it.unibo.modularcheckers.model.Player;
+import it.unibo.modularcheckers.model.TurnIterator;
+import it.unibo.modularcheckers.model.TurnIteratorSequential;
+import it.unibo.modularcheckers.model.move.MoveFactory;
+import it.unibo.modularcheckers.model.move.MoveFactoryImpl;
+import it.unibo.modularcheckers.model.move.Step;
+import it.unibo.modularcheckers.model.move.Tree;
 
-/** The abstract Engine can be subclassed to create Engines with different rule-set.
+/**
+ * The abstract Engine can be sub-classed to create Engines with different
+ * rule-set.
  *
- */ 
+ */
 public abstract class AbstractEngine implements Engine {
     /** The board situation. */
     private final Chessboard logicBoard;
@@ -28,73 +35,190 @@ public abstract class AbstractEngine implements Engine {
     private final History history;
     /** Every color is associated to a Player. */
     private final Map<Color, Player> players;
-    /** Pieces that are on board for each player. */
-    private final Map<Color, List<Piece>> piecesOnBoard;
+    /** Player that are alive during the game. */
+    private final Set<Player> alivePlayers;
     /** Pieces that are NOT on board for each player. */
     private final Map<Color, List<Piece>> piecesRemoved;
     /** The turns sequence. */
-    private final Iterator<Color> turns;
-    /** The actual turn. */
-    private Color actualTurn;
+    private final TurnIterator turnSequence;
     /** Status of the Game. */
     private GameStatus status;
-    /**  Contains the Player that won, the players that tied, or nothing is game is still in progress.*/
+    /** Move Factory to insert moves in History. */
+    private final MoveFactory moveFactory;
+    /**
+     * Contains the Player that won, the players that tied, or nothing is game is
+     * still in progress.
+     */
     private final Set<Player> winners;
 
-    /** Sole constructor. (For invocation by subclass constructors, typically implicit.)
+    /**
+     * Sole constructor. (For invocation by subclass constructors, typically
+     * implicit.)
+     * 
      * @param logicBoard the board configuration.
-     * @param colorList The ordered list of colors.
+     * @param colorList  The ordered list of colors.
      * @param playerList The ordered list of players.
      */
-    public AbstractEngine(final Chessboard logicBoard, final List<Color> colorList,
-                          final List<Player> playerList) {
-        if (colorList.size() != playerList.size()) {
-            throw new IllegalArgumentException();
+    public AbstractEngine(final Chessboard logicBoard, final List<Color> colorList, final List<Player> playerList) {
+        if (colorList.size() != playerList.size() || colorList.size() <= 1) {
+            throw new IllegalArgumentException(" Wrong playerList or/and colorList size.");
         }
         this.logicBoard = logicBoard;
         this.history = new History();
-        this.players = IntStream.range(0, colorList.size()).boxed().
-                collect(Collectors.toMap(i -> colorList.get(i), i -> playerList.get(i)));
-        this.piecesOnBoard = colorList.stream().collect(Collectors.toMap(c -> c, c -> Collections.emptyList()));
-        logicBoard.getBlocks().values().stream().filter(b -> b.getPiece().
-                   isPresent()).map(b -> b.getPiece().get()).forEach(p -> piecesOnBoard.get(p.getColor()).add(p));
-        this.piecesRemoved = colorList.stream().collect(Collectors.toMap(c -> c, c -> Collections.emptyList()));
-        this.turns = Stream.generate(colorList::stream).flatMap(c -> c).iterator();
-        this.actualTurn = turns.next();
+        this.players = IntStream.range(0, colorList.size()).boxed()
+                .collect(Collectors.toMap(i -> colorList.get(i), i -> playerList.get(i)));
+        this.alivePlayers = playerList.stream().collect(Collectors.toSet());
+        this.piecesRemoved = colorList.stream().collect(Collectors.toMap(c -> c, c -> new ArrayList<>()));
+        this.turnSequence = new TurnIteratorSequential(colorList);
+        this.setStatus(GameStatus.NOT_IN_PROGRESS);
+        this.moveFactory = new MoveFactoryImpl();
+        this.winners = new HashSet<>();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public final Color nextTurn() {
+        return this.getTurnSequence().next();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public final Map<Coordinate, Tree<Step>> calculateAllSteps() {
+        final Map<Coordinate, Tree<Step>> completeSteps = getLogicBoard().getBlocks().keySet().stream()
+                .collect(Collectors.toMap(c -> c, null));
+        return Collections.unmodifiableMap(completeSteps);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public final void executeStep(final Pair<Step, Step> steps) {
+        // Kill the pieces.
+        killPiece(steps.getX());
+        killPiece(steps.getY());
+        // Move the piece.
+        final Piece piecetoMove = getLogicBoard().getBlock(steps.getX().getCoordinate()).removePiece();
+        getLogicBoard().getBlock(steps.getY().getCoordinate()).setPiece(piecetoMove);
+        // Add the two steps to the move factory.
+        getMoveFactory().addStep(steps.getX());
+        getMoveFactory().addStep(steps.getY());
+    }
+
+    /**
+     * Kill the pieces contained in the step passed. This method is always used in
+     * combination with {@link #killPiece(Coordinate)}.
+     * 
+     * @param step The step containing the piece to kill
+     */
+    private void killPiece(final Step step) {
+        if (step.getDeadPiece().isPresent()) {
+            killPiece(step.getDeadPiece().get().getX());
+        }
+    }
+
+    /**
+     * Kill the piece in the chosen coordinate. Add the piece to removedPieces
+     * Map.This method is often used in combination with {@link #killPiece(Step)}.
+     * 
+     * @param coord The coordinate where the piece to kill is.
+     */
+    private void killPiece(final Coordinate coord) {
+        final Piece killedPiece = getLogicBoard().getBlocks().get(coord).getPiece().get();
+        final Color deadPieceColor = killedPiece.getColor();
+        // Add the piece to piecesRemoved.
+        this.getPiecesRemoved().get(deadPieceColor).add(killedPiece);
+        // Remove the piece from the board.
+        getLogicBoard().getBlocks().get(coord).removePiece();
+        // Check if the player is still alive.
+        isPlayerStillAlive(deadPieceColor);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public final void start() {
         this.setStatus(GameStatus.IN_PROGRESS);
-        this.winners = Collections.emptySet();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
-    public abstract Set<Move> getAvailableMoves(Coordinate coordinate);
-
-    @Override
-    public final void makeMove(final Move move) {
-        //TODO
+    public final void surrender() {
+        this.killPlayer(this.getActualTurn());
     }
 
-    /** Additional controls based on the game. Called at the end of every Move made.
-     * @param condition to check a certain situation, for example if a piece is eaten
+    /**
+     * Additional controls based on, the game. Called at the end of every Move made.
+     * 
+     * @param condition to check a certain situation, for example if a piece is
+     *                  eaten
      */
     protected abstract void afterMove(boolean condition);
 
-    @Override
-    public final void undoMove() {
-        final List<Coordinate> moveCoord = this.history.undoLastMove().getSteps();
-        final Coordinate lastCoordinate = moveCoord.remove(moveCoord.size() - 1);
-        final Piece pieceToMove = this.logicBoard.getBlock(lastCoordinate).getPiece().get();
-        this.logicBoard.getBlock(moveCoord.get(moveCoord.size() - 1)).setPiece(pieceToMove);
-        //TODO revive dead pieces
-        if (moveCoord.size() >= 2) { //if there were more than 2 coordinate in the move
-            this.history.setMove(new MoveImpl(moveCoord));
+    /**
+     * Check if the game ended, turn by turn, using the strategy pattern.
+     * 
+     * @return An Empty Set if there's no winner yet, a set with only one Player if
+     *         someone won, or a Set with more Players if there was a Tie.
+     */
+    protected abstract Set<Player> winCondition();
+
+    /**
+     * Delete a player and his pieces from the game.
+     * 
+     * @param deafColor the color of the player to kill.
+     * @return the player killed.
+     */
+    protected Player killPlayer(final Color deafColor) {
+        if (getAlivePlayers().remove(getPlayers().get(deafColor))) {
+            getLogicBoard().getBlocks().keySet().stream()
+                    .filter(k -> getLogicBoard().getBlock(k).getPiece().isPresent())
+                    .filter(k -> getLogicBoard().getBlock(k).getPiece().get().getColor().equals(deafColor))
+                    .forEach(k -> {
+                        // Add all the pieces to piecesRemoved.
+                        getPiecesRemoved().get(deafColor).add(getLogicBoard().getBlock(k).getPiece().get());
+                        // Remove the pieces from the board.
+                        getLogicBoard().getBlock(k).removePiece();
+                    });
+            return getPlayers().get(deafColor);
         }
-        IntStream.range(0, players.size() - 1).boxed().forEach(p -> turns.next()); //reset turn
+        throw new IllegalArgumentException(" The player is not present or is alredy dead!");
     }
 
-    @Override
-    public abstract Set<Player> winCondition();
+    /**
+     * Delete a player and his pieces from the game.
+     * 
+     * @param deafPlayer the player to kill.
+     * @return the player killed
+     */
+    protected Player killPlayer(final Player deafPlayer) {
+        return this.killPlayer(
+                getPlayers().keySet().stream().filter(k -> getPlayers().get(k).equals(deafPlayer)).findFirst().get());
+    }
 
-    // GETTERS AND SETTERS METHOD
+    /**
+     * Check if a player is still alive. If not, remove it from AlivePlayer.
+     * 
+     * @param color
+     */
+    private boolean isPlayerStillAlive(final Color color) {
+        if (getPiecesOnBoard().get(color).isEmpty()) {
+            getAlivePlayers().remove(getPlayers().get(color));
+            return false;
+        }
+        return true;
+    }
+
+    /*
+     * /GETTERS AND SETTERS METHOD
+     */
 
     /**
      * @return the logicBoard
@@ -118,9 +242,20 @@ public abstract class AbstractEngine implements Engine {
     }
 
     /**
+     * @return the alivePlayers
+     */
+    protected Set<Player> getAlivePlayers() {
+        return alivePlayers;
+    }
+
+    /**
      * @return the piecesOnBoard
      */
     protected Map<Color, List<Piece>> getPiecesOnBoard() {
+        Map<Color, List<Piece>> piecesOnBoard;
+        piecesOnBoard = getPlayers().keySet().stream().collect(Collectors.toMap(c -> c, c -> Collections.emptyList()));
+        logicBoard.getBlocks().values().stream().filter(b -> b.getPiece().isPresent()).map(b -> b.getPiece().get())
+                .forEach(p -> piecesOnBoard.get(p.getColor()).add(p));
         return piecesOnBoard;
     }
 
@@ -132,25 +267,15 @@ public abstract class AbstractEngine implements Engine {
     }
 
     /**
-     * @return the turns
+     * @return the turnSequence
      */
-    protected Iterator<Color> getTurns() {
-        return turns;
+    protected TurnIterator getTurnSequence() {
+        return turnSequence;
     }
 
-    /**
-     * @param actualTurn the actualTurn to set
-     */
-    protected void setActualTurn(final Color actualTurn) {
-        this.actualTurn = actualTurn;
-    }
-
-    /**
-     * @return the actualTurn
-     */
     @Override
     public final Color getActualTurn() {
-        return actualTurn;
+        return this.turnSequence.getActualTurn();
     }
 
     /**
@@ -165,6 +290,13 @@ public abstract class AbstractEngine implements Engine {
      */
     protected final void setStatus(final GameStatus status) {
         this.status = status;
+    }
+
+    /**
+     * @return the move factory.
+     */
+    protected MoveFactory getMoveFactory() {
+        return moveFactory;
     }
 
     /**

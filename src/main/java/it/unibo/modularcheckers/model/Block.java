@@ -8,23 +8,28 @@ import java.util.Optional;
 public interface Block {
     /**
      * Get the piece over the block.
+     * 
      * @return optional of the piece.
      */
     Optional<Piece> getPiece();
 
     /**
      * Set the piece over the block, if piece already exists, it will removed.
+     * 
      * @param piece the piece to be placed in the block.
      */
     void setPiece(Piece piece);
 
     /**
      * Remove the piece over the block.
+     * 
+     * @return the piece removed.
      */
-    void removePiece();
+    Piece removePiece();
 
     /**
      * Check if the block contains a piece.
+     * 
      * @return true if the piece exists.
      */
     boolean pieceExists();
