@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -102,8 +103,10 @@ public abstract class AbstractEngine implements Engine {
         killPiece(steps.getX());
         killPiece(steps.getY());
         // Move the piece.
-        final Piece piecetoMove = getLogicBoard().getBlock(steps.getX().getCoordinate()).removePiece();
-        getLogicBoard().getBlock(steps.getY().getCoordinate()).setPiece(piecetoMove);
+        final Optional<Piece> piecetoMove = getLogicBoard().getBlock(steps.getX().getCoordinate()).removePiece();
+        if (piecetoMove.isPresent()) {
+            getLogicBoard().getBlock(steps.getY().getCoordinate()).setPiece(piecetoMove.get());
+        }
         // Add the two steps to the move factory.
         getMoveFactory().addStep(steps.getX());
         getMoveFactory().addStep(steps.getY());
