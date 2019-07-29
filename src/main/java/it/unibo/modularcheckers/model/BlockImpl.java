@@ -29,8 +29,8 @@ public class BlockImpl implements Block {
      * remove the piece over the block.
      */
     @Override
-    public Piece removePiece() {
-        final Piece p = this.piece.get();
+    public Optional<Piece> removePiece() {
+        final Optional<Piece> p = this.getPiece();
         this.piece = Optional.empty();
         return p;
     }

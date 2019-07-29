@@ -25,7 +25,7 @@ public interface Block {
      * 
      * @return the piece removed.
      */
-    Piece removePiece();
+    Optional<Piece> removePiece();
 
     /**
      * Check if the block contains a piece.
