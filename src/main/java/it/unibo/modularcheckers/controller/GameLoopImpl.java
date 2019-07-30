@@ -8,11 +8,10 @@ import it.unibo.modularcheckers.model.GameType;
 import it.unibo.modularcheckers.model.Player;
 
 /**
- * Abstract class for GameLoop. Only the constructor is in common. It's possible
- * to use a specific type of Engine but play with a different loop ( for
- * example, play Checkers with Chess rule, etc.)
+ * Basic implementation of GameLoop. This class is the implementation of the
+ * controller part in the MVC pattern.
  */
-public abstract class AbstractGameLoop implements GameLoop {
+public class GameLoopImpl implements GameLoop {
 
     private final Engine engine;
 
@@ -22,7 +21,7 @@ public abstract class AbstractGameLoop implements GameLoop {
      * @param players the Player list, used to create the engine.
      * @param game    the game to be played.
      */
-    public AbstractGameLoop(final List<Player> players, final GameType game) {
+    public GameLoopImpl(final List<Player> players, final GameType game) {
         switch (game) {
         case CHECKERS:
             this.engine = new CheckersEngine(players);
@@ -42,9 +41,11 @@ public abstract class AbstractGameLoop implements GameLoop {
     }
 
     /**
-     * Start the gameLoop. It changes on the implementation.
+     * Start the gameLoop.
      */
     @Override
-    public abstract void startLoop();
+    public void startLoop() {
+
+    }
 
 }

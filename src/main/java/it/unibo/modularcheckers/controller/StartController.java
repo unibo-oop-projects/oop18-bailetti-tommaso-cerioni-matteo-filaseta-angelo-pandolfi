@@ -66,8 +66,8 @@ public class StartController implements StartViewObservable {
     public void newGame() {
         if (Optional.ofNullable(game).isPresent() && Optional.ofNullable(players).isPresent()) {
             // TODO create the new Controller, with its view and model.
-            final GameController gc = new GameControllerImpl(players, game);
-            gc.startGame();
+            final GameLoop gc = new GameLoopImpl(players, game);
+            gc.startLoop();
             this.view.toggleLabel();
         }
 
