@@ -34,4 +34,12 @@ public class MoveImpl implements Move {
        return Collections.unmodifiableList(stepList);
     }
 
+    /**
+     * @see java.lang.Object#toString()
+     */
+    @Override
+    public String toString() {
+        return this.stepList.toString();
+    }
+
 }
