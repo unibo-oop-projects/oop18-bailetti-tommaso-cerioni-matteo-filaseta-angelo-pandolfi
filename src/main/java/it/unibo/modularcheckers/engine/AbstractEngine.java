@@ -90,7 +90,9 @@ public abstract class AbstractEngine implements Engine {
     @Override
     public final Map<Coordinate, Tree<Step>> calculateAllSteps() {
         final Map<Coordinate, Tree<Step>> completeSteps = getLogicBoard().getBlocks().keySet().stream()
-                .collect(Collectors.toMap(c -> c, null));
+                .filter(c -> getLogicBoard().getBlocks().get(c).getPiece().isPresent())
+                .filter(c -> getLogicBoard().getBlocks().get(c).getPiece().get().getColor().equals(getActualTurn()))
+                .collect(Collectors.toMap(c -> c, null)); // TODO
         return Collections.unmodifiableMap(completeSteps);
     }
 

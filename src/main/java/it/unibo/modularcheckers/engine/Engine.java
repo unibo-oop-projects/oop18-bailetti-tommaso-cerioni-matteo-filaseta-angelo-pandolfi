@@ -31,9 +31,10 @@ public interface Engine {
     Color nextTurn();
 
     /**
-     * Calculate the Tree of Steps for every piece on the board.
+     * Calculate the Tree of Steps for every piece on the board of the actualTurn
+     * color.
      * 
-     * @return A map where every piece in that coordinate have his relative
+     * @return A map where every piece in that coordinate have its relative
      *         Step-Tree.
      */
     Map<Coordinate, Tree<Step>> calculateAllSteps();
