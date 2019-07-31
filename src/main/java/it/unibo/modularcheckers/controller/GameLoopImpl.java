@@ -45,6 +45,33 @@ public class GameLoopImpl implements GameLoop {
      */
     @Override
     public void startLoop() {
+        getEngine().start();
+        // TODO View part.
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public final void surrender() {
+        getEngine().surrender();
+        // TODO View part.
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void selectPiece() {
+        // TODO everything.
+
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void makeStepChosen() {
+        // TODO everything.
 
     }
 

@@ -12,4 +12,18 @@ public interface GameLoop {
      */
     void startLoop();
 
+    /**
+     * When the player decide to surrender.
+     */
+    void surrender();
+
+    /**
+     * Select the Piece to move.
+     */
+    void selectPiece();
+
+    /**
+     * Make the step chosen for the selected piece.
+     */
+    void makeStepChosen();
 }
