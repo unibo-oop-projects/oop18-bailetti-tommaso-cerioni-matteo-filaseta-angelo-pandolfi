@@ -16,14 +16,6 @@ import it.unibo.modularcheckers.model.move.Tree;
 public interface Engine {
 
     /**
-     * This method is called to know who's turn is it.
-     * 
-     * @return The Color that has to do the move in the turn in which this method is
-     *         called.
-     */
-    Color getActualTurn();
-
-    /**
      * This method is called when a color ended its turn.
      * 
      * @return the next color in the turn iteration.
@@ -38,6 +30,14 @@ public interface Engine {
      *         Step-Tree.
      */
     Map<Coordinate, Tree<Step>> calculateAllSteps();
+
+    /**
+     * Return the specific Tree of steps of a Piece.
+     * 
+     * @param coordSelected The Coordinate of the piece chosen.
+     * @return A tree containing the steps of the piece chosen.
+     */
+    Tree<Step> getStepTreeFromCoord(Coordinate coordSelected);
 
     /**
      * Execute the steps chosen by the player. (Method ChooseStep)

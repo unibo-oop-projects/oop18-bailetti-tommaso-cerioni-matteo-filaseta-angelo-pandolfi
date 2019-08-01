@@ -2,6 +2,7 @@ package it.unibo.modularcheckers.engine;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -42,6 +43,10 @@ public abstract class AbstractEngine implements Engine {
     private final Map<Color, List<Piece>> piecesRemoved;
     /** The turns sequence. */
     private final TurnIterator turnSequence;
+    /**
+     * Contains all the trees of steps that every piece of the color in turn can do.
+     */
+    private final Map<Coordinate, Tree<Step>> allStepTrees;
     /** Status of the Game. */
     private GameStatus status;
     /** Move Factory to insert moves in History. */
@@ -71,6 +76,7 @@ public abstract class AbstractEngine implements Engine {
         this.alivePlayers = playerList.stream().collect(Collectors.toSet());
         this.piecesRemoved = colorList.stream().collect(Collectors.toMap(c -> c, c -> new ArrayList<>()));
         this.turnSequence = new TurnIteratorSequential(colorList);
+        this.allStepTrees = new HashMap<>();
         this.setStatus(GameStatus.NOT_IN_PROGRESS);
         this.moveFactory = new MoveFactoryImpl();
         this.winners = new HashSet<>();
@@ -93,7 +99,19 @@ public abstract class AbstractEngine implements Engine {
                 .filter(c -> getLogicBoard().getBlocks().get(c).getPiece().isPresent())
                 .filter(c -> getLogicBoard().getBlocks().get(c).getPiece().get().getColor().equals(getActualTurn()))
                 .collect(Collectors.toMap(c -> c, null)); // TODO
-        return Collections.unmodifiableMap(completeSteps);
+        this.allStepTrees.clear();
+        this.allStepTrees.putAll(completeSteps);
+        return Collections.unmodifiableMap(this.allStepTrees);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public Tree<Step> getStepTreeFromCoord(final Coordinate coordSelected) {
+        if (this.allStepTrees.containsKey(coordSelected)) {
+            return this.allStepTrees.get(coordSelected);
+        }
+        throw new IllegalArgumentException("Piece not found in the specified coordinate.");
     }
 
     /**
@@ -278,7 +296,12 @@ public abstract class AbstractEngine implements Engine {
         return turnSequence;
     }
 
-    @Override
+    /**
+     * This method is called to know who's turn is it.
+     * 
+     * @return The Color that has to do the move in the turn in which this method is
+     *         called.
+     */
     public final Color getActualTurn() {
         return this.turnSequence.getActualTurn();
     }
