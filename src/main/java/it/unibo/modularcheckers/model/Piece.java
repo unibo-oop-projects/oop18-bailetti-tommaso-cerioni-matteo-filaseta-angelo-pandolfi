@@ -16,4 +16,10 @@ public interface Piece {
      * @return color of the piece.
      */
     Color getColor();
+
+    /**
+     * Get the relative moveSet of the piece.
+     * @return the relative moveSet.
+     */
+    MoveSet getMoveSet();
 }
