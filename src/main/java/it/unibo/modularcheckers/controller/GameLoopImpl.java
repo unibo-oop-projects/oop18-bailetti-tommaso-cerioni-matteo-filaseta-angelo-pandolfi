@@ -1,11 +1,17 @@
 package it.unibo.modularcheckers.controller;
 
 import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.Optional;
 
 import it.unibo.modularcheckers.engine.CheckersEngine;
 import it.unibo.modularcheckers.engine.Engine;
+import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.GameType;
+import it.unibo.modularcheckers.model.Pair;
 import it.unibo.modularcheckers.model.Player;
+import it.unibo.modularcheckers.model.move.Step;
+import it.unibo.modularcheckers.model.move.Tree;
 
 /**
  * Basic implementation of GameLoop. This class is the implementation of the
@@ -14,6 +20,9 @@ import it.unibo.modularcheckers.model.Player;
 public class GameLoopImpl implements GameLoop {
 
     private final Engine engine;
+
+    private Optional<Coordinate> pieceSelected;
+    private boolean moveStillInProgress;
 
     /**
      * Create the GameLoop and choose the engine to use.
@@ -31,13 +40,31 @@ public class GameLoopImpl implements GameLoop {
         default:
             throw new IllegalArgumentException("Unknown Game.");
         }
+        this.pieceSelected = Optional.empty();
+        setmoveStillInProgress(false);
     }
 
     /**
      * @return the Engine of the GameLoop.
      */
-    public final Engine getEngine() {
+    private Engine getEngine() {
         return engine;
+    }
+
+    /**
+     * @return true if the move is still in progress, false otherwise.
+     */
+    private boolean isMoveStillinProgress() {
+        return moveStillInProgress;
+    }
+
+    /**
+     * Update the Status of moveStillInProgress.
+     * 
+     * @param moveStillInProgress
+     */
+    private void setmoveStillInProgress(final boolean moveStillInProgress) {
+        this.moveStillInProgress = moveStillInProgress;
     }
 
     /**
@@ -61,18 +88,42 @@ public class GameLoopImpl implements GameLoop {
      * {@inheritDoc}
      */
     @Override
-    public void selectPiece() {
-        // TODO everything.
-
+    public void selectPiece(final Optional<Coordinate> selectedPiece) {
+        if (isMoveStillinProgress()) {
+            throw new IllegalStateException("You can't select a new piece.");
+        }
+        this.pieceSelected = selectedPiece;
+        // TODO View part.
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    public void makeStepChosen() {
-        // TODO everything.
-
+    public void makeStepChosen(final Coordinate whereToMove) {
+        // TODO View Part.
+        // Check if the piece was previously selected.
+        if (this.pieceSelected.isEmpty()) {
+            throw new IllegalStateException("No piece selected!");
+        }
+        setmoveStillInProgress(true);
+        Tree<Step> selectedPieceStepTree = this.getEngine().getStepTreeFromCoord(pieceSelected.get());
+        final Optional<Step> stepFound = selectedPieceStepTree.getFirstChildren().stream()
+                .filter(s -> s.getCoordinate().equals(whereToMove)).findFirst();
+        if (stepFound.isEmpty()) {
+            throw new NoSuchElementException("No steps available for the coordinate: " + whereToMove.toString());
+        }
+        // Execute the step StepFound.
+        getEngine().executeStep(new Pair<>(selectedPieceStepTree.getRoot(), stepFound.get()));
+        selectedPieceStepTree = selectedPieceStepTree.getChildren().stream()
+                .filter(t -> t.getRoot().getCoordinate().equals(whereToMove)).findFirst().get();
+        // change turn if the same piece cannot move again.
+        if (selectedPieceStepTree.getChildren().isEmpty()) {
+            setmoveStillInProgress(false);
+            getEngine().nextTurn();
+            getEngine().calculateAllSteps();
+        }
+        // TODO UPDATE VIEW
     }
 
 }
