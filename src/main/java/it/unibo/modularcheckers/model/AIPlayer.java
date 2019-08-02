@@ -1,5 +1,8 @@
 package it.unibo.modularcheckers.model;
 
+import java.util.Optional;
+import java.util.Set;
+
 import it.unibo.modularcheckers.model.move.Step;
 import it.unibo.modularcheckers.model.move.Tree;
 
@@ -15,6 +18,20 @@ public class AIPlayer extends AbstractPlayer {
      */
     public AIPlayer(final String playerName) {
         super(playerName);
+    }
+
+    /**
+     * The piece is chosen randomly. {@inheritDoc}
+     *
+     */
+    @Override
+    public Optional<Coordinate> selectedPiece(final Set<Coordinate> movablePieces) {
+        final Optional<Coordinate> chosenPiece = movablePieces.stream().findAny();
+        if (chosenPiece.isEmpty()) {
+            throw new IllegalStateException("No pieces can move.");
+        }
+        return chosenPiece;
+
     }
 
     /**

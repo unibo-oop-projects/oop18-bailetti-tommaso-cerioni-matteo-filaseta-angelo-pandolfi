@@ -1,5 +1,8 @@
 package it.unibo.modularcheckers.model;
 
+import java.util.Optional;
+import java.util.Set;
+
 import it.unibo.modularcheckers.model.move.Step;
 import it.unibo.modularcheckers.model.move.Tree;
 
@@ -14,6 +17,15 @@ public interface Player {
      * @return A string containing the name of the Player.
      */
     String getName();
+
+    /**
+     * Select a piece to move on the Chessboard.
+     * 
+     * @param movablePieces A set containing all the coordinates of the pieces thta
+     *                      can move on the Chessboard.
+     * @return the coordinate of the piece that will move.
+     */
+    Optional<Coordinate> selectedPiece(Set<Coordinate> movablePieces);
 
     /**
      * The player choose the step from all the possible pool of legal steps. Note: A

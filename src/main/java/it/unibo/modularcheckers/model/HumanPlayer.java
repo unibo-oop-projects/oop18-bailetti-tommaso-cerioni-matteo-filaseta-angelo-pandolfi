@@ -1,5 +1,8 @@
 package it.unibo.modularcheckers.model;
 
+import java.util.Optional;
+import java.util.Set;
+
 import it.unibo.modularcheckers.model.move.Step;
 import it.unibo.modularcheckers.model.move.Tree;
 
@@ -16,6 +19,15 @@ public class HumanPlayer extends AbstractPlayer {
      */
     public HumanPlayer(final String playerName) {
         super(playerName);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Optional<Coordinate> selectedPiece(final Set<Coordinate> movablePieces) {
+        // TODO Auto-generated method stub
+        return null;
     }
 
     /**

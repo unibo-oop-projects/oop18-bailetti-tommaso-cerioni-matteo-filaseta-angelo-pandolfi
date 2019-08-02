@@ -84,7 +84,7 @@ public class StepImpl implements Step {
         if (getClass() != obj.getClass()) {
             return false;
         }
-        StepImpl other = (StepImpl) obj;
+        final StepImpl other = (StepImpl) obj;
         if (coordinate == null) {
             if (other.coordinate != null) {
                 return false;
