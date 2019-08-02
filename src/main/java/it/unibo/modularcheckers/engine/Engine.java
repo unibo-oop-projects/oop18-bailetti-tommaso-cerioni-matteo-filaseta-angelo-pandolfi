@@ -5,6 +5,7 @@ import java.util.Map;
 import it.unibo.modularcheckers.model.Color;
 import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.Pair;
+import it.unibo.modularcheckers.model.Player;
 import it.unibo.modularcheckers.model.move.Step;
 import it.unibo.modularcheckers.model.move.Tree;
 
@@ -21,6 +22,14 @@ public interface Engine {
      * @return the next color in the turn iteration.
      */
     Color nextTurn();
+
+    /**
+     * This method is called to return the player that needs to choose the move to
+     * do.
+     * 
+     * @return the Player whose turn is now.
+     */
+    Player getActualPlayer();
 
     /**
      * Calculate the Tree of Steps for every piece on the board of the actualTurn

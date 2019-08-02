@@ -43,12 +43,6 @@ public abstract class AbstractEngine implements Engine {
     private final Map<Color, List<Piece>> piecesRemoved;
     /** The turns sequence. */
     private final TurnIterator turnSequence;
-    /**
-     * Contains all the trees of steps that every piece of the color in turn can do.
-     */
-    private final Map<Coordinate, Tree<Step>> allStepTrees;
-    /** Status of the Game. */
-    private GameStatus status;
     /** Move Factory to insert moves in History. */
     private final MoveFactory moveFactory;
     /**
@@ -56,6 +50,12 @@ public abstract class AbstractEngine implements Engine {
      * still in progress.
      */
     private final Set<Player> winners;
+    /** Status of the Game. */
+    private GameStatus status;
+    /**
+     * Contains all the trees of steps that every piece of the color in turn can do.
+     */
+    private final Map<Coordinate, Tree<Step>> allStepTrees;
 
     /**
      * Sole constructor. (For invocation by subclass constructors, typically
@@ -76,10 +76,10 @@ public abstract class AbstractEngine implements Engine {
         this.alivePlayers = playerList.stream().collect(Collectors.toSet());
         this.piecesRemoved = colorList.stream().collect(Collectors.toMap(c -> c, c -> new ArrayList<>()));
         this.turnSequence = new TurnIteratorSequential(colorList);
-        this.allStepTrees = new HashMap<>();
-        this.setStatus(GameStatus.NOT_IN_PROGRESS);
         this.moveFactory = new MoveFactoryImpl();
         this.winners = new HashSet<>();
+        this.setStatus(GameStatus.NOT_IN_PROGRESS);
+        this.allStepTrees = new HashMap<>();
     }
 
     /**
@@ -88,6 +88,14 @@ public abstract class AbstractEngine implements Engine {
     @Override
     public final Color nextTurn() {
         return this.getTurnSequence().next();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public final Player getActualPlayer() {
+        return getPlayers().get(getActualTurn());
     }
 
     /**
@@ -121,7 +129,7 @@ public abstract class AbstractEngine implements Engine {
     public final void executeStep(final Pair<Step, Step> steps) {
         // Kill the pieces.
         killPiece(steps.getX());
-        killPiece(steps.getY());
+        checkIfSomeoneDied(killPiece(steps.getY()));
         // Move the piece.
         final Optional<Piece> piecetoMove = getLogicBoard().getBlock(steps.getX().getCoordinate()).removePiece();
         if (piecetoMove.isPresent()) {
@@ -130,35 +138,6 @@ public abstract class AbstractEngine implements Engine {
         // Add the two steps to the move factory.
         getMoveFactory().addStep(steps.getX());
         getMoveFactory().addStep(steps.getY());
-    }
-
-    /**
-     * Kill the pieces contained in the step passed. This method is always used in
-     * combination with {@link #killPiece(Coordinate)}.
-     * 
-     * @param step The step containing the piece to kill
-     */
-    private void killPiece(final Step step) {
-        if (step.getDeadPiece().isPresent()) {
-            killPiece(step.getDeadPiece().get().getX());
-        }
-    }
-
-    /**
-     * Kill the piece in the chosen coordinate. Add the piece to removedPieces
-     * Map.This method is often used in combination with {@link #killPiece(Step)}.
-     * 
-     * @param coord The coordinate where the piece to kill is.
-     */
-    private void killPiece(final Coordinate coord) {
-        final Piece killedPiece = getLogicBoard().getBlocks().get(coord).getPiece().get();
-        final Color deadPieceColor = killedPiece.getColor();
-        // Add the piece to piecesRemoved.
-        this.getPiecesRemoved().get(deadPieceColor).add(killedPiece);
-        // Remove the piece from the board.
-        getLogicBoard().getBlocks().get(coord).removePiece();
-        // Check if the player is still alive.
-        isPlayerStillAlive(deadPieceColor);
     }
 
     /**
@@ -178,12 +157,16 @@ public abstract class AbstractEngine implements Engine {
     }
 
     /**
-     * Additional controls based on, the game. Called at the end of every Move made.
-     * 
-     * @param condition to check a certain situation, for example if a piece is
-     *                  eaten
+     * PROTECTED METHODS.
      */
-    protected abstract void afterMove(boolean condition);
+
+    /**
+     * Called at the end of every Step made. Does additional instruction if a piece
+     * died during the step.
+     * 
+     * @param someoneDied true if a piece died during the step, false otherwise.
+     */
+    protected abstract void checkIfSomeoneDied(boolean someoneDied);
 
     /**
      * Check if the game ended, turn by turn, using the strategy pattern.
@@ -194,36 +177,40 @@ public abstract class AbstractEngine implements Engine {
     protected abstract Set<Player> winCondition();
 
     /**
-     * Delete a player and his pieces from the game.
-     * 
-     * @param deafColor the color of the player to kill.
-     * @return the player killed.
+     * PRIVATE METHODS.
      */
-    protected Player killPlayer(final Color deafColor) {
-        if (getAlivePlayers().remove(getPlayers().get(deafColor))) {
-            getLogicBoard().getBlocks().keySet().stream()
-                    .filter(k -> getLogicBoard().getBlock(k).getPiece().isPresent())
-                    .filter(k -> getLogicBoard().getBlock(k).getPiece().get().getColor().equals(deafColor))
-                    .forEach(k -> {
-                        // Add all the pieces to piecesRemoved.
-                        getPiecesRemoved().get(deafColor).add(getLogicBoard().getBlock(k).getPiece().get());
-                        // Remove the pieces from the board.
-                        getLogicBoard().getBlock(k).removePiece();
-                    });
-            return getPlayers().get(deafColor);
-        }
-        throw new IllegalArgumentException(" The player is not present or is alredy dead!");
+
+    /**
+     * Kill the piece in the chosen coordinate. Add the piece to removedPieces
+     * Map.This method is often used in combination with {@link #killPiece(Step)}.
+     * 
+     * @param coord The coordinate where the piece to kill is.
+     * @return true, because the piece will always be killed. The passed coordinate
+     *         is always correct.
+     */
+    private boolean killPiece(final Coordinate coord) {
+        final Piece killedPiece = getLogicBoard().getBlocks().get(coord).getPiece().get();
+        final Color deadPieceColor = killedPiece.getColor();
+        // Add the piece to piecesRemoved.
+        this.getPiecesRemoved().get(deadPieceColor).add(killedPiece);
+        // Remove the piece from the board.
+        getLogicBoard().getBlocks().get(coord).removePiece();
+        // Check if the player is still alive.
+        isPlayerStillAlive(deadPieceColor);
+        return true;
     }
 
     /**
-     * Delete a player and his pieces from the game.
+     * Kill the pieces contained in the step passed. This method is always used in
+     * combination with {@link #killPiece(Coordinate)}.
      * 
-     * @param deafPlayer the player to kill.
-     * @return the player killed
+     * @param step The step containing the piece to kill
      */
-    protected Player killPlayer(final Player deafPlayer) {
-        return this.killPlayer(
-                getPlayers().keySet().stream().filter(k -> getPlayers().get(k).equals(deafPlayer)).findFirst().get());
+    private boolean killPiece(final Step step) {
+        if (step.getDeadPiece().isPresent()) {
+            return killPiece(step.getDeadPiece().get().getX());
+        }
+        return false;
     }
 
     /**
@@ -237,6 +224,28 @@ public abstract class AbstractEngine implements Engine {
             return false;
         }
         return true;
+    }
+
+    /**
+     * Delete a player and his pieces from the game.
+     * 
+     * @param deafColor the color of the player to kill.
+     * @return the player killed.
+     */
+    private Player killPlayer(final Color deafColor) {
+        if (getAlivePlayers().remove(getPlayers().get(deafColor))) {
+            getLogicBoard().getBlocks().keySet().stream()
+                    .filter(k -> getLogicBoard().getBlock(k).getPiece().isPresent())
+                    .filter(k -> getLogicBoard().getBlock(k).getPiece().get().getColor().equals(deafColor))
+                    .forEach(k -> {
+                        // Add all the pieces to piecesRemoved.
+                        getPiecesRemoved().get(deafColor).add(getLogicBoard().getBlock(k).getPiece().get());
+                        // Remove the pieces from the board.
+                        getLogicBoard().getBlock(k).removePiece();
+                    });
+            return getPlayers().get(deafColor);
+        }
+        throw new IllegalArgumentException(" The player is not present or is alredy dead!");
     }
 
     /*

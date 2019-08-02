@@ -70,10 +70,12 @@ public class CheckersEngine extends AbstractEngine {
 
     @Override
     /**
+     * {@inerithDoc}
+     * 
      * @param condition In this case, if the actual color ate something, the counter
      *                  resets.
      */
-    protected void afterMove(final boolean condition) {
+    protected void checkIfSomeoneDied(final boolean condition) {
         if (condition) {
             this.movesCounter.replace(getActualTurn(), 0);
         } else {
