@@ -2,7 +2,6 @@ package it.unibo.modularcheckers;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
 
 import java.util.Optional;
 
@@ -10,6 +9,7 @@ import org.junit.Test;
 
 import it.unibo.modularcheckers.model.Color;
 import it.unibo.modularcheckers.model.Coordinate;
+import it.unibo.modularcheckers.model.MoveSet;
 import it.unibo.modularcheckers.model.Pair;
 import it.unibo.modularcheckers.model.Piece;
 import it.unibo.modularcheckers.model.PieceType;
@@ -23,7 +23,7 @@ import it.unibo.modularcheckers.util.InfiniteXCoordinateFactory;
  */
 public class StepTest {
 
-    private CoordinateFactory cFactory = new InfiniteXCoordinateFactory();
+    private final CoordinateFactory cFactory = new InfiniteXCoordinateFactory();
     private final Step s0 = new StepImpl(cFactory.next(), new Pair<>(cFactory.next(), new Man(Color.WHITE)));
     private final Step s1 = new StepImpl(cFactory.next(), new Pair<>(cFactory.next(), new Man(Color.BLACK)));
     private final Step s2 = new StepImpl(cFactory.next(), new Pair<>(cFactory.next(), new Man(Color.WHITE)));
@@ -49,10 +49,10 @@ public class StepTest {
         assertFalse("s1 is not equal to sDead", s1.equals(sDead));
         assertFalse("s2 is not equal to sDead", s2.equals(sDead));
         System.out.println("Now testing equals method. True Cases.");
-        assertTrue("Testing equals metod on s0", s0.equals(effectiveS0));
-        assertTrue("Testing equals metod on s1", s1.equals(effectiveS1));
-        assertTrue("Testing equals metod on s2", s2.equals(effectiveS2));
-        assertTrue("Testing equals metod on sDead", sDead.equals(effectiveSDead));
+        assertEquals("Testing equals metod on s0", s0, effectiveS0);
+        assertEquals("Testing equals metod on s1", s1, effectiveS1);
+        assertEquals("Testing equals metod on s2", s2, effectiveS2);
+        assertEquals("Testing equals metod on sDead", sDead, effectiveSDead);
     }
 
     /**
@@ -60,20 +60,23 @@ public class StepTest {
      */
     @Test
     public void testGettersMethod() {
-        assertEquals(new Coordinate(0, 0), s0.getCoordinate());
-        assertEquals(new Coordinate(1, 1), s1.getCoordinate());
-        assertEquals(new Coordinate(2, 2), s2.getCoordinate());
-        assertEquals(new Coordinate(3, 3), sDead.getCoordinate());
+        assertEquals("Testing getter method for coordinate of s0.", new Coordinate(0, 0), s0.getCoordinate());
+        assertEquals("Testing getter method for coordinate of s1.", new Coordinate(1, 1), s1.getCoordinate());
+        assertEquals("Testing getter method for coordinate of s2.", new Coordinate(2, 2), s2.getCoordinate());
+        assertEquals("Testing getter method for coordinate of sDead.", new Coordinate(3, 3), sDead.getCoordinate());
 
-        assertEquals(Optional.of(new Pair<>(new Coordinate(1, 0), new Man(Color.WHITE))), s0.getDeadPiece());
-        assertEquals(Optional.of(new Pair<>(new Coordinate(2, 1), new Man(Color.BLACK))), s1.getDeadPiece());
-        assertEquals(Optional.of(new Pair<>(new Coordinate(3, 2), new Man(Color.WHITE))), s2.getDeadPiece());
-        assertEquals(Optional.empty(), sDead.getDeadPiece());
+        assertEquals("Testing getter method for Pair of s0.",
+                Optional.of(new Pair<>(new Coordinate(1, 0), new Man(Color.WHITE))), s0.getDeadPiece());
+        assertEquals("Testing getter method for Pair of s1.",
+                Optional.of(new Pair<>(new Coordinate(2, 1), new Man(Color.BLACK))), s1.getDeadPiece());
+        assertEquals("Testing getter method for Pair of s2.",
+                Optional.of(new Pair<>(new Coordinate(3, 2), new Man(Color.WHITE))), s2.getDeadPiece());
+        assertEquals("Testing getter method for Pair of sDead.", Optional.empty(), sDead.getDeadPiece());
     }
 
     private final class Man implements Piece {
 
-        private Color c;
+        private final Color c;
 
         /**
          * 
@@ -113,7 +116,7 @@ public class StepTest {
             if (getClass() != obj.getClass()) {
                 return false;
             }
-            Man other = (Man) obj;
+            final Man other = (Man) obj;
             if (!getEnclosingInstance().equals(other.getEnclosingInstance())) {
                 return false;
             }
@@ -125,6 +128,12 @@ public class StepTest {
 
         private StepTest getEnclosingInstance() {
             return StepTest.this;
+        }
+
+        @Override
+        public MoveSet getMoveSet() {
+            // YOLO SWAG
+            return null;
         }
     }
 
