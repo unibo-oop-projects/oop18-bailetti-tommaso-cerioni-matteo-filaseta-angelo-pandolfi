@@ -20,9 +20,9 @@ public class ChessboardImpl implements Chessboard {
      */
     public static final int DEFAULT_HEIGHT = 8;
 
-    private Map<Coordinate, Block> map = new HashMap<>();
-    private int width;
-    private int height;
+    private final Map<Coordinate, Block> map = new HashMap<>();
+    private final int width;
+    private final int height;
 
     /**
      * Initialize the map with the parameterised dimension.
@@ -39,8 +39,8 @@ public class ChessboardImpl implements Chessboard {
 
         for (int w = 0; w < width; w++) {
             for (int h = 0; h < height; h++) {
-                Coordinate key = new Coordinate(w, h);
-                Block value = new BlockImpl();
+                final Coordinate key = new Coordinate(w, h);
+                final Block value = new BlockImpl();
                 this.map.put(key, value);
             }
 
