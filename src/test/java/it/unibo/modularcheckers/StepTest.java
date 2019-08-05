@@ -120,10 +120,7 @@ public class StepTest {
             if (!getEnclosingInstance().equals(other.getEnclosingInstance())) {
                 return false;
             }
-            if (c != other.c) {
-                return false;
-            }
-            return true;
+            return c == other.c;
         }
 
         private StepTest getEnclosingInstance() {

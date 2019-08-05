@@ -47,7 +47,9 @@ public class ChessboardTest {
         try {
             chessboard.getBlocks().put(new Coordinate(1, 2), new BlockImpl());
             fail("getBlocks must return an Unmodifiable Map");
-        } catch (UnsupportedOperationException e) { }
+        } catch (UnsupportedOperationException e) {
+            System.out.println("Exception thrown correctly: " + e.toString());
+        }
     }
 
     /**

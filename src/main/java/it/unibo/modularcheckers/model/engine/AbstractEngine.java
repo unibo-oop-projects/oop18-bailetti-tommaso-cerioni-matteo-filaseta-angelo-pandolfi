@@ -86,14 +86,6 @@ public abstract class AbstractEngine implements Engine {
      * {@inheritDoc}
      */
     @Override
-    public final Color nextTurn() {
-        return this.getTurnSequence().next();
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
     public final Player getActualPlayer() {
         return getPlayers().get(getActualTurn());
     }
@@ -144,8 +136,19 @@ public abstract class AbstractEngine implements Engine {
      * {@inheritDoc}
      */
     @Override
+    public void moveFinished() {
+        getHistory().setMove(getMoveFactory().returnMove());
+        nextTurn();
+        calculateAllSteps();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public final void start() {
         this.setStatus(GameStatus.IN_PROGRESS);
+        calculateAllSteps();
     }
 
     /**
@@ -180,6 +183,20 @@ public abstract class AbstractEngine implements Engine {
      * PRIVATE METHODS.
      */
 
+    /**
+     * This method is called when a color ends its turn.
+     * 
+     * @return the next color in the turn iteration.
+     */
+    private Color nextTurn() {
+        return this.getTurnSequence().next();
+    }
+
+    /**
+     * 
+     * @param coord the coordinate of the piece on the Chessboard.
+     * @return A tree of Steps, containing all the steps that the piece can do.
+     */
     private Tree<Step> calculateTreeFromCoordinate(final Coordinate coord) {
         return null; // TODO
     }
