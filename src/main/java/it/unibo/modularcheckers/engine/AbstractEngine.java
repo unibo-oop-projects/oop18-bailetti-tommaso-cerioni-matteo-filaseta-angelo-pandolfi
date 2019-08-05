@@ -106,7 +106,7 @@ public abstract class AbstractEngine implements Engine {
         final Map<Coordinate, Tree<Step>> completeSteps = getLogicBoard().getBlocks().keySet().stream()
                 .filter(c -> getLogicBoard().getBlocks().get(c).getPiece().isPresent())
                 .filter(c -> getLogicBoard().getBlocks().get(c).getPiece().get().getColor().equals(getActualTurn()))
-                .collect(Collectors.toMap(c -> c, null)); // TODO
+                .collect(Collectors.toMap(c -> c, c -> calculateTreeFromCoordinate(c)));
         this.allStepTrees.clear();
         this.allStepTrees.putAll(completeSteps);
         return Collections.unmodifiableMap(this.allStepTrees);
@@ -179,6 +179,10 @@ public abstract class AbstractEngine implements Engine {
     /**
      * PRIVATE METHODS.
      */
+
+    private Tree<Step> calculateTreeFromCoordinate(final Coordinate coord) {
+        return null; // TODO
+    }
 
     /**
      * Kill the piece in the chosen coordinate. Add the piece to removedPieces
