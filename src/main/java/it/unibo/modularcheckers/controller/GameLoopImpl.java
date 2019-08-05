@@ -4,12 +4,12 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Optional;
 
-import it.unibo.modularcheckers.engine.CheckersEngine;
-import it.unibo.modularcheckers.engine.Engine;
+import it.unibo.modularcheckers.checkers.model.engine.CheckersEngine;
 import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.GameType;
 import it.unibo.modularcheckers.model.Pair;
 import it.unibo.modularcheckers.model.Player;
+import it.unibo.modularcheckers.model.engine.Engine;
 import it.unibo.modularcheckers.model.move.Step;
 import it.unibo.modularcheckers.model.move.Tree;
 

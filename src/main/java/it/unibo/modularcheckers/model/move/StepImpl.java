@@ -4,7 +4,7 @@ import java.util.Optional;
 
 import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.Pair;
-import it.unibo.modularcheckers.model.Piece;
+import it.unibo.modularcheckers.model.piece.Piece;
 
 /**
  * Basic implementation of Step.

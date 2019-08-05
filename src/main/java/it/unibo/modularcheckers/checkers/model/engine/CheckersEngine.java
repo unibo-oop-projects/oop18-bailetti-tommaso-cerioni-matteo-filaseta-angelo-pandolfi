@@ -1,4 +1,4 @@
-package it.unibo.modularcheckers.engine;
+package it.unibo.modularcheckers.checkers.model.engine;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -10,6 +10,8 @@ import it.unibo.modularcheckers.model.Chessboard;
 import it.unibo.modularcheckers.model.ChessboardImpl;
 import it.unibo.modularcheckers.model.Color;
 import it.unibo.modularcheckers.model.Player;
+import it.unibo.modularcheckers.model.engine.AbstractEngine;
+import it.unibo.modularcheckers.model.engine.GameStatus;
 
 /**
  * The Engine designated to play the game "Checkers".
@@ -51,7 +53,7 @@ public class CheckersEngine extends AbstractEngine {
     /*
      * A winner is declared if only a color have any piece left on the board.
      * 
-     * @see it.unibo.modularcheckers.engine.AbstractEngine#winCondition()
+     * @see it.unibo.modularcheckers.model.engine.AbstractEngine#winCondition()
      */
     @Override
     protected Set<Player> winCondition() {

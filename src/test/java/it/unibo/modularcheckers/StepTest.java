@@ -11,10 +11,10 @@ import it.unibo.modularcheckers.model.Color;
 import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.MoveSet;
 import it.unibo.modularcheckers.model.Pair;
-import it.unibo.modularcheckers.model.Piece;
-import it.unibo.modularcheckers.model.PieceType;
 import it.unibo.modularcheckers.model.move.Step;
 import it.unibo.modularcheckers.model.move.StepImpl;
+import it.unibo.modularcheckers.model.piece.Piece;
+import it.unibo.modularcheckers.model.piece.PieceType;
 import it.unibo.modularcheckers.util.CoordinateFactory;
 import it.unibo.modularcheckers.util.InfiniteXCoordinateFactory;
 

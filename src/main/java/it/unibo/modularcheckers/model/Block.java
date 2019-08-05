@@ -2,6 +2,8 @@ package it.unibo.modularcheckers.model;
 
 import java.util.Optional;
 
+import it.unibo.modularcheckers.model.piece.Piece;
+
 /**
  * The block of a chessboard.
  */

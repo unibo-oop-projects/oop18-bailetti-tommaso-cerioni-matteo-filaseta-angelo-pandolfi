@@ -1,4 +1,4 @@
-package it.unibo.modularcheckers.engine;
+package it.unibo.modularcheckers.model.engine;
 
 /**
  * Status of the game in a specific time.

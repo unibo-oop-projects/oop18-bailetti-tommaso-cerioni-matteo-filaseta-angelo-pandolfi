@@ -1,4 +1,4 @@
-package it.unibo.modularcheckers.engine;
+package it.unibo.modularcheckers.model.engine;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -16,7 +16,6 @@ import it.unibo.modularcheckers.model.Color;
 import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.History;
 import it.unibo.modularcheckers.model.Pair;
-import it.unibo.modularcheckers.model.Piece;
 import it.unibo.modularcheckers.model.Player;
 import it.unibo.modularcheckers.model.TurnIterator;
 import it.unibo.modularcheckers.model.TurnIteratorSequential;
@@ -24,6 +23,7 @@ import it.unibo.modularcheckers.model.move.MoveFactory;
 import it.unibo.modularcheckers.model.move.MoveFactoryImpl;
 import it.unibo.modularcheckers.model.move.Step;
 import it.unibo.modularcheckers.model.move.Tree;
+import it.unibo.modularcheckers.model.piece.Piece;
 
 /**
  * The abstract Engine can be sub-classed to create Engines with different

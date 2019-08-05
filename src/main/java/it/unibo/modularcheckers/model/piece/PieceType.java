@@ -1,4 +1,4 @@
-package it.unibo.modularcheckers.model;
+package it.unibo.modularcheckers.model.piece;
 
 /**
  * Type Enum.

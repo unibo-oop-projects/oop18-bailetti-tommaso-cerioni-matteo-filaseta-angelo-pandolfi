@@ -1,4 +1,7 @@
-package it.unibo.modularcheckers.model;
+package it.unibo.modularcheckers.model.piece;
+
+import it.unibo.modularcheckers.model.Color;
+import it.unibo.modularcheckers.model.MoveSet;
 
 /**
  *  Interface for the Piece class.
