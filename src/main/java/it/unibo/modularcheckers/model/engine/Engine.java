@@ -2,7 +2,6 @@ package it.unibo.modularcheckers.model.engine;
 
 import java.util.Map;
 
-import it.unibo.modularcheckers.model.Color;
 import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.Pair;
 import it.unibo.modularcheckers.model.Player;
@@ -15,13 +14,6 @@ import it.unibo.modularcheckers.model.move.Tree;
  * if the Engine decide it is legal.
  */
 public interface Engine {
-
-    /**
-     * This method is called when a color ended its turn.
-     * 
-     * @return the next color in the turn iteration.
-     */
-    Color nextTurn();
 
     /**
      * This method is called to return the player that needs to choose the move to
@@ -55,6 +47,12 @@ public interface Engine {
      *              step containing the coordinate where to move.
      */
     void executeStep(Pair<Step, Step> steps);
+
+    /**
+     * Called when the Tree of step is over. Adds the move to the History, skips to
+     * the next Turn and calculates all the new StepTrees.
+     */
+    void moveFinished();
 
     /**
      * Start the game.

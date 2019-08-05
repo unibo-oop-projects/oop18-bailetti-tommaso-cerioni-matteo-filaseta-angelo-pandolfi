@@ -120,8 +120,7 @@ public class GameLoopImpl implements GameLoop {
         // change turn if the same piece cannot move again.
         if (selectedPieceStepTree.getChildren().isEmpty()) {
             setmoveStillInProgress(false);
-            getEngine().nextTurn();
-            getEngine().calculateAllSteps();
+            getEngine().moveFinished();
         }
         // TODO UPDATE VIEW
     }
