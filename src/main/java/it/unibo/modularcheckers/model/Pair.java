@@ -8,8 +8,8 @@ package it.unibo.modularcheckers.model;
  */
 public class Pair<X, Y> {
 
-    private final X x;
-    private final Y y;
+    private X x;
+    private Y y;
 
     /**
      * Pair default constructor.
@@ -36,6 +36,20 @@ public class Pair<X, Y> {
      */
     public Y getY() {
         return y;
+    }
+
+    /**
+     * @param x the x to set
+     */
+    public void setX(final X x) {
+        this.x = x;
+    }
+
+    /**
+     * @param y the y to set
+     */
+    public void setY(final Y y) {
+        this.y = y;
     }
 
     /**
