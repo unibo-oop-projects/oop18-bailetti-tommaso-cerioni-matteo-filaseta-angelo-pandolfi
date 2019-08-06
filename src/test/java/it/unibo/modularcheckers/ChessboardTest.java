@@ -7,10 +7,12 @@ import static org.junit.Assert.fail;
 
 import org.junit.Test;
 
+import it.unibo.modularcheckers.checkers.model.piece.Man;
 import it.unibo.modularcheckers.model.Block;
 import it.unibo.modularcheckers.model.BlockImpl;
 import it.unibo.modularcheckers.model.Chessboard;
 import it.unibo.modularcheckers.model.ChessboardImpl;
+import it.unibo.modularcheckers.model.Color;
 import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.Pair;
 
@@ -55,13 +57,13 @@ public class ChessboardTest {
     /**
      * test the reset method.
      */
-    /*@Test
+    @Test
     public void testReset() {
         final Chessboard chessboard = initChessboard(8, 8);
         final Coordinate c = new Coordinate(1, 1);
-        chessboard.getBlock(c).setPiece(new PieceImpl(9)); TODO REMOVE COMMENT AND USE A REAL PIECE !
+        chessboard.getBlock(c).setPiece(new Man(Color.WHITE));
         chessboard.reset();
         assertFalse("reset must remove all pieces from the blocks!", chessboard.getBlock(c).pieceExists());
-    }*/
+    }
 
 }
