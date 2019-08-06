@@ -3,32 +3,8 @@ package it.unibo.modularcheckers.model.move;
 /**
  * Factory to create moves.
  */
-public interface MoveFactory {
+public interface MoveFactory extends BaseConstructionFactory<Step> {
 
-    /**
-     * Add a step to the move.
-     * 
-     * @param step the step to add.
-     */
-    void addStep(Step step);
-
-    /**
-     * Removes the last step inserted.
-     * 
-     * @return the Step removed.
-     */
-    Step removeStep();
-
-    /**
-     * Delete all the steps of the list.
-     */
-    void resetMove();
-
-    /**
-     * Get the move generated.
-     * 
-     * @return The move generated.
-     */
     Move returnMove();
 
     /**

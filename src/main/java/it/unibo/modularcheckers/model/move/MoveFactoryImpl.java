@@ -23,7 +23,7 @@ public class MoveFactoryImpl implements MoveFactory {
      * {@inheritDoc}
      */
     @Override
-    public void addStep(final Step step) {
+    public void addValue(final Step step) {
         this.stepOrderedSet.add(step);
     }
 
@@ -31,7 +31,7 @@ public class MoveFactoryImpl implements MoveFactory {
      * {@inheritDoc}
      */
     @Override
-    public Step removeStep() {
+    public Step removeValue() {
         final Step lastElem = this.stepOrderedSet.stream().skip(stepOrderedSet.size() - 1).findFirst().get();
         this.stepOrderedSet.remove(lastElem);
         return lastElem;
@@ -41,7 +41,7 @@ public class MoveFactoryImpl implements MoveFactory {
      * {@inheritDoc}
      */
     @Override
-    public void resetMove() {
+    public void reset() {
         this.stepOrderedSet.clear();
     }
 
@@ -63,19 +63,19 @@ public class MoveFactoryImpl implements MoveFactory {
     public Move fromTree(final Tree<Step> stepTree) {
         Tree<Step> navigableTree = stepTree;
         if (!stepOrderedSet.isEmpty()) {
-            this.resetMove();
+            this.reset();
         }
-        this.addStep(navigableTree.getRoot());
+        this.addValue(navigableTree.getRoot());
         do {
             if (navigableTree.getChildren().size() <= 1) {
                 navigableTree = navigableTree.getChildren().stream().findAny().get();
-                this.addStep(navigableTree.getRoot());
+                this.addValue(navigableTree.getRoot());
             } else {
                 throw new IllegalArgumentException("The Tree passed is not valid.");
             }
         } while (!navigableTree.getChildren().isEmpty());
         final Move moveToReturn = this.returnMove();
-        this.resetMove();
+        this.reset();
         return moveToReturn;
     }
 
