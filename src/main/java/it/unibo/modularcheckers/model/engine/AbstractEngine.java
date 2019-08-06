@@ -128,8 +128,8 @@ public abstract class AbstractEngine implements Engine {
             getLogicBoard().getBlock(steps.getY().getCoordinate()).setPiece(piecetoMove.get());
         }
         // Add the two steps to the move factory.
-        getMoveFactory().addStep(steps.getX());
-        getMoveFactory().addStep(steps.getY());
+        getMoveFactory().addValue(steps.getX());
+        getMoveFactory().addValue(steps.getY());
     }
 
     /**
@@ -138,8 +138,11 @@ public abstract class AbstractEngine implements Engine {
     @Override
     public void moveFinished() {
         getHistory().setMove(getMoveFactory().returnMove());
+        getMoveFactory().reset();
         nextTurn();
-        calculateAllSteps();
+        if (winCondition().isEmpty()) {
+            calculateAllSteps();
+        }
     }
 
     /**
