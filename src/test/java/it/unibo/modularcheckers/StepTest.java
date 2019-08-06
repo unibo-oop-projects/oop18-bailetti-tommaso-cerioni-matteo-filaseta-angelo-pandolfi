@@ -1,20 +1,19 @@
 package it.unibo.modularcheckers;
 
 import static org.junit.Assert.assertEquals;
+
 import static org.junit.Assert.assertFalse;
 
 import java.util.Optional;
 
 import org.junit.Test;
 
+import it.unibo.modularcheckers.checkers.model.piece.Man;
 import it.unibo.modularcheckers.model.Color;
 import it.unibo.modularcheckers.model.Coordinate;
-import it.unibo.modularcheckers.model.MoveSet;
 import it.unibo.modularcheckers.model.Pair;
 import it.unibo.modularcheckers.model.move.Step;
 import it.unibo.modularcheckers.model.move.StepImpl;
-import it.unibo.modularcheckers.model.piece.Piece;
-import it.unibo.modularcheckers.model.piece.PieceType;
 import it.unibo.modularcheckers.util.CoordinateFactory;
 import it.unibo.modularcheckers.util.InfiniteXCoordinateFactory;
 
@@ -73,65 +72,4 @@ public class StepTest {
                 Optional.of(new Pair<>(new Coordinate(3, 2), new Man(Color.WHITE))), s2.getDeadPiece());
         assertEquals("Testing getter method for Pair of sDead.", Optional.empty(), sDead.getDeadPiece());
     }
-
-    private final class Man implements Piece {
-
-        private final Color c;
-
-        /**
-         * 
-         * @param c color.
-         */
-        private Man(final Color c) {
-            this.c = c;
-        }
-
-        @Override
-        public PieceType getType() {
-            return PieceType.MAN;
-        }
-
-        @Override
-        public Color getColor() {
-            return this.c;
-        }
-
-        @Override
-        public int hashCode() {
-            final int prime = 31;
-            int result = 1;
-            result = prime * result + getEnclosingInstance().hashCode();
-            result = prime * result + ((c == null) ? 0 : c.hashCode());
-            return result;
-        }
-
-        @Override
-        public boolean equals(final Object obj) {
-            if (this == obj) {
-                return true;
-            }
-            if (obj == null) {
-                return false;
-            }
-            if (getClass() != obj.getClass()) {
-                return false;
-            }
-            final Man other = (Man) obj;
-            if (!getEnclosingInstance().equals(other.getEnclosingInstance())) {
-                return false;
-            }
-            return c == other.c;
-        }
-
-        private StepTest getEnclosingInstance() {
-            return StepTest.this;
-        }
-
-        @Override
-        public MoveSet getMoveSet() {
-            // YOLO SWAG
-            return null;
-        }
-    }
-
 }

@@ -1,7 +1,8 @@
 package it.unibo.modularcheckers.model.piece;
 
+import java.util.stream.Stream;
 import it.unibo.modularcheckers.model.Color;
-import it.unibo.modularcheckers.model.MoveSet;
+import it.unibo.modularcheckers.model.Coordinate;
 
 /**
  *  Interface for the Piece class.
@@ -24,5 +25,5 @@ public interface Piece {
      * Get the relative moveSet of the piece.
      * @return the relative moveSet.
      */
-    MoveSet getMoveSet();
+    Stream<Coordinate> getMoveSet();
 }
