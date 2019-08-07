@@ -201,7 +201,11 @@ public abstract class AbstractEngine implements Engine {
      * @return A tree of Steps, containing all the steps that the piece can do.
      */
     private Tree<Step> calculateTreeFromCoordinate(final Coordinate coord) {
-        return null; // TODO
+        Optional<Piece> pieceSelected = this.getLogicBoard().getBlock(coord).getPiece();
+        if (pieceSelected.isEmpty()) {
+            throw new IllegalArgumentException("Can't calculate StepTree for this coordinate:" + coord.toString());
+        }
+        return null;// TODO
     }
 
     /**
