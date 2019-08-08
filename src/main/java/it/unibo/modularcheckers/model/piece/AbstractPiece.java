@@ -7,6 +7,10 @@ import it.unibo.modularcheckers.model.Color;
  */
 public abstract class AbstractPiece implements Piece {
 
+    /**
+     * 
+     */
+    private static final long serialVersionUID = -9165659735212458951L;
     private final Color color;
 
     /**
@@ -21,9 +25,7 @@ public abstract class AbstractPiece implements Piece {
      * @return the color
      */
     public Color getColor() {
-            return color;
+        return color;
     }
-
-
 
 }

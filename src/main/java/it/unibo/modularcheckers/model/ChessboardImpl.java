@@ -11,6 +11,11 @@ import java.util.Map;
 public class ChessboardImpl implements Chessboard {
 
     /**
+     * 
+     */
+    private static final long serialVersionUID = -9101326225025439206L;
+
+    /**
      * Default width of the Chessboard.
      */
     public static final int DEFAULT_WIDTH = 8;
@@ -26,7 +31,8 @@ public class ChessboardImpl implements Chessboard {
 
     /**
      * Initialize the map with the parameterised dimension.
-     * @param width width of the Chessboard
+     * 
+     * @param width  width of the Chessboard
      * @param height height of the Chessboard
      */
     public ChessboardImpl(final int width, final int height) {
@@ -59,10 +65,10 @@ public class ChessboardImpl implements Chessboard {
      */
     @Override
     public Block getBlock(final Coordinate coordinate) {
-      if (this.map.containsKey(coordinate)) {
-          return this.map.get(coordinate);
-      }
-      throw new IllegalArgumentException("Block not found");
+        if (this.map.containsKey(coordinate)) {
+            return this.map.get(coordinate);
+        }
+        throw new IllegalArgumentException("Block not found");
     }
 
     /**
@@ -80,7 +86,6 @@ public class ChessboardImpl implements Chessboard {
     public Map<Coordinate, Block> getBlocks() {
         return Collections.unmodifiableMap(this.map);
     }
-
 
     /**
      * {@inheritDoc}

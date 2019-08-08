@@ -9,6 +9,10 @@ import it.unibo.modularcheckers.model.piece.Piece;
  * Block implementation.
  */
 public class BlockImpl implements Block {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 1010812075794706092L;
     private Optional<Piece> piece = Optional.empty();
 
     /**

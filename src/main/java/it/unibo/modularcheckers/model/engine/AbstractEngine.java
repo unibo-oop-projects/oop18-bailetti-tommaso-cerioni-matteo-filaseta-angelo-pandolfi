@@ -123,10 +123,8 @@ public abstract class AbstractEngine implements Engine {
         killPiece(steps.getX());
         checkIfSomeoneDied(killPiece(steps.getY()));
         // Move the piece.
-        final Optional<Piece> piecetoMove = getLogicBoard().getBlock(steps.getX().getCoordinate()).removePiece();
-        if (piecetoMove.isPresent()) {
-            getLogicBoard().getBlock(steps.getY().getCoordinate()).setPiece(piecetoMove.get());
-        }
+        final Piece piecetoMove = getLogicBoard().getBlock(steps.getX().getCoordinate()).removePiece();
+        getLogicBoard().getBlock(steps.getY().getCoordinate()).setPiece(piecetoMove);
         // Add the two steps to the move factory.
         getMoveFactory().addValue(steps.getX());
         getMoveFactory().addValue(steps.getY());

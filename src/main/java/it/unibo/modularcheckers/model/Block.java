@@ -1,5 +1,6 @@
 package it.unibo.modularcheckers.model;
 
+import java.io.Serializable;
 import java.util.Optional;
 
 import it.unibo.modularcheckers.model.piece.Piece;
@@ -7,7 +8,7 @@ import it.unibo.modularcheckers.model.piece.Piece;
 /**
  * The block of a chessboard.
  */
-public interface Block {
+public interface Block extends Serializable {
     /**
      * Get the piece over the block.
      * 
@@ -27,7 +28,7 @@ public interface Block {
      * 
      * @return the piece removed.
      */
-    Optional<Piece> removePiece();
+    Piece removePiece();
 
     /**
      * Check if the block contains a piece.
