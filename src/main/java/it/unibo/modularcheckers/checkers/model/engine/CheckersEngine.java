@@ -84,5 +84,39 @@ public class CheckersEngine extends AbstractEngine {
             this.movesCounter.replace(getActualTurn(), this.movesCounter.get(getActualTurn()) + 1);
         }
     }
+    
+    /**
+     * initialize the checkers chessboard putting the pieces in the start position.
+     * @return the initialized chessboard
+     * CHECKSTYLE: MagicNumber OFF
+     */
+    protected Chessboard initChessboard() {
+        final Chessboard chessboard = new ChessboardImpl(); //TODO TO SERIALIZE
+        chessboard.getBlock(new Coordinate(1, 0)).setPiece(new Man(Color.WHITE));
+        chessboard.getBlock(new Coordinate(3, 0)).setPiece(new Man(Color.WHITE));
+        chessboard.getBlock(new Coordinate(5, 0)).setPiece(new Man(Color.WHITE));
+        chessboard.getBlock(new Coordinate(7, 0)).setPiece(new Man(Color.WHITE));
+        chessboard.getBlock(new Coordinate(0, 1)).setPiece(new Man(Color.WHITE));
+        chessboard.getBlock(new Coordinate(2, 1)).setPiece(new Man(Color.WHITE));
+        chessboard.getBlock(new Coordinate(4, 1)).setPiece(new Man(Color.WHITE));
+        chessboard.getBlock(new Coordinate(6, 1)).setPiece(new Man(Color.WHITE));
+        chessboard.getBlock(new Coordinate(1, 2)).setPiece(new Man(Color.WHITE));
+        chessboard.getBlock(new Coordinate(3, 2)).setPiece(new Man(Color.WHITE));
+        chessboard.getBlock(new Coordinate(5, 2)).setPiece(new Man(Color.WHITE));
+        chessboard.getBlock(new Coordinate(7, 2)).setPiece(new Man(Color.WHITE));
 
+        chessboard.getBlock(new Coordinate(0, 7)).setPiece(new Man(Color.BLACK));
+        chessboard.getBlock(new Coordinate(2, 7)).setPiece(new Man(Color.BLACK));
+        chessboard.getBlock(new Coordinate(4, 7)).setPiece(new Man(Color.BLACK));
+        chessboard.getBlock(new Coordinate(6, 7)).setPiece(new Man(Color.BLACK));
+        chessboard.getBlock(new Coordinate(1, 6)).setPiece(new Man(Color.BLACK));
+        chessboard.getBlock(new Coordinate(3, 6)).setPiece(new Man(Color.BLACK));
+        chessboard.getBlock(new Coordinate(5, 6)).setPiece(new Man(Color.BLACK));
+        chessboard.getBlock(new Coordinate(7, 6)).setPiece(new Man(Color.BLACK));
+        chessboard.getBlock(new Coordinate(0, 5)).setPiece(new Man(Color.BLACK));
+        chessboard.getBlock(new Coordinate(2, 5)).setPiece(new Man(Color.BLACK));
+        chessboard.getBlock(new Coordinate(4, 5)).setPiece(new Man(Color.BLACK));
+        chessboard.getBlock(new Coordinate(6, 5)).setPiece(new Man(Color.BLACK));
+        return chessboard;
+    }
 }
