@@ -24,9 +24,10 @@ public class TreeTest {
     @Test
     public void testOneLevelTree() {
         final Tree<Integer> t1 = new TreeImpl<Integer>(5);
-        assertEquals("Root value is changed", t1.getRoot().intValue(), 5);
-        assertEquals("Childrens default must be empty", t1.getChildren().size(), 0);
-        assertEquals("First Childrens must be empty", t1.getFirstChildren().size(), 0);
+        assertEquals("Root value is changed", 5, t1.getRoot().intValue());
+        assertEquals("Childrens default must be empty", 0, t1.getChildren().size());
+        assertEquals("First Childrens must be empty", 0, t1.getFirstChildren().size());
+        assertEquals("Height of one level tree must be 1", 1, t1.height());
     }
 
     /**
@@ -35,22 +36,24 @@ public class TreeTest {
     @Test
     public void testMultipleLevelsTree() {
         final Tree<String> t = initMultipleLevelTree();
-        assertEquals("Root value is changed", t.getRoot(), "A");
-        assertEquals("First childrens of A must be 3", t.getFirstChildren().size(), 3);
+        assertEquals("Root value is changed", "A", t.getRoot());
+        assertEquals("First childrens of A must be 3", 3, t.getFirstChildren().size());
         assertTrue("First childrens of A must contain AA", t.getFirstChildren().contains("AA"));
         final List<Tree<String>> childrens = t.getChildren();
-        assertEquals("The childrend of A must be 3", childrens.size(), 3);
+        assertEquals("The childrend of A must be 3", 3, childrens.size());
         final Tree<String> aa = childrens.get(0);
-        assertEquals("The first children of A must be AA", aa.getRoot(), "AA");
+        assertEquals("The first children of A must be AA", "AA", aa.getRoot());
         assertEquals("AA should not contain childrens", aa.getChildren().size(), 0);
 
         final Tree<String> ab = childrens.get(1);
-        assertEquals("The second children of A must be AB", ab.getRoot(), "AB");
-        assertEquals("AB should contain 3 childrens", ab.getChildren().size(), 3);
+        assertEquals("The second children of A must be AB", "AB", ab.getRoot());
+        assertEquals("AB should contain 3 childrens", 3, ab.getChildren().size());
 
         final Tree<String> ac = childrens.get(2);
-        assertEquals("The third children of A must be AC", ac.getRoot(), "AC");
-        assertEquals("AC should contain 1 children", ac.getChildren().size(), 1);
+        assertEquals("The third children of A must be AC", "AC", ac.getRoot());
+        assertEquals("AC should contain 1 children", 1, ac.getChildren().size());
+
+        assertEquals("Tree height must be 3",  3, t.height());
     }
 
     /**

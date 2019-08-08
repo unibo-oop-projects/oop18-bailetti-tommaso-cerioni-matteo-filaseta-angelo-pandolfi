@@ -59,9 +59,16 @@ public class TreeImpl<X> implements Tree<X> {
         return this.getChildren().stream().map(t -> t.getRoot()).collect(Collectors.toList());
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public int height() {
-        return 1; // TODO
+        if (this.getChildren().size() > 0) {
+            return this.getChildren().stream().mapToInt(t -> t.height() + 1).max().getAsInt();
+        } else {
+            return 1;
+        }
     }
 
 }
