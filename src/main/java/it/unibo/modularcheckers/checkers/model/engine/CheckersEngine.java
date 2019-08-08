@@ -1,17 +1,16 @@
 package it.unibo.modularcheckers.checkers.model.engine;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
 import it.unibo.modularcheckers.model.Chessboard;
-import it.unibo.modularcheckers.model.ChessboardImpl;
 import it.unibo.modularcheckers.model.Color;
 import it.unibo.modularcheckers.model.Player;
 import it.unibo.modularcheckers.model.engine.AbstractEngine;
 import it.unibo.modularcheckers.model.engine.GameStatus;
+import it.unibo.modularcheckers.util.GameDataDeserializerImpl;
 
 /**
  * The Engine designated to play the game "Checkers".
@@ -45,8 +44,9 @@ public class CheckersEngine extends AbstractEngine {
      * @param playerList the players of the game.
      */
     public CheckersEngine(final List<Player> playerList) {
-        super(new ChessboardImpl(), new ArrayList<Color>(), playerList);
-        // TODO ADD XML INSTEAD
+        super(new GameDataDeserializerImpl().deserializeCheckersBoard(),
+                new GameDataDeserializerImpl().deserializeColor(), playerList);
+        // TODO Write this thing.
         this.movesCounter = getPlayers().keySet().stream().collect(Collectors.toMap(c -> c, c -> 0));
     }
 

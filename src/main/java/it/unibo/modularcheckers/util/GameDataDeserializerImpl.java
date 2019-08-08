@@ -40,7 +40,7 @@ public class GameDataDeserializerImpl implements GameDataDeserializer {
      * {@inheritDoc}
      */
     @Override
-    public Chessboard deserializeBoard() {
+    public Chessboard deserializeCheckersBoard() {
         Chessboard boardConf = null;
         try {
 

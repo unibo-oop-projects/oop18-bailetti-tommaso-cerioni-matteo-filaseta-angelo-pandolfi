@@ -18,6 +18,6 @@ public interface GameDataDeserializer {
     /**
      * @return The Checkers board configuration deserialized.
      */
-    Chessboard deserializeBoard();
+    Chessboard deserializeCheckersBoard();
 
 }
