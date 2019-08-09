@@ -5,6 +5,11 @@ package it.unibo.modularcheckers.model.move;
  */
 public interface MoveFactory extends BaseConstructionFactory<Step> {
 
+    /**
+     * Return the move built.
+     * 
+     * @return the move created.
+     */
     Move returnMove();
 
     /**
@@ -15,4 +20,9 @@ public interface MoveFactory extends BaseConstructionFactory<Step> {
      * @return The move generated.
      */
     Move fromTree(Tree<Step> stepTree);
+
+    /**
+     * Delete all the values.
+     */
+    void reset();
 }

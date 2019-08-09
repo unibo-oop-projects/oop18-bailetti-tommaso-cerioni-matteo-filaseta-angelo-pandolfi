@@ -1,5 +1,11 @@
 package it.unibo.modularcheckers.model.move;
 
+/**
+ * Interface containing basic methods of evevry factory. Every new Factory must
+ * implements this interface.
+ * 
+ * @param <X> the generic value of the factory.
+ */
 public interface BaseConstructionFactory<X> {
 
     /**
@@ -15,10 +21,5 @@ public interface BaseConstructionFactory<X> {
      * @return the value removed.
      */
     X removeValue();
-
-    /**
-     * Delete all the values.
-     */
-    void reset();
 
 }
