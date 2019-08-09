@@ -12,7 +12,7 @@ import it.unibo.modularcheckers.model.move.Tree;
 public interface StepTreeFilter {
 
     /**
-     * Removes and/or trims all the illegals Trees of steps due to rules.
+     * Removes and/or trims all the illegal Trees of steps due to rules.
      * 
      * @param allStepTrees the Map containing all the stepTrees not filtered.
      * @return the filtered map.
