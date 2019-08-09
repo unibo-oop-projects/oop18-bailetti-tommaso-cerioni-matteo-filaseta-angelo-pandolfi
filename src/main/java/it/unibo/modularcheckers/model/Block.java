@@ -1,8 +1,8 @@
 package it.unibo.modularcheckers.model;
 
 import java.io.Serializable;
-import java.util.Optional;
 
+import com.google.common.base.Optional;
 import it.unibo.modularcheckers.model.piece.Piece;
 
 /**
@@ -28,7 +28,7 @@ public interface Block extends Serializable {
      * 
      * @return the piece removed.
      */
-    Piece removePiece();
+    Optional<Piece> removePiece();
 
     /**
      * Check if the block contains a piece.

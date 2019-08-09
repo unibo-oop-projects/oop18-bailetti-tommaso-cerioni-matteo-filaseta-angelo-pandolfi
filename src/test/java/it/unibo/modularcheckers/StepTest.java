@@ -4,8 +4,7 @@ import static org.junit.Assert.assertEquals;
 
 import static org.junit.Assert.assertFalse;
 
-import java.util.Optional;
-
+import com.google.common.base.Optional;
 import org.junit.Test;
 
 import it.unibo.modularcheckers.checkers.model.piece.Man;
@@ -70,6 +69,6 @@ public class StepTest {
                 Optional.of(new Pair<>(new Coordinate(2, 1), new Man(Color.BLACK))), s1.getDeadPiece());
         assertEquals("Testing getter method for Pair of s2.",
                 Optional.of(new Pair<>(new Coordinate(3, 2), new Man(Color.WHITE))), s2.getDeadPiece());
-        assertEquals("Testing getter method for Pair of sDead.", Optional.empty(), sDead.getDeadPiece());
+        assertEquals("Testing getter method for Pair of sDead.", Optional.absent(), sDead.getDeadPiece());
     }
 }

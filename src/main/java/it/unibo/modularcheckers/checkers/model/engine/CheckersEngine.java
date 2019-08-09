@@ -9,6 +9,7 @@ import it.unibo.modularcheckers.model.Chessboard;
 import it.unibo.modularcheckers.model.Color;
 import it.unibo.modularcheckers.model.Player;
 import it.unibo.modularcheckers.model.engine.AbstractEngine;
+import it.unibo.modularcheckers.model.engine.GameStatus;
 import it.unibo.modularcheckers.util.GameDataDeserializerImpl;
 
 /**
