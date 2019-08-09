@@ -26,7 +26,7 @@ public class StepTreeFactoryImpl implements TreeFactory<Step> {
     @Override
     public void addValue(final Step value) {
         if (this.treesInserted.isEmpty()) {
-            throw new IllegalStateException("I don't know ehre to add the new child.");
+            throw new IllegalStateException("I don't know where to add the new child.");
         }
         final Tree<Step> treeToAdd = new TreeImpl<>(value);
         this.treesInserted.element().getChildren().add(treeToAdd);
