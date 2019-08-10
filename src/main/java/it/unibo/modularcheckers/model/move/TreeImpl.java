@@ -55,6 +55,20 @@ public class TreeImpl<X> implements Tree<X> {
      * {@inheritDoc}
      */
     @Override
+    public List<X> getAllNodes() {
+        List<X> nodes = new ArrayList<>();
+        nodes.add(this.getRoot());
+        this.getChildren().stream().forEach(n -> {
+            nodes.add(n.getRoot());
+            nodes.addAll(n.getAllNodes());
+        });
+        return nodes;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public List<X> getFirstChildren() {
         return this.getChildren().stream().map(t -> t.getRoot()).collect(Collectors.toList());
     }
