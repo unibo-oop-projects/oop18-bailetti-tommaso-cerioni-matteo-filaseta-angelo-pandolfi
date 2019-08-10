@@ -59,7 +59,6 @@ public class TreeImpl<X> implements Tree<X> {
         List<X> nodes = new ArrayList<>();
         nodes.add(this.getRoot());
         this.getChildren().stream().forEach(n -> {
-            nodes.add(n.getRoot());
             nodes.addAll(n.getAllNodes());
         });
         return nodes;
