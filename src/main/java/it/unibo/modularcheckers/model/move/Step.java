@@ -1,7 +1,6 @@
 package it.unibo.modularcheckers.model.move;
 
-import java.util.Optional;
-
+import com.google.common.base.Optional;
 import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.Pair;
 import it.unibo.modularcheckers.model.piece.Piece;

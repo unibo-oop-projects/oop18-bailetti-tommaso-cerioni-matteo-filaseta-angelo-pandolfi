@@ -1,7 +1,6 @@
 package it.unibo.modularcheckers.model.move;
 
-import java.util.Optional;
-
+import com.google.common.base.Optional;
 import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.Pair;
 import it.unibo.modularcheckers.model.piece.Piece;
@@ -43,7 +42,7 @@ public class StepImpl implements Step {
      */
     @Override
     public Optional<Pair<Coordinate, Piece>> getDeadPiece() {
-        return Optional.ofNullable(this.deadPiece);
+        return Optional.fromNullable(this.deadPiece);
     }
 
     /*

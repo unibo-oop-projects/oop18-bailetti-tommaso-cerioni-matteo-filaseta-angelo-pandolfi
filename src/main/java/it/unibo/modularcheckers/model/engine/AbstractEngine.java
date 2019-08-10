@@ -6,11 +6,11 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+import com.google.common.base.Optional;
 import it.unibo.modularcheckers.model.Chessboard;
 import it.unibo.modularcheckers.model.Color;
 import it.unibo.modularcheckers.model.Coordinate;
@@ -60,7 +60,7 @@ public abstract class AbstractEngine implements Engine {
     /**
      * Sole constructor. (For invocation by subclass constructors, typically
      * implicit.)
-     * 
+     *
      * @param logicBoard the board configuration.
      * @param colorList  The ordered list of colors.
      * @param playerList The ordered list of players.
@@ -123,7 +123,7 @@ public abstract class AbstractEngine implements Engine {
         killPiece(steps.getX());
         checkIfSomeoneDied(killPiece(steps.getY()));
         // Move the piece.
-        final Piece piecetoMove = getLogicBoard().getBlock(steps.getX().getCoordinate()).removePiece();
+        final Piece piecetoMove = getLogicBoard().getBlock(steps.getX().getCoordinate()).removePiece().get();
         getLogicBoard().getBlock(steps.getY().getCoordinate()).setPiece(piecetoMove);
         // Add the two steps to the move factory.
         getMoveFactory().addValue(steps.getX());
@@ -167,14 +167,14 @@ public abstract class AbstractEngine implements Engine {
     /**
      * Called at the end of every Step made. Does additional instruction if a piece
      * died during the step.
-     * 
+     *
      * @param someoneDied true if a piece died during the step, false otherwise.
      */
     protected abstract void checkIfSomeoneDied(boolean someoneDied);
 
     /**
      * Check if the game ended, turn by turn, using the strategy pattern.
-     * 
+     *
      * @return An Empty Set if there's no winner yet, a set with only one Player if
      *         someone won, or a Set with more Players if there was a Tie.
      */
@@ -186,7 +186,7 @@ public abstract class AbstractEngine implements Engine {
 
     /**
      * This method is called when a color ends its turn.
-     * 
+     *
      * @return the next color in the turn iteration.
      */
     private Color nextTurn() {
@@ -194,13 +194,13 @@ public abstract class AbstractEngine implements Engine {
     }
 
     /**
-     * 
+     *
      * @param coord the coordinate of the piece on the Chessboard.
      * @return A tree of Steps, containing all the steps that the piece can do.
      */
     private Tree<Step> calculateTreeFromCoordinate(final Coordinate coord) {
         Optional<Piece> pieceSelected = this.getLogicBoard().getBlock(coord).getPiece();
-        if (pieceSelected.isEmpty()) {
+        if (pieceSelected.isPresent()) {
             throw new IllegalArgumentException("Can't calculate StepTree for this coordinate:" + coord.toString());
         }
         return null;// TODO
@@ -209,7 +209,7 @@ public abstract class AbstractEngine implements Engine {
     /**
      * Kill the piece in the chosen coordinate. Add the piece to removedPieces
      * Map.This method is often used in combination with {@link #killPiece(Step)}.
-     * 
+     *
      * @param coord The coordinate where the piece to kill is.
      * @return true, because the piece will always be killed. The passed coordinate
      *         is always correct.
@@ -229,7 +229,7 @@ public abstract class AbstractEngine implements Engine {
     /**
      * Kill the pieces contained in the step passed. This method is always used in
      * combination with {@link #killPiece(Coordinate)}.
-     * 
+     *
      * @param step The step containing the piece to kill
      */
     private boolean killPiece(final Step step) {
@@ -241,7 +241,7 @@ public abstract class AbstractEngine implements Engine {
 
     /**
      * Check if a player is still alive. If not, remove it from AlivePlayer.
-     * 
+     *
      * @param color
      */
     private boolean isPlayerStillAlive(final Color color) {
@@ -254,7 +254,7 @@ public abstract class AbstractEngine implements Engine {
 
     /**
      * Delete a player and his pieces from the game.
-     * 
+     *
      * @param deafColor the color of the player to kill.
      * @return the player killed.
      */
@@ -333,7 +333,7 @@ public abstract class AbstractEngine implements Engine {
 
     /**
      * This method is called to know who's turn is it.
-     * 
+     *
      * @return The Color that has to do the move in the turn in which this method is
      *         called.
      */
