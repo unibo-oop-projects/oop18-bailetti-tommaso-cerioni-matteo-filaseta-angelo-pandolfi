@@ -3,15 +3,14 @@ package it.unibo.modularcheckers.model;
 import java.util.Objects;
 
 import com.google.common.base.Optional;
+
 import it.unibo.modularcheckers.model.piece.Piece;
 
 /**
  * Block implementation.
  */
 public class BlockImpl implements Block {
-    /**
-     * 
-     */
+
     private static final long serialVersionUID = 1010812075794706092L;
     private Optional<Piece> piece = Optional.absent();
 
@@ -43,7 +42,7 @@ public class BlockImpl implements Block {
 
     /**
      * check if exists the piece over the block.
-     * 
+     *
      * @return true if piece exists.
      */
     @Override
