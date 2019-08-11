@@ -41,4 +41,12 @@ public interface Tree<X> {
      */
     int height();
 
+    /**
+     * Trim a tree, by leaving only branches of at least height maxHeight.
+     * 
+     * @param maxHeight height of the final tree.
+     * @return true if remains at least one branch of height maxHeight or greater.
+     */
+    boolean balanceToHeight(int maxHeight);
+
 }

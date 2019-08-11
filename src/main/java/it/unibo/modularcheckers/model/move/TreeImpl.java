@@ -84,4 +84,20 @@ public class TreeImpl<X> implements Tree<X> {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public boolean balanceToHeight(final int maxHeight) {
+        this.getChildren().forEach(t -> {
+            if (!t.balanceToHeight(maxHeight - 1)) {
+                this.getChildren().remove(t);
+            }
+        });
+        if (!this.getChildren().isEmpty()) {
+            return true;
+        }
+        return maxHeight <= 1;
+    }
+
 }
