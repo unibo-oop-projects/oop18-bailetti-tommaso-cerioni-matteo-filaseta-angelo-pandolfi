@@ -1,13 +1,16 @@
 package it.unibo.modularcheckers.model;
 
+import java.io.Serializable;
+
 /**
  * Pair class.
  *
  * @param <X>
  * @param <Y>
  */
-public class Pair<X, Y> {
+public class Pair<X, Y> implements Serializable {
 
+    private static final long serialVersionUID = 5395359100790462088L;
     private X x;
     private Y y;
 

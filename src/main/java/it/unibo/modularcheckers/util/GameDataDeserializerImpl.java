@@ -11,7 +11,10 @@ import java.rmi.server.ExportException;
 import java.util.List;
 
 import it.unibo.modularcheckers.model.Chessboard;
+import it.unibo.modularcheckers.model.ChessboardImpl;
 import it.unibo.modularcheckers.model.Color;
+
+import javax.swing.CellEditor;
 
 /**
  * Basic implementation of GameDataDeserializer.
@@ -28,7 +31,7 @@ public class GameDataDeserializerImpl implements GameDataDeserializer {
     public List<Color> deserializeColor() {
         List<Color> listToReturn = null;
         try {
-            openStreams(getClass().getResource(ConfPath.CHECKERS_BOARD.get()).toURI());
+            openStreams(getClass().getResource(ConfPath.COLORS.get()).toURI());
             listToReturn = (List<Color>) in.readObject();
             closeStreams();
         } catch (IOException ex) {
