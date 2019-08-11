@@ -1,4 +1,4 @@
-package it.unibo.modularcheckers.model.moveset;
+package it.unibo.modularcheckers.model.engine;
 
 import it.unibo.modularcheckers.model.Chessboard;
 import it.unibo.modularcheckers.model.Coordinate;
