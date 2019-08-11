@@ -69,8 +69,8 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
         // If there are opposing Kings.
         if (kings.values().stream().anyMatch(c -> !c.equals(getActualTurn()))) {
             Map<Coordinate, Tree<Step>> kingsEatean = getStepTrees().entrySet().stream()
-                    .filter(e -> e.getValue().getAllNodes().stream().anyMatch(s -> s.getDeadPiece().isPresent()))
-                    .filter(e -> e.getValue().getAllNodes().stream()
+                    .filter(e -> e.getValue().getAllValues().stream().anyMatch(s -> s.getDeadPiece().isPresent()))
+                    .filter(e -> e.getValue().getAllValues().stream()
                             .anyMatch(s -> kings.containsKey(s.getDeadPiece().get().getX())))
                     .collect(Collectors.toMap(e -> e.getKey(), e -> e.getValue()));
             if (!kingsEatean.isEmpty()) {
@@ -87,11 +87,11 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
     private void leaveMajorKingEat() {
         if (getStepTrees().keySet().size() > 1) {
             int max = Math.toIntExact(getStepTrees().values().stream()
-                    .mapToLong(t -> t.getAllNodes().stream().filter(s -> s.getDeadPiece().isPresent())
+                    .mapToLong(t -> t.getAllValues().stream().filter(s -> s.getDeadPiece().isPresent())
                             .filter(s -> s.getDeadPiece().get().getY().getType().equals(PieceType.KING)).count())
                     .max().getAsLong());
             setStepTrees(getStepTrees().entrySet().stream()
-                    .filter(e -> e.getValue().getAllNodes().stream().filter(s -> s.getDeadPiece().isPresent())
+                    .filter(e -> e.getValue().getAllValues().stream().filter(s -> s.getDeadPiece().isPresent())
                             .filter(s -> s.getDeadPiece().get().getY().getType().equals(PieceType.KING)).count() >= max)
                     .collect(Collectors.toMap(e -> e.getKey(), e -> e.getValue())));
             leaveOnlyFirstKing();
