@@ -26,7 +26,12 @@ public interface Tree<X> {
     /**
      * @return a List containing all the nodes.
      */
-    List<X> getAllNodes();
+    List<X> getAllValues();
+
+    /**
+     * @return a List containing all the nodes as Tree.
+     */
+    List<Tree<X>> getAllNodes();
 
     /**
      * Return all the children of the first level of the tree.

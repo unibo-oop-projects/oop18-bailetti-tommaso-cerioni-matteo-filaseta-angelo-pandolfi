@@ -31,7 +31,7 @@ public class TreeTest {
         assertEquals("Height of one level tree must be 1", 1, t1.height());
 
       //testing all nodes list
-        List<Integer> allNodes = t1.getAllNodes();
+        List<Integer> allNodes = t1.getAllValues();
         assertEquals("nodes number must be 1", 1, allNodes.size());
         assertTrue("nodes not contain the right element", allNodes.contains(5));
     }
@@ -63,7 +63,7 @@ public class TreeTest {
         assertEquals("Tree height must be 3",  3, t.height());
 
         //testing all nodes list
-        List<String> allNodes = t.getAllNodes();
+        List<String> allNodes = t.getAllValues();
         assertEquals("nodes number must be 8", 8, allNodes.size());
         assertTrue("nodes not contains one or more elements that should contains", allNodes.containsAll(Arrays.asList("A", "AA", "AB", "ABA", "ABB", "ABC", "AC", "ACA")));
     }
