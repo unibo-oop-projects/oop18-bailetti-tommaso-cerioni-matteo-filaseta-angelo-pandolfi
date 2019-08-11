@@ -5,39 +5,32 @@ package it.unibo.modularcheckers.util;
  * files.
  */
 public enum ConfPath {
-    /**
-     * Folder for all the configuration files.
-     */
-    FOLDER("gameData"),
-    /**
-     * Color list file.
-     */
-    COLORS_NAME("colors"),
-    /**
-     * Checkers board configuration file.
-     */
-    CHECKERS_BOARD_CONF("checkersBoard"),
-    /**
-     * Extension name.
-     */
-    EXT(".ser");
 
-    private final String name;
+    /**
+     * URL of the colors.ser file.
+     */
+    COLORS("/gameData/colors.ser"),
+    /**
+     * URL of the checkersBoard.ser file.
+     */
+    CHECKERS_BOARD("/gameData/checkersBoard.ser");
+
+    private final String path;
 
     /**
      * Sole constructor.
      * 
-     * @param name The name of the file.
+     * @param path The path of the file.
      */
-    ConfPath(final String name) {
-        this.name = name;
+    ConfPath(final String path) {
+        this.path = path;
     }
 
     /**
      * @return the name of the file.
      */
-    public String getName() {
-        return this.name;
+    public String get() {
+        return this.path;
     }
 
 }
