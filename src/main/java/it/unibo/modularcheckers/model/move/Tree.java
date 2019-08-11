@@ -24,6 +24,11 @@ public interface Tree<X> {
     List<Tree<X>> getChildren();
 
     /**
+     * @return a List containing all the nodes.
+     */
+    List<X> getAllNodes();
+
+    /**
      * Return all the children of the first level of the tree.
      * 
      * @return a list containing only the first level of the tree.
@@ -35,5 +40,13 @@ public interface Tree<X> {
      * @return the height of the Tree.
      */
     int height();
+
+    /**
+     * Trim a tree, by leaving only branches of at least height maxHeight.
+     * 
+     * @param maxHeight height of the final tree.
+     * @return true if remains at least one branch of height maxHeight or greater.
+     */
+    boolean balanceToHeight(int maxHeight);
 
 }

@@ -55,6 +55,19 @@ public class TreeImpl<X> implements Tree<X> {
      * {@inheritDoc}
      */
     @Override
+    public List<X> getAllNodes() {
+        List<X> nodes = new ArrayList<>();
+        nodes.add(this.getRoot());
+        this.getChildren().stream().forEach(n -> {
+            nodes.addAll(n.getAllNodes());
+        });
+        return nodes;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public List<X> getFirstChildren() {
         return this.getChildren().stream().map(t -> t.getRoot()).collect(Collectors.toList());
     }
@@ -69,6 +82,22 @@ public class TreeImpl<X> implements Tree<X> {
         } else {
             return 1;
         }
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public boolean balanceToHeight(final int maxHeight) {
+        this.getChildren().forEach(t -> {
+            if (!t.balanceToHeight(maxHeight - 1)) {
+                this.getChildren().remove(t);
+            }
+        });
+        if (!this.getChildren().isEmpty()) {
+            return true;
+        }
+        return maxHeight <= 1;
     }
 
 }
