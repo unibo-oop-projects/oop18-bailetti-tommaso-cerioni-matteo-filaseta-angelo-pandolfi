@@ -9,7 +9,7 @@ import java.util.List;
 
 import org.junit.Test;
 
-
+import it.unibo.modularcheckers.model.move.Step;
 import it.unibo.modularcheckers.model.move.Tree;
 import it.unibo.modularcheckers.model.move.TreeImpl;
 
@@ -66,6 +66,24 @@ public class TreeTest {
         List<String> allNodes = t.getAllValues();
         assertEquals("nodes number must be 8", 8, allNodes.size());
         assertTrue("nodes not contains one or more elements that should contains", allNodes.containsAll(Arrays.asList("A", "AA", "AB", "ABA", "ABB", "ABC", "AC", "ACA")));
+    }
+
+    /**
+     * Testing the balanceToHeight method.
+     */
+    @Test
+    public void testBalanceToHeight() {
+        Tree<String> t = initMultipleLevelTree();
+        Tree<String> aba = t.getAllNodes().stream().filter(c -> c.getRoot().equals("ABA")).findFirst().get();
+        aba.getChildren().add(new TreeImpl<String>("ABAA"));
+
+        t.balanceToHeight(3);
+        assertEquals("Nodes number must be 8", 8, t.getAllNodes().size());
+        assertEquals("Tree height must be 4", 4, t.height());
+
+        t.balanceToHeight(4);
+        assertEquals("Nodes number must be 4", 4, t.getAllNodes().size());
+        assertEquals("Tree height must be 4", 4, t.height());
     }
 
     /**
