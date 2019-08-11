@@ -97,11 +97,11 @@ public class TreeImpl<X> implements Tree<X> {
      */
     @Override
     public boolean balanceToHeight(final int maxHeight) {
-        this.getChildren().forEach(t -> {
-            if (!t.balanceToHeight(maxHeight - 1)) {
-                this.getChildren().remove(t);
+        for (int i = 0; i < getChildren().size(); i++) {
+            if (getChildren().get(i).balanceToHeight(maxHeight - 1)) {
+                this.getChildren().remove(i);
             }
-        });
+        }
         if (!this.getChildren().isEmpty()) {
             return true;
         }
