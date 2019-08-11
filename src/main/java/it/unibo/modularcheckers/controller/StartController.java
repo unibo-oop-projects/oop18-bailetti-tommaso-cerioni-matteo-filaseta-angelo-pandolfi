@@ -10,7 +10,6 @@ import it.unibo.modularcheckers.model.GameType;
 import it.unibo.modularcheckers.model.HumanPlayer;
 import it.unibo.modularcheckers.model.Player;
 import it.unibo.modularcheckers.model.PlayerType;
-import it.unibo.modularcheckers.view.StartView;
 import it.unibo.modularcheckers.view.StartViewImpl;
 import it.unibo.modularcheckers.view.StartViewObservable;
 
@@ -19,7 +18,6 @@ import it.unibo.modularcheckers.view.StartViewObservable;
  */
 public class StartController implements StartViewObservable {
 
-    private final StartView view;
     private List<Player> players;
     private GameType game;
 
@@ -27,20 +25,7 @@ public class StartController implements StartViewObservable {
      * Constructor for the Controller, just starts the view.
      */
     public StartController() {
-        view = new StartViewImpl(this);
-        view.start();
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public final List<Player> insertPlayers(final Map<String, PlayerType> players) {
-        this.players = players.entrySet().stream()
-                .map(e -> e.getValue().equals(PlayerType.HUMAN_PLAYER) ? new HumanPlayer(e.getKey())
-                        : new AIPlayer(e.getKey()))
-                .collect(Collectors.toList());
-        return this.players;
+        new StartViewImpl(this);
     }
 
     /**
@@ -59,6 +44,18 @@ public class StartController implements StartViewObservable {
         System.exit(0);
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public final List<Player> insertPlayers(final Map<String, PlayerType> players) {
+        this.players = players.entrySet().stream()
+                .map(e -> e.getValue().equals(PlayerType.HUMAN_PLAYER) ? new HumanPlayer(e.getKey())
+                        : new AIPlayer(e.getKey()))
+                .collect(Collectors.toList());
+        return this.players;
+    }
+
     /*
      * {@inheritDoc}
      */
@@ -68,9 +65,7 @@ public class StartController implements StartViewObservable {
             // TODO create the new Controller, with its view and model.
             final GameLoop gc = new GameLoopImpl(players, game);
             gc.startLoop();
-            this.view.toggleLabel();
         }
-
     }
 
 }
