@@ -4,6 +4,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import org.junit.Test;
@@ -28,6 +29,11 @@ public class TreeTest {
         assertEquals("Childrens default must be empty", 0, t1.getChildren().size());
         assertEquals("First Childrens must be empty", 0, t1.getFirstChildren().size());
         assertEquals("Height of one level tree must be 1", 1, t1.height());
+
+      //testing all nodes list
+        List<Integer> allNodes = t1.getAllNodes();
+        assertEquals("nodes number must be 1", 1, allNodes.size());
+        assertTrue("nodes not contain the right element", allNodes.contains(5));
     }
 
     /**
@@ -53,7 +59,13 @@ public class TreeTest {
         assertEquals("The third children of A must be AC", "AC", ac.getRoot());
         assertEquals("AC should contain 1 children", 1, ac.getChildren().size());
 
+        //testing height
         assertEquals("Tree height must be 3",  3, t.height());
+
+        //testing all nodes list
+        List<String> allNodes = t.getAllNodes();
+        assertEquals("nodes number must be 8", 8, allNodes.size());
+        assertTrue("nodes not contains one or more elements that should contains", allNodes.containsAll(Arrays.asList("A", "AA", "AB", "ABA", "ABB", "ABC", "AC", "ACA")));
     }
 
     /**
