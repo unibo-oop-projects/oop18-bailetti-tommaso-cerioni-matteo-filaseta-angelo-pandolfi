@@ -35,6 +35,7 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
         filterByHeight();
         filterKing();
         leaveOnlyKingEat();
+        trimAllTrees();
     }
 
     /**
@@ -125,5 +126,12 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
 
     private boolean isKing(final Coordinate coord) {
         return kings.containsKey(coord);
+    }
+
+    /**
+     * Delete all the branches shorter than maxHeight on every Tree.
+     */
+    private void trimAllTrees() {
+        getStepTrees().values().stream().peek(t -> t.balanceToHeight(t.height()));
     }
 }
