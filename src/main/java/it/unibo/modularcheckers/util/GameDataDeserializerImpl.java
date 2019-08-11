@@ -1,8 +1,13 @@
 package it.unibo.modularcheckers.util;
 
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.ObjectInputStream;
+import java.net.URI;
+import java.net.URL;
+import java.rmi.server.ExportException;
 import java.util.List;
 
 import it.unibo.modularcheckers.model.Chessboard;
@@ -23,15 +28,15 @@ public class GameDataDeserializerImpl implements GameDataDeserializer {
     public List<Color> deserializeColor() {
         List<Color> listToReturn = null;
         try {
-
-            openStreams(ConfPath.FOLDER.getName() + System.getProperty("file.separator")
-                    + ConfPath.COLORS_NAME.getName() + ConfPath.EXT.getName());
+            openStreams(getClass().getResource(ConfPath.CHECKERS_BOARD.get()).toURI());
             listToReturn = (List<Color>) in.readObject();
             closeStreams();
         } catch (IOException ex) {
             System.out.println("IOException is caught");
         } catch (ClassNotFoundException ex) {
             System.out.println("ClassNotFoundException" + " is caught");
+        } catch (Exception ex) {
+            System.out.println("URI Malformed: " + ex.getMessage());
         }
         return listToReturn;
     }
@@ -43,21 +48,21 @@ public class GameDataDeserializerImpl implements GameDataDeserializer {
     public Chessboard deserializeCheckersBoard() {
         Chessboard boardConf = null;
         try {
-
-            openStreams(ConfPath.FOLDER.getName() + System.getProperty("file.separator")
-                    + ConfPath.COLORS_NAME.getName() + ConfPath.EXT.getName());
+            openStreams(getClass().getResource(ConfPath.CHECKERS_BOARD.get()).toURI());
             boardConf = (Chessboard) in.readObject();
             closeStreams();
         } catch (IOException ex) {
-            System.out.println("IOException is caught");
+            System.out.println("IOException is caught: " + ex.getMessage());
         } catch (ClassNotFoundException ex) {
             System.out.println("ClassNotFoundException" + " is caught");
+        } catch (Exception ex) {
+            System.out.println("URI Malformed: " + ex.getMessage());
         }
         return boardConf;
     }
 
-    private void openStreams(final String str) throws IOException {
-        file = new FileInputStream(str);
+    private void openStreams(final URI str) throws IOException {
+        file = new FileInputStream(new File(str));
         in = new ObjectInputStream(file);
     }
 
