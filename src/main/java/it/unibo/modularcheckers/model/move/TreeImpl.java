@@ -131,4 +131,49 @@ public class TreeImpl<X> implements Tree<X> {
         return Optional.absent();
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + ((children == null) ? 0 : children.hashCode());
+        result = prime * result + ((root == null) ? 0 : root.hashCode());
+        return result;
+    }
+
+    /**
+     * {@inheritDoc} BUT the list is checked in a different way.
+     */
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        @SuppressWarnings("unchecked")
+        TreeImpl<X> other = (TreeImpl<X>) obj;
+        if (children == null) {
+            if (other.children != null) {
+                return false;
+            }
+        } else if (children.size() != other.children.size() || !children.containsAll(other.children)) {
+            return false;
+        }
+        if (root == null) {
+            if (other.root != null) {
+                return false;
+            }
+        } else if (!root.equals(other.root)) {
+            return false;
+        }
+        return true;
+    }
+
 }
