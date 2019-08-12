@@ -105,6 +105,31 @@ public class TreeTest {
     }
 
     /**
+     * Test Tree Equals.
+     */
+    @Test
+    public void testEquals() {
+        Tree<String> t1 = initMultipleLevelTree();
+        Tree<String> t2 = initMultipleLevelTree();
+        assertTrue("The trees are identical", t1.equals(t2));
+
+        t1.getChildren().get(0).getChildren().add(new TreeImpl<String>("NEW"));
+        assertFalse("The first tree has new node", t1.equals(t2));
+
+        Tree<String> aa = new TreeImpl<String>("AA");
+        Tree<String> ab = new TreeImpl<String>("AB");
+        List<Tree<String>> childrens = new ArrayList<Tree<String>>();
+        childrens.add(aa);
+        childrens.add(ab);
+        Tree<String> t3 = new TreeImpl<String>("A", childrens);
+        childrens = new ArrayList<Tree<String>>();
+        childrens.add(ab);
+        childrens.add(aa);
+        Tree<String> t4 = new TreeImpl<String>("A", childrens);
+        assertTrue("The trees are equals also if the order of the childrens is different", t3.equals(t4));
+    }
+
+    /**
      * Initialize a tree like this. A (root) -AA -AB -ABA -ABB -ABC -AC -ACA
      *
      * @return the multilevel tree
