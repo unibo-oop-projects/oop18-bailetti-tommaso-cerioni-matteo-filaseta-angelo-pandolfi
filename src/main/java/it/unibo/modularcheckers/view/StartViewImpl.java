@@ -1,30 +1,30 @@
 package it.unibo.modularcheckers.view;
 
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
-import java.util.HashMap;
-import java.util.Map;
+import it.unibo.modularcheckers.model.PlayerType;
+import it.unibo.modularcheckers.view.components.GameSelection;
+import it.unibo.modularcheckers.view.components.PlayerSelection;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-
-import it.unibo.modularcheckers.model.PlayerType;
-import it.unibo.modularcheckers.view.components.GameSelection;
-import it.unibo.modularcheckers.view.components.PlayerSelection;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Start ModularCheckers!
  */
-public class StartViewImpl implements StartView {
+public class StartViewImpl implements View {
 
     private static final int COLUMNS = 20;
 
     private final PlayerSelection playerOneSelection;
     private final PlayerSelection playerTwoSelection;
     private final GameSelection gameSelection;
+    private final StartViewObservable observer;
 
     /**
      * Builds the view.
@@ -32,13 +32,24 @@ public class StartViewImpl implements StartView {
      * @param obs observer of the view, spoiler: is the controller
      */
     public StartViewImpl(final StartViewObservable obs) {
-        // Object Instantiation
-        final JFrame frame = new JFrame();
-        final JPanel base = new JPanel(new GridBagLayout());
         gameSelection = new GameSelection();
         playerOneSelection = new PlayerSelection("Player One:");
         playerTwoSelection = new PlayerSelection("Player Two:");
+        observer = obs;
+    }
 
+    private boolean playerHaveSameName() {
+        return this.playerOneSelection.getTextField().getText().equals(this.playerTwoSelection.getTextField().getText());
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void start() {
+        // Object Instantiation
+        final JFrame frame = new JFrame();
+        final JPanel base = new JPanel(new GridBagLayout());
         final GridBagConstraints bagConstraints = new GridBagConstraints();
 
         final JLabel lblTitle = new JLabel("Welcome to ModularCheckers");
@@ -62,12 +73,12 @@ public class StartViewImpl implements StartView {
                 final Map<String, PlayerType> playerMap = new HashMap<>();
                 playerMap.put(this.playerOneSelection.getTextField().getText(), this.playerOneSelection.getPlayerType());
                 playerMap.put(this.playerTwoSelection.getTextField().getText(), this.playerTwoSelection.getPlayerType());
-                obs.insertPlayers(playerMap);
-                obs.chooseGame(this.gameSelection.getSelected());
-                obs.newGame();
+                this.observer.insertPlayers(playerMap);
+                this.observer.chooseGame(this.gameSelection.getSelected());
+                this.observer.newGame();
             }
         });
-        btnExit.addActionListener(l -> obs.exit());
+        btnExit.addActionListener(l -> this.observer.exit());
 
         // Get a Panel and inject all the object created before
         bagConstraints.anchor = GridBagConstraints.PAGE_START;
@@ -96,9 +107,5 @@ public class StartViewImpl implements StartView {
         frame.add(base);
         ViewUtils.setScreenProportion(frame, 2);
         frame.setVisible(true);
-    }
-
-    private boolean playerHaveSameName() {
-        return this.playerOneSelection.getTextField().getText().equals(this.playerTwoSelection.getTextField().getText());
     }
 }

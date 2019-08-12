@@ -12,6 +12,7 @@ import it.unibo.modularcheckers.model.Player;
 import it.unibo.modularcheckers.model.engine.Engine;
 import it.unibo.modularcheckers.model.move.Step;
 import it.unibo.modularcheckers.model.move.Tree;
+import it.unibo.modularcheckers.view.View;
 
 /**
  * Basic implementation of GameLoop. This class is the implementation of the
