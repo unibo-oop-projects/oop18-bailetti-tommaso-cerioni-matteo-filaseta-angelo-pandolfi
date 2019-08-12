@@ -1,6 +1,7 @@
 package it.unibo.modularcheckers.model.move;
 
 import java.util.List;
+import java.util.function.Predicate;
 
 /**
  * Represents a generic tree.
@@ -53,5 +54,13 @@ public interface Tree<X> {
      * @return true if remains at least one branch of height maxHeight or greater.
      */
     boolean balanceToHeight(int maxHeight);
+
+    /**
+     * Find the level of the Tree where a node respect a certain condition.
+     * 
+     * @param condition the condition to check on a Node.
+     * @return the minimum level the Tree when the condition passed is found.
+     */
+    int levelOfFirstAppearance(Predicate<X> condition);
 
 }

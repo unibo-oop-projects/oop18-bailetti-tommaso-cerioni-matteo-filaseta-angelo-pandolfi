@@ -2,6 +2,7 @@ package it.unibo.modularcheckers.model.move;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 /**
@@ -107,6 +108,15 @@ public class TreeImpl<X> implements Tree<X> {
             return true;
         }
         return maxHeight <= 1;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public int levelOfFirstAppearance(final Predicate<X> condition) {
+        // TODO Auto-generated method stub
+        return 0;
     }
 
 }
