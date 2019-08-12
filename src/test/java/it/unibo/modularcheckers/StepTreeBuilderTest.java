@@ -145,4 +145,55 @@ public class StepTreeBuilderTest {
         assertEquals("Testing black Man normal eat move.", resultingTree, actualTree);
     }
 
+    /** Test the single King basic Eat. */
+    @Test
+    public void testSimpleKingEat() {
+        Chessboard exampleBoard = new ChessboardImpl();
+        exampleBoard.getBlock(new Coordinate(2, 2)).setPiece(new King(Color.WHITE));
+        exampleBoard.getBlock(new Coordinate(1, 3)).setPiece(new Man(Color.BLACK));
+        exampleBoard.getBlock(new Coordinate(1, 1)).setPiece(new Man(Color.BLACK));
+        exampleBoard.getBlock(new Coordinate(4, 6)).setPiece(new Man(Color.BLACK));
+        exampleBoard.getBlock(new Coordinate(4, 6)).setPiece(new Man(Color.BLACK));
+        Tree<Step> resultingTree = builder.build(exampleBoard, new Coordinate(2, 2));
+        treeFact.startNewTree(new StepImpl(new Coordinate(2, 2)));
+        treeFact.addValue(new StepImpl(new Coordinate(0, 4), new Pair<>(new Coordinate(1, 3), new Man(Color.BLACK))));
+        treeFact.addValue(new StepImpl(new Coordinate(0, 0), new Pair<>(new Coordinate(1, 1), new Man(Color.BLACK))));
+        treeFact.addValue(new StepImpl(new Coordinate(4, 0), new Pair<>(new Coordinate(3, 1), new Man(Color.BLACK))));
+        treeFact.addValue(new StepImpl(new Coordinate(4, 4), new Pair<>(new Coordinate(3, 3), new Man(Color.BLACK))));
+        Tree<Step> actualTree = treeFact.returnTree();
+        assertEquals("Testing all white King normal eat move.", resultingTree, actualTree);
+        exampleBoard.reset();
+        exampleBoard.getBlock(new Coordinate(2, 2)).setPiece(new King(Color.BLACK));
+        exampleBoard.getBlock(new Coordinate(1, 3)).setPiece(new Man(Color.WHITE));
+        exampleBoard.getBlock(new Coordinate(1, 1)).setPiece(new Man(Color.WHITE));
+        exampleBoard.getBlock(new Coordinate(4, 6)).setPiece(new Man(Color.WHITE));
+        exampleBoard.getBlock(new Coordinate(4, 6)).setPiece(new Man(Color.WHITE));
+        resultingTree = builder.build(exampleBoard, new Coordinate(2, 2));
+        treeFact.startNewTree(new StepImpl(new Coordinate(2, 2)));
+        treeFact.addValue(new StepImpl(new Coordinate(0, 4), new Pair<>(new Coordinate(1, 3), new Man(Color.WHITE))));
+        treeFact.addValue(new StepImpl(new Coordinate(0, 0), new Pair<>(new Coordinate(1, 1), new Man(Color.WHITE))));
+        treeFact.addValue(new StepImpl(new Coordinate(4, 0), new Pair<>(new Coordinate(3, 1), new Man(Color.WHITE))));
+        treeFact.addValue(new StepImpl(new Coordinate(4, 4), new Pair<>(new Coordinate(3, 3), new Man(Color.WHITE))));
+        actualTree = treeFact.returnTree();
+        assertEquals("Testing all black King normal eat move.", resultingTree, actualTree);
+    }
+
+    /** Test the multiple Man Eat. */
+    @Test
+    public void testMultipleManEat() {
+        Chessboard exampleBoard = new ChessboardImpl();
+        exampleBoard.getBlock(new Coordinate(2, 0)).setPiece(new Man(Color.WHITE));
+        exampleBoard.getBlock(new Coordinate(3, 1)).setPiece(new Man(Color.BLACK));
+        exampleBoard.getBlock(new Coordinate(3, 3)).setPiece(new Man(Color.BLACK));
+        Tree<Step> resultingTree = builder.build(exampleBoard, new Coordinate(2, 0));
+        treeFact.startNewTree(new StepImpl(new Coordinate(2, 0)));
+        treeFact.addValue(new StepImpl(new Coordinate(4, 2), new Pair<>(new Coordinate(3, 1), new Man(Color.BLACK))));
+        treeFact.addValue(new StepImpl(new Coordinate(1, 1)));
+        treeFact.goToNextChild();
+        treeFact.addValue(new StepImpl(new Coordinate(2, 4)));
+        Tree<Step> actualTree = treeFact.returnTree();
+        assertEquals("Testing white Man multiple eat move.", resultingTree, actualTree);
+        // TODO
+    }
+
 }
