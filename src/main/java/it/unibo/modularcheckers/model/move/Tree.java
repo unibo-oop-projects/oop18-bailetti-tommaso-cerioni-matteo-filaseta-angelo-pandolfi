@@ -63,6 +63,6 @@ public interface Tree<X> {
      * @param condition the condition to check on a Node.
      * @return the minimum level the Tree when the condition passed is found.
      */
-    Optional<Integer> levelOfFirstAppearance(Predicate<X> condition);
+    Optional<Integer> levelOfFirstAppearance(Predicate<Tree<X>> condition);
 
 }

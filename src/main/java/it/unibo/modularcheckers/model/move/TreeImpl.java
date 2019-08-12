@@ -116,8 +116,18 @@ public class TreeImpl<X> implements Tree<X> {
      * {@inheritDoc}
      */
     @Override
-    public Optional<Integer> levelOfFirstAppearance(final Predicate<X> condition) {
-        // TODO Auto-generated method stub
+    public Optional<Integer> levelOfFirstAppearance(final Predicate<Tree<X>> condition) {
+        List<Tree<X>> list = new ArrayList<Tree<X>>();
+        list.add(this);
+        int level = 1;
+        while (!list.isEmpty()) {
+            if (list.stream().filter(condition).findAny().isPresent()) {
+                return Optional.of(level);
+            } else {
+                list = list.stream().flatMap(l -> l.getChildren().stream()).collect(Collectors.toList());
+                level++;
+            }
+        }
         return Optional.absent();
     }
 

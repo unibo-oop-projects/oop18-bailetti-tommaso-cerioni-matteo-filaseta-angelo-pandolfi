@@ -1,11 +1,13 @@
 package it.unibo.modularcheckers;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import com.google.common.base.Optional;
 
 import org.junit.Test;
 
@@ -83,6 +85,23 @@ public class TreeTest {
         t.balanceToHeight(4);
         assertEquals("Nodes number must be 4", 4, t.getAllNodes().size());
         assertEquals("Tree height must be 4", 4, t.height());
+    }
+
+    /**
+     * Testing the level of first appearance.
+     */
+    @Test
+    public void testLevelOfFirstAppearance() {
+        Tree<String> t = initMultipleLevelTree();
+
+        Optional<Integer> result = t.levelOfFirstAppearance(tree -> tree.getRoot().contains("B"));
+        assertEquals("First level when contains 'B' should be the second", Integer.valueOf(2), result.get());
+
+        result = t.levelOfFirstAppearance(tree -> tree.getRoot().contains("CA"));
+        assertEquals("First level when contains 'CA' should be the third", Integer.valueOf(3), result.get());
+
+        result = t.levelOfFirstAppearance(tree -> tree.getRoot().contains("AAAAACA"));
+        assertFalse("Such an element is not present in the Tree", result.isPresent());
     }
 
     /**

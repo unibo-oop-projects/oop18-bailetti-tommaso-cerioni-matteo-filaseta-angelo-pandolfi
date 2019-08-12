@@ -116,7 +116,8 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
     }
 
     private Optional<Integer> calculateFirstKingLevel(final Tree<Step> tree) {
-        return tree.levelOfFirstAppearance(t -> t.getDeadPiece().isPresent() && isKing(t.getDeadPiece().get().getX()));
+        return null;
+        //return tree.levelOfFirstAppearance(t -> t.getDeadPiece().isPresent() && isKing(t.getDeadPiece().get().getX())); //TODO FIX PREDICATE
     }
 
     /**
