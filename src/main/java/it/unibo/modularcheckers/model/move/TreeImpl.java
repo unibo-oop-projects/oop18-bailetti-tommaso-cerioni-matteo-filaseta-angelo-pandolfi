@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
+import com.google.common.base.Optional;
+
 /**
  * Basic implementation of Tree.
  * 
@@ -114,9 +116,9 @@ public class TreeImpl<X> implements Tree<X> {
      * {@inheritDoc}
      */
     @Override
-    public int levelOfFirstAppearance(final Predicate<X> condition) {
+    public Optional<Integer> levelOfFirstAppearance(final Predicate<X> condition) {
         // TODO Auto-generated method stub
-        return 0;
+        return Optional.absent();
     }
 
 }

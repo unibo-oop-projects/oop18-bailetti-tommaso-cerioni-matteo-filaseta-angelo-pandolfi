@@ -4,6 +4,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import com.google.common.base.Optional;
+
 import it.unibo.modularcheckers.model.Color;
 import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.move.Step;
@@ -104,13 +106,16 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
      */
     private void leaveOnlyFirstKing() {
         if (getStepTrees().keySet().size() > 1) {
-            int level = getStepTrees().values().stream().mapToInt(t -> calculateFirstKingLevel(t)).min().getAsInt();
-            setStepTrees(getStepTrees().entrySet().stream().filter(e -> calculateFirstKingLevel(e.getValue()) <= level)
-                    .collect(Collectors.toMap(e -> e.getKey(), e -> e.getValue())));
+            int level = getStepTrees().values().stream().filter(t -> calculateFirstKingLevel(t).isPresent())
+                    .mapToInt(t -> calculateFirstKingLevel(t).get()).min().getAsInt();
+            setStepTrees(
+                    getStepTrees().entrySet().stream().filter(e -> calculateFirstKingLevel(e.getValue()).isPresent())
+                            .filter(e -> calculateFirstKingLevel(e.getValue()).get() <= level)
+                            .collect(Collectors.toMap(e -> e.getKey(), e -> e.getValue())));
         }
     }
 
-    private int calculateFirstKingLevel(final Tree<Step> tree) {
+    private Optional<Integer> calculateFirstKingLevel(final Tree<Step> tree) {
         return tree.levelOfFirstAppearance(t -> t.getDeadPiece().isPresent() && isKing(t.getDeadPiece().get().getX()));
     }
 

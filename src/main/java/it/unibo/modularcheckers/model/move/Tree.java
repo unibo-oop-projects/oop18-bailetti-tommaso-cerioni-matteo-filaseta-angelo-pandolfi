@@ -3,6 +3,8 @@ package it.unibo.modularcheckers.model.move;
 import java.util.List;
 import java.util.function.Predicate;
 
+import com.google.common.base.Optional;
+
 /**
  * Represents a generic tree.
  * 
@@ -61,6 +63,6 @@ public interface Tree<X> {
      * @param condition the condition to check on a Node.
      * @return the minimum level the Tree when the condition passed is found.
      */
-    int levelOfFirstAppearance(Predicate<X> condition);
+    Optional<Integer> levelOfFirstAppearance(Predicate<X> condition);
 
 }
