@@ -176,4 +176,12 @@ public class TreeImpl<X> implements Tree<X> {
         return true;
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String toString() {
+        return "TreeImpl [Root:" + root.toString() + ", Children =" + children.toString() + "]";
+    }
+
 }
