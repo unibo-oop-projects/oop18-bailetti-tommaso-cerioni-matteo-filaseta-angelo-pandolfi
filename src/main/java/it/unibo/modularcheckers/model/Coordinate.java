@@ -27,6 +27,14 @@ public class Coordinate extends Pair<Integer, Integer> implements Serializable {
     }
 
     /**
+     * Copy constructor.
+     * @param coordinate coordinate to copy
+     */
+    public Coordinate(final Coordinate coordinate) {
+        this(coordinate.getX(), coordinate.getY());
+    }
+
+    /**
      * Invert the Y element.
      */
     public void invertY() {
