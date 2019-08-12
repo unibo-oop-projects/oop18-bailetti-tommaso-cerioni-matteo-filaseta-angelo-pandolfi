@@ -3,13 +3,17 @@ package it.unibo.modularcheckers.checkers.model.engine;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
+import it.unibo.modularcheckers.checkers.model.piece.King;
 import it.unibo.modularcheckers.model.Chessboard;
 import it.unibo.modularcheckers.model.Color;
+import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.Player;
 import it.unibo.modularcheckers.model.engine.AbstractEngine;
 import it.unibo.modularcheckers.model.engine.GameStatus;
+import it.unibo.modularcheckers.model.piece.PieceType;
 import it.unibo.modularcheckers.util.GameDataDeserializerImpl;
 
 /**
@@ -84,4 +88,28 @@ public class CheckersEngine extends AbstractEngine {
             this.movesCounter.replace(getActualTurn(), this.movesCounter.get(getActualTurn()) + 1);
         }
     }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected void replacePieces() {
+        placeKings(c -> c.getY() == getLogicBoard().getSize().getY() - 1, Color.WHITE);
+        placeKings(c -> c.getY() == 0, Color.BLACK);
+    }
+
+    /**
+     * place Kings instead of men in certain coordinates of the board.
+     * 
+     * @param whereToReplace the predicate containing the filter to select the
+     *                       coordinates where to replace the pieces.
+     * @param colorOfKings   the color of
+     */
+    private void placeKings(final Predicate<Coordinate> whereToReplace, final Color colorOfKings) {
+        getLogicBoard().getBlocks().keySet().stream().filter(whereToReplace)
+                .filter(c -> getLogicBoard().getBlock(c).getPiece().get().getType().equals(PieceType.MAN))
+                .filter(c -> getLogicBoard().getBlock(c).getPiece().get().getColor().equals(colorOfKings))
+                .forEach(c -> getLogicBoard().getBlock(c).setPiece(new King(colorOfKings)));
+    }
+
 }

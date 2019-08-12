@@ -11,6 +11,7 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 import com.google.common.base.Optional;
+
 import it.unibo.modularcheckers.model.Chessboard;
 import it.unibo.modularcheckers.model.Color;
 import it.unibo.modularcheckers.model.Coordinate;
@@ -125,6 +126,8 @@ public abstract class AbstractEngine implements Engine {
         // Move the piece.
         final Piece piecetoMove = getLogicBoard().getBlock(steps.getX().getCoordinate()).removePiece().get();
         getLogicBoard().getBlock(steps.getY().getCoordinate()).setPiece(piecetoMove);
+        // Replace kings instead of men if needed.
+        replacePieces();
         // Add the two steps to the move factory.
         getMoveFactory().addValue(steps.getX());
         getMoveFactory().addValue(steps.getY());
@@ -181,6 +184,12 @@ public abstract class AbstractEngine implements Engine {
     protected abstract Set<Player> winCondition();
 
     /**
+     * Checks every turn if a piece/ some pieces needs to be replaced in certain
+     * conditions. Change them if so.
+     */
+    protected abstract void replacePieces();
+
+    /**
      * PRIVATE METHODS.
      */
 
@@ -203,7 +212,7 @@ public abstract class AbstractEngine implements Engine {
         if (pieceSelected.isPresent()) {
             throw new IllegalArgumentException("Can't calculate StepTree for this coordinate:" + coord.toString());
         }
-        return null;// TODO
+        return null; // TODO
     }
 
     /**
