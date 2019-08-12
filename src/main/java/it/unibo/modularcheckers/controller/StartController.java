@@ -12,6 +12,7 @@ import it.unibo.modularcheckers.model.Player;
 import it.unibo.modularcheckers.model.PlayerType;
 import it.unibo.modularcheckers.view.StartViewImpl;
 import it.unibo.modularcheckers.view.StartViewObservable;
+import it.unibo.modularcheckers.view.View;
 
 /**
  * Startup Controller.
@@ -25,7 +26,8 @@ public class StartController implements StartViewObservable {
      * Constructor for the Controller, just starts the view.
      */
     public StartController() {
-        new StartViewImpl(this);
+        final View view = new StartViewImpl(this);
+        view.start();
     }
 
     /**
