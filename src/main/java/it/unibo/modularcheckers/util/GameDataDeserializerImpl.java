@@ -3,18 +3,12 @@ package it.unibo.modularcheckers.util;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.io.ObjectInputStream;
 import java.net.URI;
-import java.net.URL;
-import java.rmi.server.ExportException;
 import java.util.List;
 
 import it.unibo.modularcheckers.model.Chessboard;
-import it.unibo.modularcheckers.model.ChessboardImpl;
 import it.unibo.modularcheckers.model.Color;
-
-import javax.swing.CellEditor;
 
 /**
  * Basic implementation of GameDataDeserializer.
