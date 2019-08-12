@@ -1,0 +1,96 @@
+package it.unibo.modularcheckers.checkers.model.engine;
+
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+import com.google.common.base.Optional;
+
+import it.unibo.modularcheckers.model.Color;
+import it.unibo.modularcheckers.model.Coordinate;
+import it.unibo.modularcheckers.model.Pair;
+import it.unibo.modularcheckers.model.engine.AbstractStepTreeBuilder;
+import it.unibo.modularcheckers.model.move.Step;
+import it.unibo.modularcheckers.model.move.StepImpl;
+import it.unibo.modularcheckers.model.move.StepTreeFactoryImpl;
+import it.unibo.modularcheckers.model.move.Tree;
+import it.unibo.modularcheckers.model.move.TreeFactory;
+import it.unibo.modularcheckers.model.move.TreeImpl;
+import it.unibo.modularcheckers.model.piece.Piece;
+
+/**
+ * StepTreeBuilder implementation for checkers game, used for generate the Tree of Step.
+ */
+public class CheckersStepTreeBuilder extends AbstractStepTreeBuilder {
+    private Color invertedColor;
+
+    /**
+     * Solo constructor.
+     * @param invertedColor the color of the chessboard with the direction inverted.
+     */
+    public CheckersStepTreeBuilder(final Color invertedColor) {
+        this.invertedColor = invertedColor;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected Tree<Step> generateTreeStep() {
+        return new TreeImpl<Step>(new StepImpl(this.coordinate), this.internalGenerateTreeStep(coordinate, false, new ArrayList<Coordinate>()));
+    }
+
+    /**
+     * Recursive function that generate the tree of possible steps... La morte sua.
+     * @param from Starting coordinate
+     * @param isEating true if the piece has already eat
+     * @param alreadyEatenPiece array of already eaten coordinate
+     * @return the generated tree of possibile steps
+     */
+    private List<Tree<Step>> internalGenerateTreeStep(final Coordinate from, final boolean isEating, final List<Coordinate> alreadyEatenPiece) {
+        Stream<Coordinate> moveSet = this.getPieceRelativeMoveSet();
+        return moveSet
+        .map(c -> new Pair<Coordinate, Coordinate>(new Coordinate(c), new Coordinate(c))) //Map to pair for store in x relative move and in y the absoulte move
+        .peek(p -> p.getY().translate(coordinate)) //Translate absolute move to piece coordinate
+        .filter(p -> coordinateInsideBorderPredicate(p.getY())) //Filter if leaving the chessboard.
+        .map(p -> { //Map to Tree<step>
+            Coordinate eatingCoordinate = new Coordinate(p.getY());
+            Coordinate relativeMove = new Coordinate(p.getX());
+            Coordinate finalCoordinate = new Coordinate(p.getY());
+            Optional<Piece> optionalEatingPiece = chessboard.getBlock(eatingCoordinate).getPiece();
+            if (optionalEatingPiece.isPresent()) {
+                Piece eatingPiece = optionalEatingPiece.get();
+                if (this.piece.getColor() != eatingPiece.getColor() && !alreadyEatenPiece.contains(eatingCoordinate)) {
+                    finalCoordinate.translate(relativeMove); //Traslate again if can eat.
+                    Step stepEating = new StepImpl(finalCoordinate, new Pair<Coordinate, Piece>(eatingCoordinate, eatingPiece));
+                    alreadyEatenPiece.add(eatingCoordinate);
+                    return new TreeImpl<Step>(stepEating, internalGenerateTreeStep(finalCoordinate, true, alreadyEatenPiece)); //After eating recall the recursive method.
+                }
+            }
+            return new TreeImpl<Step>(new StepImpl(finalCoordinate));
+        })
+        .filter(t -> !isEating || t.getRoot().getDeadPiece().isPresent()) //Filter one step move if has already eaten.
+        .filter(t -> coordinateInsideBorderPredicate(t.getRoot().getCoordinate())) //Refilter if leaving the chessboard
+        .filter(t -> {
+            Coordinate finalCoordinate = t.getRoot().getCoordinate();
+            return !chessboard.getBlock(finalCoordinate).pieceExists() || alreadyEatenPiece.contains(finalCoordinate);
+        }) //Filter if there is another piece after the eat
+        .collect(Collectors.toList());
+    }
+
+    private boolean coordinateInsideBorderPredicate(final Coordinate c) {
+        return c.isInsideBorders(0, 0, this.chessboard.getSize().getX() - 1, this.chessboard.getSize().getY() - 1);
+    }
+
+    private Stream<Coordinate> getPieceRelativeMoveSet() {
+        Stream<Coordinate> moveSet = this.piece.getMoveSet();
+
+        if (this.piece.getColor() == this.invertedColor) {
+            moveSet = moveSet.peek(Coordinate::invertY); //Invert Y Axis
+        }
+        return moveSet;
+    }
+
+}
