@@ -31,7 +31,7 @@ public class GameDataDeserializerImpl implements GameDataDeserializer {
     public List<Color> deserializeColor() {
         List<Color> listToReturn = null;
         try {
-            openStreams(getClass().getResource(ConfPath.COLORS.get()).toURI());
+            openStreams(ConfPathHelper.getColorsPath().toURI());
             listToReturn = (List<Color>) in.readObject();
             closeStreams();
         } catch (IOException ex) {
@@ -51,7 +51,7 @@ public class GameDataDeserializerImpl implements GameDataDeserializer {
     public Chessboard deserializeCheckersBoard() {
         Chessboard boardConf = null;
         try {
-            openStreams(getClass().getResource(ConfPath.CHECKERS_BOARD.get()).toURI());
+            openStreams(ConfPathHelper.getCheckersPath().toURI());
             boardConf = (Chessboard) in.readObject();
             closeStreams();
         } catch (IOException ex) {

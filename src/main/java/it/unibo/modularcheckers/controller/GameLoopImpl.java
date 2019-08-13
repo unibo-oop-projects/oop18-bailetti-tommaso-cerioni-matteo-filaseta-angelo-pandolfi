@@ -12,7 +12,7 @@ import it.unibo.modularcheckers.model.Player;
 import it.unibo.modularcheckers.model.engine.Engine;
 import it.unibo.modularcheckers.model.move.Step;
 import it.unibo.modularcheckers.model.move.Tree;
-import it.unibo.modularcheckers.view.View;
+import it.unibo.modularcheckers.view.GameTableView;
 
 /**
  * Basic implementation of GameLoop. This class is the implementation of the
@@ -27,7 +27,7 @@ public class GameLoopImpl implements GameLoop {
 
     /**
      * Create the GameLoop and choose the engine to use.
-     * 
+     *
      * @param players the Player list, used to create the engine.
      * @param game    the game to be played.
      */
@@ -42,6 +42,7 @@ public class GameLoopImpl implements GameLoop {
             throw new IllegalArgumentException("Unknown Game.");
         }
         this.pieceSelected = Optional.empty();
+        new GameTableView();
         setmoveStillInProgress(false);
     }
 
@@ -61,7 +62,7 @@ public class GameLoopImpl implements GameLoop {
 
     /**
      * Update the Status of moveStillInProgress.
-     * 
+     *
      * @param moveStillInProgress
      */
     private void setmoveStillInProgress(final boolean moveStillInProgress) {
@@ -80,6 +81,7 @@ public class GameLoopImpl implements GameLoop {
     /**
      * {@inheritDoc}
      */
+    @Override
     public final void surrender() {
         getEngine().surrender();
         // TODO View part.
