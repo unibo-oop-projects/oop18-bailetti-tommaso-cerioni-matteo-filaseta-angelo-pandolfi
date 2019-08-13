@@ -13,6 +13,11 @@ import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.Player;
 import it.unibo.modularcheckers.model.engine.AbstractEngine;
 import it.unibo.modularcheckers.model.engine.GameStatus;
+import it.unibo.modularcheckers.model.engine.StepTreeBuilder;
+import it.unibo.modularcheckers.model.move.Step;
+import it.unibo.modularcheckers.model.move.Tree;
+import it.unibo.modularcheckers.model.moveset.CheckersStepTreeFilter;
+import it.unibo.modularcheckers.model.moveset.StepTreeFilter;
 import it.unibo.modularcheckers.model.piece.PieceType;
 import it.unibo.modularcheckers.util.GameDataDeserializerImpl;
 
@@ -26,6 +31,11 @@ public class CheckersEngine extends AbstractEngine {
      * condition.
      */
     private final Map<Color, Integer> movesCounter;
+
+    private final StepTreeFilter treeFilter;
+
+    private final StepTreeBuilder treeBuilder;
+
     /** Max Number of moves before a Tie condition. */
     private static final int MOVES_BEFORE_TIE = 40;
 
@@ -39,6 +49,8 @@ public class CheckersEngine extends AbstractEngine {
     public CheckersEngine(final Chessboard logicBoard, final List<Color> colorList, final List<Player> playerList) {
         super(logicBoard, colorList, playerList);
         this.movesCounter = colorList.stream().collect(Collectors.toMap(c -> c, c -> 0));
+        this.treeBuilder = new CheckersStepTreeBuilder(colorList.get(1));
+        this.treeFilter = new CheckersStepTreeFilter();
     }
 
     /**
@@ -48,10 +60,8 @@ public class CheckersEngine extends AbstractEngine {
      * @param playerList the players of the game.
      */
     public CheckersEngine(final List<Player> playerList) {
-        super(new GameDataDeserializerImpl().deserializeCheckersBoard(),
+        this(new GameDataDeserializerImpl().deserializeCheckersBoard(),
                 new GameDataDeserializerImpl().deserializeColor(), playerList);
-        // TODO Write this thing.
-        this.movesCounter = getPlayers().keySet().stream().collect(Collectors.toMap(c -> c, c -> 0));
     }
 
     /*
@@ -110,6 +120,22 @@ public class CheckersEngine extends AbstractEngine {
                 .filter(c -> getLogicBoard().getBlock(c).getPiece().get().getType().equals(PieceType.MAN))
                 .filter(c -> getLogicBoard().getBlock(c).getPiece().get().getColor().equals(colorOfKings))
                 .forEach(c -> getLogicBoard().getBlock(c).setPiece(new King(colorOfKings)));
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected Tree<Step> buildTree(final Coordinate coord) {
+        return treeBuilder.build(getLogicBoard(), coord);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected Map<Coordinate, Tree<Step>> filterSteps(final Map<Coordinate, Tree<Step>> treeMap) {
+        return treeFilter.filter(treeMap, getLogicBoard(), getActualTurn());
     }
 
 }

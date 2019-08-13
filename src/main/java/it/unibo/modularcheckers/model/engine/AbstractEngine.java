@@ -96,10 +96,11 @@ public abstract class AbstractEngine implements Engine {
      */
     @Override
     public final Map<Coordinate, Tree<Step>> calculateAllSteps() {
-        final Map<Coordinate, Tree<Step>> completeSteps = getLogicBoard().getBlocks().keySet().stream()
+        Map<Coordinate, Tree<Step>> completeSteps = getLogicBoard().getBlocks().keySet().stream()
                 .filter(c -> getLogicBoard().getBlocks().get(c).getPiece().isPresent())
                 .filter(c -> getLogicBoard().getBlocks().get(c).getPiece().get().getColor().equals(getActualTurn()))
                 .collect(Collectors.toMap(c -> c, c -> calculateTreeFromCoordinate(c)));
+        completeSteps = filterSteps(completeSteps);
         this.allStepTrees.clear();
         this.allStepTrees.putAll(completeSteps);
         return Collections.unmodifiableMap(this.allStepTrees);
@@ -190,6 +191,22 @@ public abstract class AbstractEngine implements Engine {
     protected abstract void replacePieces();
 
     /**
+     * Build the Tree in the sub-class.
+     * 
+     * @param coord the coordinate of the piece.
+     * @return the Tree of Step of the selected Piece.
+     */
+    protected abstract Tree<Step> buildTree(Coordinate coord);
+
+    /**
+     * Filter the map in the sub-class.
+     * 
+     * @param treeMap the unfiltered Map of StepTree.
+     * @return the filtered Map.
+     */
+    protected abstract Map<Coordinate, Tree<Step>> filterSteps(Map<Coordinate, Tree<Step>> treeMap);
+
+    /**
      * PRIVATE METHODS.
      */
 
@@ -212,7 +229,7 @@ public abstract class AbstractEngine implements Engine {
         if (pieceSelected.isPresent()) {
             throw new IllegalArgumentException("Can't calculate StepTree for this coordinate:" + coord.toString());
         }
-        return null; // TODO
+        return buildTree(coord);
     }
 
     /**
