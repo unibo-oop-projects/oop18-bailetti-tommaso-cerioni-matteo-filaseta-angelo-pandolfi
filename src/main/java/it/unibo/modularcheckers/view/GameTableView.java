@@ -6,6 +6,7 @@ import java.awt.GridBagLayout;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 import javax.swing.JButton;
 import javax.swing.JPanel;
@@ -17,6 +18,7 @@ import it.unibo.modularcheckers.util.GameDataDeserializer;
 import it.unibo.modularcheckers.util.SpriteSelector;
 import it.unibo.modularcheckers.view.components.BlockComponent;
 import it.unibo.modularcheckers.view.components.ChessBoardComponent;
+import it.unibo.modularcheckers.view.observers.GameTableViewObservable;
 
 /**
  * View defining the base of a chess board.
@@ -26,15 +28,16 @@ public class GameTableView extends View {
     private static final long serialVersionUID = -1930603709528904000L;
 
     /**
-     * Initialize the GameTableView with the previously serialized Class. TODO use
-     * the chess board given by the Engine
+     * Initialize the GameTableView with the previously serialized Class.
+     * @param observable observer of the view.
+     * TODO use the chess board given by the Engine
      */
-    public GameTableView() {
+    public GameTableView(final GameTableViewObservable observable) {
         super();
         Chessboard chessboard = null; // TODO Check if it'ok to leave this like this.
         try {
             chessboard = GameDataDeserializer.deserializeCheckersBoard();
-        } catch (IOException e) {
+        } catch (final IOException e) {
             e.printStackTrace();
         }
 
@@ -56,9 +59,8 @@ public class GameTableView extends View {
                 } else {
                     button.setBackground(Color.BLACK);
                 }
-                button.addActionListener(l -> {
-                    System.out.println(map.get(button).getX() + "-" + map.get(button).getY());
-                });
+                button.addActionListener(l -> observable.selectPiece(
+                        Optional.of(new Coordinate(map.get(button).getX(), map.get(button).getY()))));
                 if (chessboard.getBlock(new Coordinate(i, j)).getPiece().isPresent()) {
                     button.setIcon(spriteSelector
                             .getSprite(new Pair<>(chessboard.getBlock(new Coordinate(i, j)).getPiece().get().getType(),

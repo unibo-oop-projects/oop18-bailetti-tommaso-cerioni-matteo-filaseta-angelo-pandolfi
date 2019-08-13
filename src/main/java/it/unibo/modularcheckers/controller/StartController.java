@@ -1,17 +1,18 @@
 package it.unibo.modularcheckers.controller;
 
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.stream.Collectors;
-
 import it.unibo.modularcheckers.model.AIPlayer;
 import it.unibo.modularcheckers.model.GameType;
 import it.unibo.modularcheckers.model.HumanPlayer;
 import it.unibo.modularcheckers.model.Player;
 import it.unibo.modularcheckers.model.PlayerType;
 import it.unibo.modularcheckers.view.StartViewImpl;
-import it.unibo.modularcheckers.view.StartViewObservable;
+import it.unibo.modularcheckers.view.observers.StartViewObservable;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 /**
  * Startup Controller.
@@ -62,8 +63,11 @@ public class StartController implements StartViewObservable {
     @Override
     public void newGame() {
         if (Optional.ofNullable(game).isPresent() && Optional.ofNullable(players).isPresent()) {
-            final GameLoop gc = new GameLoopImpl(players, game);
-            gc.startLoop();
+            try {
+                new GameLoopImpl(players, game).startLoop();
+            } catch (IOException e) {
+                System.out.println("ERROR: could not read the serialized files.");
+            }
         }
     }
 

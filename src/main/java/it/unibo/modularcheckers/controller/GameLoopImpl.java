@@ -14,12 +14,13 @@ import it.unibo.modularcheckers.model.engine.Engine;
 import it.unibo.modularcheckers.model.move.Step;
 import it.unibo.modularcheckers.model.move.Tree;
 import it.unibo.modularcheckers.view.GameTableView;
+import it.unibo.modularcheckers.view.observers.GameTableViewObservable;
 
 /**
  * Basic implementation of GameLoop. This class is the implementation of the
  * controller part in the MVC pattern.
  */
-public class GameLoopImpl implements GameLoop {
+public class GameLoopImpl implements GameLoop, GameTableViewObservable {
 
     private final Engine engine;
 
@@ -35,16 +36,16 @@ public class GameLoopImpl implements GameLoop {
      */
     public GameLoopImpl(final List<Player> players, final GameType game) throws IOException {
         switch (game) {
-        case CHECKERS:
-            this.engine = new CheckersEngine(players);
-            break;
-        case CHESS:
-            throw new IllegalArgumentException("Function not yet implemented.");
-        default:
-            throw new IllegalArgumentException("Unknown Game.");
+            case CHECKERS:
+                this.engine = new CheckersEngine(players);
+                break;
+            case CHESS:
+                throw new IllegalArgumentException("Function not yet implemented.");
+            default:
+                throw new IllegalArgumentException("Unknown Game.");
         }
         this.pieceSelected = Optional.empty();
-        new GameTableView();
+        new GameTableView(this);
         setmoveStillInProgress(false);
     }
 

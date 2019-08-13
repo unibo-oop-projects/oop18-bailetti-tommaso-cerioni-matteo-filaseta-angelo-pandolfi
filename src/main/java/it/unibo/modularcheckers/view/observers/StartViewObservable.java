@@ -1,4 +1,4 @@
-package it.unibo.modularcheckers.view;
+package it.unibo.modularcheckers.view.observers;
 
 import java.util.List;
 import java.util.Map;
