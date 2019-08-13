@@ -12,8 +12,11 @@ import it.unibo.modularcheckers.model.piece.PieceType;
  */
 public class Man extends AbstractPiece {
 
+    private static final long serialVersionUID = 8190556781030119811L;
+
     /**
      * Initialize a Man.
+     * 
      * @param color the color of the Man.
      */
     public Man(final Color color) {

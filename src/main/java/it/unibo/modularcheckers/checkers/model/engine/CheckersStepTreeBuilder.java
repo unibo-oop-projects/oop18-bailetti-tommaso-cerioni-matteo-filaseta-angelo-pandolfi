@@ -14,9 +14,7 @@ import it.unibo.modularcheckers.model.Pair;
 import it.unibo.modularcheckers.model.engine.AbstractStepTreeBuilder;
 import it.unibo.modularcheckers.model.move.Step;
 import it.unibo.modularcheckers.model.move.StepImpl;
-import it.unibo.modularcheckers.model.move.StepTreeFactoryImpl;
 import it.unibo.modularcheckers.model.move.Tree;
-import it.unibo.modularcheckers.model.move.TreeFactory;
 import it.unibo.modularcheckers.model.move.TreeImpl;
 import it.unibo.modularcheckers.model.piece.Piece;
 

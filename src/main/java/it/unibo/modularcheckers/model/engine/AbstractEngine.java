@@ -305,9 +305,9 @@ public abstract class AbstractEngine implements Engine {
      */
 
     /**
-     * @return the logicBoard
+     * {@inheritDoc}
      */
-    protected Chessboard getLogicBoard() {
+    public Chessboard getLogicBoard() {
         return logicBoard;
     }
 

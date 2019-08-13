@@ -11,13 +11,17 @@ import it.unibo.modularcheckers.model.piece.PieceType;
  */
 public class King extends Man {
 
+    private static final long serialVersionUID = -5157375026605190756L;
+
     /**
      * Initialize a King.
+     * 
      * @param color the color of the King.
      */
     public King(final Color color) {
         super(color);
     }
+
     /**
      * {@inheritDoc}
      */

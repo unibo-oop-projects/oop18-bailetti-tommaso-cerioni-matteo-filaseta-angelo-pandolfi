@@ -2,6 +2,7 @@ package it.unibo.modularcheckers.model.engine;
 
 import java.util.Map;
 
+import it.unibo.modularcheckers.model.Chessboard;
 import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.Pair;
 import it.unibo.modularcheckers.model.Player;
@@ -14,6 +15,13 @@ import it.unibo.modularcheckers.model.move.Tree;
  * if the Engine decide it is legal.
  */
 public interface Engine {
+
+    /**
+     * This method is called to return the Board status in a certain situation.
+     * 
+     * @return the Board status.
+     */
+    Chessboard getLogicBoard();
 
     /**
      * This method is called to return the player that needs to choose the move to
