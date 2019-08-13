@@ -51,12 +51,14 @@ public abstract class AbstractEngine implements Engine {
      * still in progress.
      */
     private final Set<Player> winners;
-    /** Status of the Game. */
-    private GameStatus status;
     /**
      * Contains all the trees of steps that every piece of the color in turn can do.
      */
-    private final Map<Coordinate, Tree<Step>> allStepTrees;
+    private Map<Coordinate, Tree<Step>> allStepTrees;
+    /** Status of the Game. */
+    private GameStatus status;
+    /** Status of the move. */
+    private boolean moveInProgress;
 
     /**
      * Sole constructor. (For invocation by subclass constructors, typically
@@ -81,6 +83,7 @@ public abstract class AbstractEngine implements Engine {
         this.winners = new HashSet<>();
         this.setStatus(GameStatus.NOT_IN_PROGRESS);
         this.allStepTrees = new HashMap<>();
+        this.setMoveInProgress(false);
     }
 
     /**
@@ -101,8 +104,7 @@ public abstract class AbstractEngine implements Engine {
                 .filter(c -> getLogicBoard().getBlocks().get(c).getPiece().get().getColor().equals(getActualTurn()))
                 .collect(Collectors.toMap(c -> c, c -> calculateTreeFromCoordinate(c)));
         completeSteps = filterSteps(completeSteps);
-        this.allStepTrees.clear();
-        this.allStepTrees.putAll(completeSteps);
+        this.allStepTrees = completeSteps;
         return Collections.unmodifiableMap(this.allStepTrees);
     }
 
@@ -121,6 +123,7 @@ public abstract class AbstractEngine implements Engine {
      */
     @Override
     public final void executeStep(final Pair<Step, Step> steps) {
+        setMoveInProgress(true);
         // Kill the pieces.
         killPiece(steps.getX());
         checkIfSomeoneDied(killPiece(steps.getY()));
@@ -139,6 +142,7 @@ public abstract class AbstractEngine implements Engine {
      */
     @Override
     public void moveFinished() {
+        setMoveInProgress(false);
         getHistory().setMove(getMoveFactory().returnMove());
         getMoveFactory().reset();
         nextTurn();
@@ -393,6 +397,22 @@ public abstract class AbstractEngine implements Engine {
      */
     protected Set<Player> getWinners() {
         return winners;
+    }
+
+    /**
+     * 
+     * @return true if the move is still in progress.
+     */
+    protected boolean isMoveInProgress() {
+        return moveInProgress;
+    }
+
+    /**
+     * 
+     * @param moveInProgress status of the moveInProgress.
+     */
+    protected void setMoveInProgress(final boolean moveInProgress) {
+        this.moveInProgress = moveInProgress;
     }
 
 }
