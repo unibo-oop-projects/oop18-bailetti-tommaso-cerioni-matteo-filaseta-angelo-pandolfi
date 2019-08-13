@@ -4,7 +4,9 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.GridBagLayout;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -59,8 +61,21 @@ public class GameTableView extends View {
                 } else {
                     button.setBackground(Color.BLACK);
                 }
-                button.addActionListener(l -> observable.selectPiece(
-                        Optional.of(new Coordinate(map.get(button).getX(), map.get(button).getY()))));
+                button.addActionListener(l -> {
+                    List<Coordinate> nextSteps;
+                    try {
+                        nextSteps = observable.selectPiece(Optional.of(new Coordinate(
+                                map.get(button).getX(), map.get(button).getY())));
+                    } catch (final Exception e) {
+                        nextSteps = new ArrayList<>();
+                    }
+                    map.entrySet().stream().filter(entry -> ((BlockComponent) entry.getKey()).isNextMove())
+                            .forEach(entry -> ((BlockComponent) entry.getKey()).setNextMove(false));
+                    nextSteps.forEach(coordinate -> map.entrySet().stream()
+                            .filter(entry -> entry.getValue().equals(coordinate))
+                            .forEach(entry -> ((BlockComponent) entry.getKey()).setNextMove(true)));
+
+                });
                 if (chessboard.getBlock(new Coordinate(i, j)).getPiece().isPresent()) {
                     button.setIcon(spriteSelector
                             .getSprite(new Pair<>(chessboard.getBlock(new Coordinate(i, j)).getPiece().get().getType(),

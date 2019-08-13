@@ -1,9 +1,11 @@
 package it.unibo.modularcheckers.controller;
 
 import java.io.IOException;
+import java.util.Collections;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import it.unibo.modularcheckers.checkers.model.engine.CheckersEngine;
 import it.unibo.modularcheckers.model.Coordinate;
@@ -94,12 +96,16 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
      * {@inheritDoc}
      */
     @Override
-    public void selectPiece(final Optional<Coordinate> selectedPiece) {
+    public List<Coordinate> selectPiece(final Optional<Coordinate> selectedPiece) {
         if (isMoveStillinProgress()) {
             throw new IllegalStateException("You can't select a new piece.");
         }
         this.pieceSelected = selectedPiece;
-        // TODO View part.
+        if (selectedPiece.isPresent() && this.engine.getStepTreeFromCoord(selectedPiece.get()).isPresent()) {
+            return this.engine.getStepTreeFromCoord(selectedPiece.get()).get()
+                    .getFirstChildren().stream().map(s -> s.getCoordinate()).collect(Collectors.toList());
+        }
+        return Collections.emptyList();
     }
 
     /**

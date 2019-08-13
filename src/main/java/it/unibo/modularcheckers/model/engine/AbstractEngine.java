@@ -83,7 +83,7 @@ public abstract class AbstractEngine implements Engine {
         this.winners = new HashSet<>();
         this.setStatus(GameStatus.NOT_IN_PROGRESS);
         this.allStepTrees = new HashMap<>();
-        this.setMoveInProgress(false);
+        this.moveInProgress = false;
     }
 
     /**
@@ -111,6 +111,7 @@ public abstract class AbstractEngine implements Engine {
     /**
      * {@inheritDoc}
      */
+    @Override
     public Optional<Tree<Step>> getStepTreeFromCoord(final Coordinate coordSelected) {
         if (this.allStepTrees.containsKey(coordSelected)) {
             return Optional.of(this.allStepTrees.get(coordSelected));
@@ -196,7 +197,7 @@ public abstract class AbstractEngine implements Engine {
 
     /**
      * Build the Tree in the sub-class.
-     * 
+     *
      * @param coord the coordinate of the piece.
      * @return the Tree of Step of the selected Piece.
      */
@@ -204,7 +205,7 @@ public abstract class AbstractEngine implements Engine {
 
     /**
      * Filter the map in the sub-class.
-     * 
+     *
      * @param treeMap the unfiltered Map of StepTree.
      * @return the filtered Map.
      */
@@ -229,8 +230,8 @@ public abstract class AbstractEngine implements Engine {
      * @return A tree of Steps, containing all the steps that the piece can do.
      */
     private Tree<Step> calculateTreeFromCoordinate(final Coordinate coord) {
-        Optional<Piece> pieceSelected = this.getLogicBoard().getBlock(coord).getPiece();
-        if (pieceSelected.isPresent()) {
+        final Optional<Piece> pieceSelected = this.getLogicBoard().getBlock(coord).getPiece();
+        if (!pieceSelected.isPresent()) {
             throw new IllegalArgumentException("Can't calculate StepTree for this coordinate:" + coord.toString());
         }
         return buildTree(coord);
@@ -311,6 +312,7 @@ public abstract class AbstractEngine implements Engine {
     /**
      * {@inheritDoc}
      */
+    @Override
     public Chessboard getLogicBoard() {
         return logicBoard;
     }
@@ -400,7 +402,7 @@ public abstract class AbstractEngine implements Engine {
     }
 
     /**
-     * 
+     *
      * @return true if the move is still in progress.
      */
     protected boolean isMoveInProgress() {
@@ -408,7 +410,7 @@ public abstract class AbstractEngine implements Engine {
     }
 
     /**
-     * 
+     *
      * @param moveInProgress status of the moveInProgress.
      */
     protected void setMoveInProgress(final boolean moveInProgress) {

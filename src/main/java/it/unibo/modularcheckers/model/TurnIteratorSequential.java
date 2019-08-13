@@ -29,7 +29,7 @@ public class TurnIteratorSequential implements TurnIterator {
         this.colorTurn = Iterables.cycle(colorList).iterator();
         this.colorToSkip = new HashSet<>();
         this.iteratorSize = colorList.size();
-        this.next();
+        this.actualTurn = colorTurn.next();
     }
 
     /**
@@ -80,7 +80,7 @@ public class TurnIteratorSequential implements TurnIterator {
 
     /**
      * Check Exception for skipColor and reviveColor.
-     * 
+     *
      * @param isSkipped if the color needs to be in skipList.
      * @param color     the color to check.
      */

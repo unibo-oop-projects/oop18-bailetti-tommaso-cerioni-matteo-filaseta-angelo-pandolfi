@@ -1,8 +1,9 @@
 package it.unibo.modularcheckers.view.observers;
 
-import it.unibo.modularcheckers.model.Coordinate;
-
+import java.util.List;
 import java.util.Optional;
+
+import it.unibo.modularcheckers.model.Coordinate;
 
 /**
  * Lets the view to be controlled by the the GameLoop.
@@ -18,8 +19,9 @@ public interface GameTableViewObservable {
      * Select the Piece to move.
      *
      * @param pieceSelected the piece chosen on the view. Empty if none is selected.
+     * @return first branch of coordinate given by the tree to be moved into
      */
-    void selectPiece(Optional<Coordinate> pieceSelected);
+    List<Coordinate> selectPiece(Optional<Coordinate> pieceSelected);
 
     /**
      * Make the step chosen for the selected piece.
