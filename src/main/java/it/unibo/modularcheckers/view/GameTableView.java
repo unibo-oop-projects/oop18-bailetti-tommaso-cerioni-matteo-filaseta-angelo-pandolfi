@@ -52,8 +52,8 @@ public class GameTableView extends View {
         final JPanel grid = new ChessBoardComponent(height, width);
         final SpriteSelector spriteSelector = new SpriteSelector();
 
-        for (int i = width - 1; i >= 0; i--) {
-            for (int j = 0; j < height; j++) {
+        for (int j = height - 1; j >= 0; j--) {
+            for (int i = 0; i < width; i++) {
                 final JButton button = new BlockComponent();
 
                 if ((i % 2 == 0 && j % 2 == 1) || (i % 2 == 1 && j % 2 == 0)) {
