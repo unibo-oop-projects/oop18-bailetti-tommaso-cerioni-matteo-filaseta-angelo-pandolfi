@@ -12,7 +12,6 @@ import it.unibo.modularcheckers.model.Player;
 import it.unibo.modularcheckers.model.PlayerType;
 import it.unibo.modularcheckers.view.StartViewImpl;
 import it.unibo.modularcheckers.view.StartViewObservable;
-import it.unibo.modularcheckers.view.View;
 
 /**
  * Startup Controller.
@@ -26,8 +25,7 @@ public class StartController implements StartViewObservable {
      * Constructor for the Controller, just starts the view.
      */
     public StartController() {
-        final View view = new StartViewImpl(this);
-        view.start();
+        new StartViewImpl(this);
     }
 
     /**
@@ -64,7 +62,6 @@ public class StartController implements StartViewObservable {
     @Override
     public void newGame() {
         if (Optional.ofNullable(game).isPresent() && Optional.ofNullable(players).isPresent()) {
-            // TODO create the new Controller, with its view and model.
             final GameLoop gc = new GameLoopImpl(players, game);
             gc.startLoop();
         }

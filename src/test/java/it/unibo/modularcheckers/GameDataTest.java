@@ -5,7 +5,7 @@ import static junit.framework.TestCase.assertNotNull;
 import org.junit.Test;
 
 import it.unibo.modularcheckers.util.GameDataDeserializer;
-import it.unibo.modularcheckers.util.GameDataDeserializerImpl;
+import it.unibo.modularcheckers.util.GameDataDeserializer;
 import it.unibo.modularcheckers.util.GameDataSerializer;
 import it.unibo.modularcheckers.util.GameDataSerializerImpl;
 
@@ -20,7 +20,7 @@ public class GameDataTest {
     @Test
     public void testDeserializeCheckers() {
         final GameDataSerializer gameDataSerializer = new GameDataSerializerImpl();
-        final GameDataDeserializer gameDataDeserializer = new GameDataDeserializerImpl();
+        final GameDataDeserializer gameDataDeserializer = new GameDataDeserializer();
         gameDataSerializer.serializeCheckersBoard();
         gameDataSerializer.serializeColors();
         assertNotNull("Checking the Default Board isn't null.",

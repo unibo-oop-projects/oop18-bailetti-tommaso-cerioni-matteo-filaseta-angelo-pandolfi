@@ -1,5 +1,6 @@
 package it.unibo.modularcheckers.checkers.model.engine;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -19,7 +20,7 @@ import it.unibo.modularcheckers.model.move.Tree;
 import it.unibo.modularcheckers.model.moveset.CheckersStepTreeFilter;
 import it.unibo.modularcheckers.model.moveset.StepTreeFilter;
 import it.unibo.modularcheckers.model.piece.PieceType;
-import it.unibo.modularcheckers.util.GameDataDeserializerImpl;
+import it.unibo.modularcheckers.util.GameDataDeserializer;
 
 /**
  * The Engine designated to play the game "Checkers".
@@ -58,10 +59,10 @@ public class CheckersEngine extends AbstractEngine {
      * file.
      * 
      * @param playerList the players of the game.
+     * @throws IOException if the deserialzation fails.
      */
-    public CheckersEngine(final List<Player> playerList) {
-        this(new GameDataDeserializerImpl().deserializeCheckersBoard(),
-                new GameDataDeserializerImpl().deserializeColor(), playerList);
+    public CheckersEngine(final List<Player> playerList) throws IOException {
+        this(GameDataDeserializer.deserializeCheckersBoard(), GameDataDeserializer.deserializeColor(), playerList);
     }
 
     /*

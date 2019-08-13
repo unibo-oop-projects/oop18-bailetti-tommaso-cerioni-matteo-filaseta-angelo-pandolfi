@@ -1,5 +1,6 @@
 package it.unibo.modularcheckers.util;
 
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
@@ -9,36 +10,69 @@ import it.unibo.modularcheckers.model.Chessboard;
 import it.unibo.modularcheckers.model.Color;
 
 /**
- * Used to deserialize classes from files.
+ * Basic implementation of GameDataDeserializer.
  */
-public interface GameDataDeserializer {
+public final class GameDataDeserializer {
+
+    private GameDataDeserializer() {
+
+    }
 
     /**
-     * @return The list of color deserialized.
+     * Return the deserialized List of colors for Checkers and Chess.
+     * 
+     * @throws IOException when streams fail to open or close.
+     * @return the deserialized list of colors.
      */
-    static List<Color> deserializeColor() {
-        FileInputStream file;
-        final ObjectInputStream in;
-        List<Color> listToReturn = null;
+    public static List<Color> deserializeColor() throws IOException {
+        FileInputStream file = null;
+        ObjectInputStream in = null;
+        List<Color> colorList = null;
         try {
-            openStreams(getClass().getResource(ConfPath.COLORS.get()).toURI());
-            listToReturn = (List<Color>) in.readObject();
-            closeStreams();
+            file = new FileInputStream(new File(ConfPathHelper.getColorsPath().toURI()));
+            in = new ObjectInputStream(file);
+            colorList = (List<Color>) in.readObject();
         } catch (IOException ex) {
-            System.out.println("IOException is caught");
+            System.out.println("IOException is caught: " + ex.getMessage());
         } catch (ClassNotFoundException ex) {
             System.out.println("ClassNotFoundException" + " is caught");
         } catch (Exception ex) {
             System.out.println("URI Malformed: " + ex.getMessage());
+        } finally {
+            closeStreams(file, in);
         }
-        return listToReturn;
+        return colorList;
     }
 
     /**
-     * @return The Checkers board configuration deserialized.
+     * Return the deserialized Board configuration for Checkers Game.
+     * 
+     * @throws IOException when streams fail to open or close.
+     * @return the deserialized Chessboard.
      */
-    static Chessboard deserializeCheckersBoard() {
+    public static Chessboard deserializeCheckersBoard() throws IOException {
+        FileInputStream file = null;
+        ObjectInputStream in = null;
+        Chessboard board = null;
+        try {
+            file = new FileInputStream(new File(ConfPathHelper.getCheckersPath().toURI()));
+            in = new ObjectInputStream(file);
+            board = (Chessboard) in.readObject();
+        } catch (IOException ex) {
+            System.out.println("IOException is caught: " + ex.getMessage());
+        } catch (ClassNotFoundException ex) {
+            System.out.println("ClassNotFoundException" + " is caught");
+        } catch (Exception ex) {
+            System.out.println("URI Malformed: " + ex.getMessage());
+        } finally {
+            closeStreams(file, in);
+        }
+        return board;
+    }
 
+    private static void closeStreams(final FileInputStream file, final ObjectInputStream in) throws IOException {
+        in.close();
+        file.close();
     }
 
 }

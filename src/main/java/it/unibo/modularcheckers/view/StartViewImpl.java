@@ -1,24 +1,26 @@
 package it.unibo.modularcheckers.view;
 
-import it.unibo.modularcheckers.model.PlayerType;
-import it.unibo.modularcheckers.view.components.GameSelection;
-import it.unibo.modularcheckers.view.components.PlayerSelection;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.util.HashMap;
+import java.util.Map;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
-import java.util.HashMap;
-import java.util.Map;
+
+import it.unibo.modularcheckers.model.PlayerType;
+import it.unibo.modularcheckers.view.components.GameSelection;
+import it.unibo.modularcheckers.view.components.PlayerSelection;
 
 /**
  * Start ModularCheckers!
  */
-public class StartViewImpl implements View {
+public class StartViewImpl extends View {
 
+    private static final long serialVersionUID = 5037544943800458046L;
     private static final int COLUMNS = 20;
 
     private final PlayerSelection playerOneSelection;
@@ -32,23 +34,11 @@ public class StartViewImpl implements View {
      * @param obs observer of the view, spoiler: is the controller
      */
     public StartViewImpl(final StartViewObservable obs) {
+        super();
         gameSelection = new GameSelection();
         playerOneSelection = new PlayerSelection("Player One:");
         playerTwoSelection = new PlayerSelection("Player Two:");
         observer = obs;
-    }
-
-    private boolean playerHaveSameName() {
-        return this.playerOneSelection.getTextField().getText().equals(this.playerTwoSelection.getTextField().getText());
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public void start() {
-        // Object Instantiation
-        final JFrame frame = new JFrame();
         final JPanel base = new JPanel(new GridBagLayout());
         final GridBagConstraints bagConstraints = new GridBagConstraints();
 
@@ -58,8 +48,8 @@ public class StartViewImpl implements View {
         final JButton btnExit = new JButton("Exit");
 
         // Setup operations;
-        frame.setTitle("ModularCheckers");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.setTitle("ModularCheckers");
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         // Action Assignment
         btnNewGame.addActionListener(l -> {
@@ -76,6 +66,7 @@ public class StartViewImpl implements View {
                 this.observer.insertPlayers(playerMap);
                 this.observer.chooseGame(this.gameSelection.getSelected());
                 this.observer.newGame();
+                this.dispose();
             }
         });
         btnExit.addActionListener(l -> this.observer.exit());
@@ -104,8 +95,13 @@ public class StartViewImpl implements View {
         bagConstraints.gridy = 5;
         base.add(btnExit, bagConstraints);
 
-        frame.add(base);
-        ViewUtils.setScreenProportion(frame, 2);
-        frame.setVisible(true);
+        this.add(base);
+        this.setFullScreen();
+        this.setVisible(true);
     }
+
+    private boolean playerHaveSameName() {
+        return this.playerOneSelection.getTextField().getText().equals(this.playerTwoSelection.getTextField().getText());
+    }
+
 }

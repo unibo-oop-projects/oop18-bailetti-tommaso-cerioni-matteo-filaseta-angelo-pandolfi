@@ -62,7 +62,7 @@ public class GameDataSerializerImpl implements GameDataSerializer {
         colors.add(0, Color.WHITE);
         colors.add(1, Color.BLACK);
         try {
-            openStreams(getClass().getResource(ConfPath.COLORS.get()).toURI());
+            openStreams(ConfPathHelper.getColorsPath().toURI());
             outStr.writeObject(colors);
             closeStreams();
         } catch (IOException | URISyntaxException e) {
@@ -78,7 +78,7 @@ public class GameDataSerializerImpl implements GameDataSerializer {
     public void serializeCheckersBoard() {
         Chessboard cb = initCheckersChessboard();
         try {
-            openStreams(getClass().getResource(ConfPath.CHECKERS_BOARD.get()).toURI());
+            openStreams(ConfPathHelper.getCheckersPath().toURI());
             outStr.writeObject(cb);
             closeStreams();
         } catch (IOException | URISyntaxException e) {
