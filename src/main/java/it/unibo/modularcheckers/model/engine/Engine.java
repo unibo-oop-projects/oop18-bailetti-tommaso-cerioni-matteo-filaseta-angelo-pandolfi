@@ -2,6 +2,8 @@ package it.unibo.modularcheckers.model.engine;
 
 import java.util.Map;
 
+import com.google.common.base.Optional;
+
 import it.unibo.modularcheckers.model.Chessboard;
 import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.Pair;
@@ -44,9 +46,10 @@ public interface Engine {
      * Return the specific Tree of steps of a Piece.
      * 
      * @param coordSelected The Coordinate of the piece chosen.
-     * @return A tree containing the steps of the piece chosen.
+     * @return An Optional tree containing the steps of the piece chosen. Optional
+     *         empty if not present.
      */
-    Tree<Step> getStepTreeFromCoord(Coordinate coordSelected);
+    Optional<Tree<Step>> getStepTreeFromCoord(Coordinate coordSelected);
 
     /**
      * Execute the steps chosen by the player. (Method ChooseStep)

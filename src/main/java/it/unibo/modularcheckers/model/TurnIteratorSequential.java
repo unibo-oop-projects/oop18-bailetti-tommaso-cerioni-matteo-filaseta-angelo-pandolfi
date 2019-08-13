@@ -8,13 +8,14 @@ import java.util.Set;
 import com.google.common.collect.Iterables;
 
 /**
- * A sequential turn iterator, which iterate the color list infinitely and skips dead colors.
+ * A sequential turn iterator, which iterate the color list infinitely and skips
+ * dead colors.
  */
 public class TurnIteratorSequential implements TurnIterator {
 
     private final Iterator<Color> colorTurn;
     private final Set<Color> colorToSkip;
-    private Color actualTurn; 
+    private Color actualTurn;
     private final int iteratorSize;
     private static final int MIN_COLORS = 2;
 
@@ -26,13 +27,13 @@ public class TurnIteratorSequential implements TurnIterator {
             throw new IllegalArgumentException("Minimum colors required: " + MIN_COLORS);
         }
         this.colorTurn = Iterables.cycle(colorList).iterator();
-        this.colorToSkip =  new HashSet<>();
+        this.colorToSkip = new HashSet<>();
         this.iteratorSize = colorList.size();
+        this.next();
     }
 
     /**
-     * {@inheritDoc}
-     * If all the colors are in colorToSkip, there's no next.
+     * {@inheritDoc} If all the colors are in colorToSkip, there's no next.
      */
     @Override
     public boolean hasNext() {
@@ -40,12 +41,11 @@ public class TurnIteratorSequential implements TurnIterator {
     }
 
     /**
-     * {@inheritDoc}
-     * Skips every color present in colorToSkip.
+     * {@inheritDoc} Skips every color present in colorToSkip.
      */
     @Override
     public Color next() {
-        this.actualTurn =  colorTurn.next();
+        this.actualTurn = colorTurn.next();
         while (this.colorToSkip.contains(getActualTurn())) {
             this.actualTurn = colorTurn.next();
         }
@@ -66,8 +66,8 @@ public class TurnIteratorSequential implements TurnIterator {
      */
     @Override
     public void reviveColor(final Color color) {
-       this.checkColorIsSkipped(true, color);
-       this.colorToSkip.remove(color);
+        this.checkColorIsSkipped(true, color);
+        this.colorToSkip.remove(color);
     }
 
     /**
@@ -80,13 +80,14 @@ public class TurnIteratorSequential implements TurnIterator {
 
     /**
      * Check Exception for skipColor and reviveColor.
+     * 
      * @param isSkipped if the color needs to be in skipList.
-     * @param color the color to check.
+     * @param color     the color to check.
      */
     public void checkColorIsSkipped(final boolean isSkipped, final Color color) {
         if (this.colorToSkip.contains(color) != isSkipped) {
             throw new IllegalArgumentException("Color is in skip list:" + isSkipped);
-       }
+        }
     }
 
 }

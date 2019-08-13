@@ -36,13 +36,13 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
      */
     public GameLoopImpl(final List<Player> players, final GameType game) throws IOException {
         switch (game) {
-            case CHECKERS:
-                this.engine = new CheckersEngine(players);
-                break;
-            case CHESS:
-                throw new IllegalArgumentException("Function not yet implemented.");
-            default:
-                throw new IllegalArgumentException("Unknown Game.");
+        case CHECKERS:
+            this.engine = new CheckersEngine(players);
+            break;
+        case CHESS:
+            throw new IllegalArgumentException("Function not yet implemented.");
+        default:
+            throw new IllegalArgumentException("Unknown Game.");
         }
         this.pieceSelected = Optional.empty();
         new GameTableView(this);
@@ -113,7 +113,7 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
             throw new IllegalStateException("No piece selected!");
         }
         setmoveStillInProgress(true);
-        Tree<Step> selectedPieceStepTree = this.getEngine().getStepTreeFromCoord(pieceSelected.get());
+        Tree<Step> selectedPieceStepTree = this.getEngine().getStepTreeFromCoord(pieceSelected.get()).get();
         final Optional<Step> stepFound = selectedPieceStepTree.getFirstChildren().stream()
                 .filter(s -> s.getCoordinate().equals(whereToMove)).findFirst();
         if (stepFound.isEmpty()) {

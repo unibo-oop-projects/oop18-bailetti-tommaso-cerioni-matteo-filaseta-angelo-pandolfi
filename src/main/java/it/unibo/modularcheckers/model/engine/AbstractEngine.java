@@ -111,11 +111,11 @@ public abstract class AbstractEngine implements Engine {
     /**
      * {@inheritDoc}
      */
-    public Tree<Step> getStepTreeFromCoord(final Coordinate coordSelected) {
+    public Optional<Tree<Step>> getStepTreeFromCoord(final Coordinate coordSelected) {
         if (this.allStepTrees.containsKey(coordSelected)) {
-            return this.allStepTrees.get(coordSelected);
+            return Optional.of(this.allStepTrees.get(coordSelected));
         }
-        throw new IllegalArgumentException("Piece not found in the specified coordinate.");
+        return Optional.absent();
     }
 
     /**

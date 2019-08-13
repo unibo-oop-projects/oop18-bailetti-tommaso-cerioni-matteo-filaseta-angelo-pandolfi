@@ -13,6 +13,7 @@ import it.unibo.modularcheckers.model.GameType;
  */
 public class GameSelection extends JPanel {
 
+    private static final long serialVersionUID = 9012298442086734698L;
     private final JLabel label;
     private final JComboBox<GameType> comboBox;
 

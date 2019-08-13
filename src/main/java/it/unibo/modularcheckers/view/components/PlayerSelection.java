@@ -15,6 +15,8 @@ import it.unibo.modularcheckers.model.PlayerType;
  */
 public class PlayerSelection extends JPanel {
 
+    private static final long serialVersionUID = -1508213825300403509L;
+
     private static final int COLUMNS = 20;
 
     private final JLabel label;
@@ -30,7 +32,8 @@ public class PlayerSelection extends JPanel {
         super(new FlowLayout());
         this.label = new JLabel(label);
         this.textField = new JTextField("", COLUMNS);
-        this.comboBox = new JComboBox<>(Arrays.stream(PlayerType.values()).filter(test -> !test.equals(PlayerType.HISTORY_PLAYER)).toArray());
+        this.comboBox = new JComboBox<>(
+                Arrays.stream(PlayerType.values()).filter(test -> !test.equals(PlayerType.HISTORY_PLAYER)).toArray());
         init();
     }
 

@@ -124,7 +124,7 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
      * Place in the King set the coordinates of the kings.
      */
     private void calculateKingCoordinates() {
-        this.kings = getBoard().getBlocks().keySet().stream()
+        this.kings = getBoard().getBlocks().keySet().stream().filter(c -> getBoard().getBlock(c).getPiece().isPresent())
                 .filter(c -> getBoard().getBlock(c).getPiece().get().getType().equals(PieceType.KING))
                 .collect(Collectors.toMap(c -> c, c -> getBoard().getBlock(c).getPiece().get().getColor()));
     }
