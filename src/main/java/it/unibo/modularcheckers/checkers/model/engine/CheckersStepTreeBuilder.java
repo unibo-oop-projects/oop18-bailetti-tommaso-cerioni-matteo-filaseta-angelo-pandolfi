@@ -50,9 +50,15 @@ public class CheckersStepTreeBuilder extends AbstractStepTreeBuilder {
     private List<Tree<Step>> internalGenerateTreeStep(final Coordinate from, final boolean isEating, final List<Coordinate> alreadyEatenPiece) {
         Stream<Coordinate> moveSet = this.getPieceRelativeMoveSet();
         return moveSet
-        .map(c -> new Pair<Coordinate, Coordinate>(new Coordinate(c), new Coordinate(c))) //Map to pair for store in x relative move and in y the absoulte move
-        .peek(p -> p.getY().translate(coordinate)) //Translate absolute move to piece coordinate
-        .filter(p -> coordinateInsideBorderPredicate(p.getY())) //Filter if leaving the chessboard.
+        .map(c -> 
+            new Pair<Coordinate, Coordinate>(new Coordinate(c), new Coordinate(c))
+        ) //Map to pair for store in x relative move and in y the absoulte move
+        .peek(p -> 
+            p.getY().translate(from)
+        ) //Translate absolute move to piece coordinate
+        .filter(p -> 
+            coordinateInsideBorderPredicate(p.getY())
+        ) //Filter if leaving the chessboard.
         .map(p -> { //Map to Tree<step>
             Coordinate eatingCoordinate = new Coordinate(p.getY());
             Coordinate relativeMove = new Coordinate(p.getX());
@@ -69,8 +75,12 @@ public class CheckersStepTreeBuilder extends AbstractStepTreeBuilder {
             }
             return new TreeImpl<Step>(new StepImpl(finalCoordinate));
         })
-        .filter(t -> !isEating || t.getRoot().getDeadPiece().isPresent()) //Filter one step move if has already eaten.
-        .filter(t -> coordinateInsideBorderPredicate(t.getRoot().getCoordinate())) //Refilter if leaving the chessboard
+        .filter(t -> 
+            !isEating || t.getRoot().getDeadPiece().isPresent()
+        ) //Filter one step move if has already eaten.
+        .filter(t -> 
+            coordinateInsideBorderPredicate(t.getRoot().getCoordinate())
+        ) //Refilter if leaving the chessboard
         .filter(t -> {
             Coordinate finalCoordinate = t.getRoot().getCoordinate();
             return !chessboard.getBlock(finalCoordinate).pieceExists() || alreadyEatenPiece.contains(finalCoordinate);
