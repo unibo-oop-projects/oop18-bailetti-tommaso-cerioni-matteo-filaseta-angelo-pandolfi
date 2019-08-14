@@ -5,7 +5,7 @@ import static org.junit.Assert.assertFalse;
 
 import org.junit.Test;
 
-import it.unibo.modularcheckers.model.AIPlayer;
+import it.unibo.modularcheckers.model.RandomPlayer;
 import it.unibo.modularcheckers.model.Player;
 
 /**
@@ -25,10 +25,10 @@ public class PlayerTest {
      */
     @Test
     public void testPlayer() {
-        final Player p0 = new AIPlayer("Mario");
-        final Player p1 = new AIPlayer("Susanna");
-        final Player p2 = new AIPlayer("Gianna");
-        final Player p3 = new AIPlayer("Mario");
+        final Player p0 = new RandomPlayer("Mario");
+        final Player p1 = new RandomPlayer("Susanna");
+        final Player p2 = new RandomPlayer("Gianna");
+        final Player p3 = new RandomPlayer("Mario");
         assertFalse("Testing Equals for p0 and p1.", p0.equals(p1));
         assertFalse("Testing Equals for p0 and p2.", p0.equals(p2));
         assertEquals("Testing Equals for p0 and p3.", p0, p3);

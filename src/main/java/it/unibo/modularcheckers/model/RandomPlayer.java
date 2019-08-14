@@ -9,14 +9,14 @@ import it.unibo.modularcheckers.model.move.Tree;
 /**
  * Random player. The move to execute is chosen randomly.
  */
-public class AIPlayer extends AbstractPlayer {
+public class RandomPlayer extends AbstractPlayer implements BotPlayer {
 
     /**
      * Superclass constructor.
      * 
      * @param playerName the player name.
      */
-    public AIPlayer(final String playerName) {
+    public RandomPlayer(final String playerName) {
         super(playerName);
     }
 
@@ -25,7 +25,7 @@ public class AIPlayer extends AbstractPlayer {
      *
      */
     @Override
-    public Optional<Coordinate> selectedPiece(final Set<Coordinate> movablePieces) {
+    public Optional<Coordinate> selectedPiece(final Chessboard chessboard, final Set<Coordinate> movablePieces) {
         final Optional<Coordinate> chosenPiece = movablePieces.stream().findAny();
         if (chosenPiece.isEmpty()) {
             throw new IllegalStateException("No pieces can move.");
@@ -40,7 +40,7 @@ public class AIPlayer extends AbstractPlayer {
      * are required here.
      */
     @Override
-    public Pair<Step, Step> chooseStep(final Tree<Step> allSteps) {
+    public Pair<Step, Step> chooseStep(final Chessboard chessboard, final Tree<Step> allSteps) {
         return new Pair<>(allSteps.getRoot(), allSteps.getChildren().stream().findAny().get().getRoot());
     }
 

@@ -1,6 +1,6 @@
 package it.unibo.modularcheckers.controller;
 
-import it.unibo.modularcheckers.model.AIPlayer;
+import it.unibo.modularcheckers.model.RandomPlayer;
 import it.unibo.modularcheckers.model.GameType;
 import it.unibo.modularcheckers.model.HumanPlayer;
 import it.unibo.modularcheckers.model.Player;
@@ -52,7 +52,7 @@ public class StartController implements StartViewObservable {
     public final List<Player> insertPlayers(final Map<String, PlayerType> players) {
         this.players = players.entrySet().stream()
                 .map(e -> e.getValue().equals(PlayerType.HUMAN_PLAYER) ? new HumanPlayer(e.getKey())
-                        : new AIPlayer(e.getKey()))
+                        : new RandomPlayer(e.getKey()))
                 .collect(Collectors.toList());
         return this.players;
     }
