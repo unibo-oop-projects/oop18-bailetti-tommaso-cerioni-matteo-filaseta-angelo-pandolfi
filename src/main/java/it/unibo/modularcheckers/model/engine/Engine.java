@@ -2,6 +2,7 @@ package it.unibo.modularcheckers.model.engine;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import com.google.common.base.Optional;
 
@@ -34,6 +35,17 @@ public interface Engine {
      * @return the Player whose turn is now.
      */
     Player getActualPlayer();
+
+    /**
+     * @return the winners of the game. If there are more Players in the set, the
+     *         game is TIED.
+     */
+    Set<Player> getWinners();
+
+    /**
+     * @return the status of the game.
+     */
+    GameStatus getStatus();
 
     /**
      * Calculate the Tree of Steps for every piece on the board of the actualTurn
