@@ -16,6 +16,7 @@ import it.unibo.modularcheckers.model.engine.Engine;
 import it.unibo.modularcheckers.model.move.Step;
 import it.unibo.modularcheckers.model.move.Tree;
 import it.unibo.modularcheckers.view.GameTableView;
+import it.unibo.modularcheckers.view.GameTableViewImpl;
 import it.unibo.modularcheckers.view.observers.GameTableViewObservable;
 
 /**
@@ -25,6 +26,7 @@ import it.unibo.modularcheckers.view.observers.GameTableViewObservable;
 public class GameLoopImpl implements GameLoop, GameTableViewObservable {
 
     private final Engine engine;
+    private final GameTableView view;
 
     private Optional<Coordinate> pieceSelected;
     private boolean moveStillInProgress;
@@ -47,7 +49,7 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
             throw new IllegalArgumentException("Unknown Game.");
         }
         this.pieceSelected = Optional.empty();
-        new GameTableView(this);
+        view = new GameTableViewImpl(this);
         setmoveStillInProgress(false);
     }
 
@@ -96,16 +98,17 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
      * {@inheritDoc}
      */
     @Override
-    public List<Coordinate> selectPiece(final Optional<Coordinate> selectedPiece) {
+    public void selectPiece(final Optional<Coordinate> selectedPiece) {
         if (isMoveStillinProgress()) {
             throw new IllegalStateException("You can't select a new piece.");
         }
         this.pieceSelected = selectedPiece;
         if (selectedPiece.isPresent() && this.engine.getStepTreeFromCoord(selectedPiece.get()).isPresent()) {
-            return this.engine.getStepTreeFromCoord(selectedPiece.get()).get()
-                    .getFirstChildren().stream().map(s -> s.getCoordinate()).collect(Collectors.toList());
+            view.setNextMoves(this.engine.getStepTreeFromCoord(selectedPiece.get()).get()
+                    .getFirstChildren().stream().map(s -> s.getCoordinate()).collect(Collectors.toList()));
+        } else {
+            view.setNextMoves(Collections.emptyList());
         }
-        return Collections.emptyList();
     }
 
     /**
