@@ -8,6 +8,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import it.unibo.modularcheckers.checkers.model.engine.CheckersEngine;
+import it.unibo.modularcheckers.model.Block;
 import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.GameType;
 import it.unibo.modularcheckers.model.Pair;
@@ -16,6 +17,7 @@ import it.unibo.modularcheckers.model.engine.Engine;
 import it.unibo.modularcheckers.model.move.Step;
 import it.unibo.modularcheckers.model.move.Tree;
 import it.unibo.modularcheckers.view.GameTableView;
+import it.unibo.modularcheckers.view.GameTableViewImpl;
 import it.unibo.modularcheckers.view.observers.GameTableViewObservable;
 
 /**
@@ -25,6 +27,7 @@ import it.unibo.modularcheckers.view.observers.GameTableViewObservable;
 public class GameLoopImpl implements GameLoop, GameTableViewObservable {
 
     private final Engine engine;
+    private final GameTableView view;
 
     private Optional<Coordinate> pieceSelected;
     private boolean moveStillInProgress;
@@ -47,7 +50,7 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
             throw new IllegalArgumentException("Unknown Game.");
         }
         this.pieceSelected = Optional.empty();
-        new GameTableView(this);
+        view = new GameTableViewImpl(this);
         setmoveStillInProgress(false);
     }
 
@@ -96,16 +99,17 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
      * {@inheritDoc}
      */
     @Override
-    public List<Coordinate> selectPiece(final Optional<Coordinate> selectedPiece) {
+    public void selectPiece(final Optional<Coordinate> selectedPiece) {
         if (isMoveStillinProgress()) {
             throw new IllegalStateException("You can't select a new piece.");
         }
         this.pieceSelected = selectedPiece;
         if (selectedPiece.isPresent() && this.engine.getStepTreeFromCoord(selectedPiece.get()).isPresent()) {
-            return this.engine.getStepTreeFromCoord(selectedPiece.get()).get()
-                    .getFirstChildren().stream().map(s -> s.getCoordinate()).collect(Collectors.toList());
+            view.setNextMoves(this.engine.getStepTreeFromCoord(selectedPiece.get()).get()
+                    .getFirstChildren().stream().map(s -> s.getCoordinate()).collect(Collectors.toList()));
+        } else {
+            view.setNextMoves(Collections.emptyList());
         }
-        return Collections.emptyList();
     }
 
     /**
@@ -113,7 +117,6 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
      */
     @Override
     public void makeStepChosen(final Coordinate whereToMove) {
-        // TODO View Part.
         // Check if the piece was previously selected.
         if (this.pieceSelected.isEmpty()) {
             throw new IllegalStateException("No piece selected!");
@@ -126,7 +129,7 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
             throw new NoSuchElementException("No steps available for the coordinate: " + whereToMove.toString());
         }
         // Execute the step StepFound.
-        getEngine().executeStep(new Pair<>(selectedPieceStepTree.getRoot(), stepFound.get()));
+        final List<Pair<Coordinate, Block>> changes = getEngine().executeStep(new Pair<>(selectedPieceStepTree.getRoot(), stepFound.get()));
         selectedPieceStepTree = selectedPieceStepTree.getChildren().stream()
                 .filter(t -> t.getRoot().getCoordinate().equals(whereToMove)).findFirst().get();
         // change turn if the same piece cannot move again.
@@ -134,7 +137,7 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
             setmoveStillInProgress(false);
             getEngine().moveFinished();
         }
-        // TODO UPDATE VIEW
+        view.applyChanges(changes);
     }
 
 }

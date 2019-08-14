@@ -118,6 +118,7 @@ public class CheckersEngine extends AbstractEngine {
      */
     private void placeKings(final Predicate<Coordinate> whereToReplace, final Color colorOfKings) {
         getLogicBoard().getBlocks().keySet().stream().filter(whereToReplace)
+                .filter(c -> getLogicBoard().getBlock(c).getPiece().isPresent())
                 .filter(c -> getLogicBoard().getBlock(c).getPiece().get().getType().equals(PieceType.MAN))
                 .filter(c -> getLogicBoard().getBlock(c).getPiece().get().getColor().equals(colorOfKings))
                 .forEach(c -> getLogicBoard().getBlock(c).setPiece(new King(colorOfKings)));
