@@ -30,7 +30,6 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
     private final GameTableView view;
 
     private Optional<Coordinate> pieceSelected;
-    private boolean moveStillInProgress;
 
     /**
      * Create the GameLoop and choose the engine to use.
@@ -51,7 +50,6 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
         }
         this.pieceSelected = Optional.empty();
         view = new GameTableViewImpl(this);
-        setmoveStillInProgress(false);
     }
 
     /**
@@ -59,22 +57,6 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
      */
     private Engine getEngine() {
         return engine;
-    }
-
-    /**
-     * @return true if the move is still in progress, false otherwise.
-     */
-    private boolean isMoveStillinProgress() {
-        return moveStillInProgress;
-    }
-
-    /**
-     * Update the Status of moveStillInProgress.
-     *
-     * @param moveStillInProgress
-     */
-    private void setmoveStillInProgress(final boolean moveStillInProgress) {
-        this.moveStillInProgress = moveStillInProgress;
     }
 
     /**
@@ -100,8 +82,10 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
      */
     @Override
     public void selectPiece(final Optional<Coordinate> selectedPiece) {
-        if (isMoveStillinProgress()) {
-            throw new IllegalStateException("You can't select a new piece.");
+        if (getEngine().isMoveInProgress()) {
+            if (!getEngine().getCoordinateOfLastPieceMoved().get().equals(selectedPiece.get())) {
+                return;
+            }
         }
         this.pieceSelected = selectedPiece;
         if (selectedPiece.isPresent() && this.engine.getStepTreeFromCoord(selectedPiece.get()).isPresent()) {
@@ -121,7 +105,6 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
         if (this.pieceSelected.isEmpty()) {
             throw new IllegalStateException("No piece selected!");
         }
-        setmoveStillInProgress(true);
         Tree<Step> selectedPieceStepTree = this.getEngine().getStepTreeFromCoord(pieceSelected.get()).get();
         final Optional<Step> stepFound = selectedPieceStepTree.getFirstChildren().stream()
                 .filter(s -> s.getCoordinate().equals(whereToMove)).findFirst();
@@ -135,7 +118,6 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
                 .filter(t -> t.getRoot().getCoordinate().equals(whereToMove)).findFirst().get();
         // change turn if the same piece cannot move again.
         if (selectedPieceStepTree.getChildren().isEmpty()) {
-            setmoveStillInProgress(false);
             getEngine().moveFinished();
         }
         view.applyChanges(changes);

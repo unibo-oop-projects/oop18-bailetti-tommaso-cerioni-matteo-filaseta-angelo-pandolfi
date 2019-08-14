@@ -61,6 +61,8 @@ public abstract class AbstractEngine implements Engine {
     private GameStatus status;
     /** Status of the move. */
     private boolean moveInProgress;
+    /** The coordinate of the last piece moved. */
+    private Optional<Coordinate> coordinateOfLastPieceMoved;
 
     /**
      * Sole constructor. (For invocation by subclass constructors, typically
@@ -86,6 +88,8 @@ public abstract class AbstractEngine implements Engine {
         this.setStatus(GameStatus.NOT_IN_PROGRESS);
         this.allStepTrees = new HashMap<>();
         this.moveInProgress = false;
+        this.coordinateOfLastPieceMoved = Optional.absent();
+
     }
 
     /**
@@ -124,12 +128,21 @@ public abstract class AbstractEngine implements Engine {
     /**
      * {@inheritDoc}
      */
+    public Optional<Coordinate> getCoordinateOfLastPieceMoved() {
+        return this.coordinateOfLastPieceMoved;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public List<Pair<Coordinate, Block>> executeStep(final Pair<Step, Step> steps) {
+        Coordinate oldCoord = steps.getX().getCoordinate();
+        Coordinate endCoord = steps.getY().getCoordinate();
         // Put the coordinates that could change in the collection to return.
         final List<Pair<Coordinate, Block>> changes = new ArrayList<Pair<Coordinate, Block>>();
-        changes.add(new Pair<>(steps.getX().getCoordinate(), getLogicBoard().getBlock(steps.getX().getCoordinate())));
-        changes.add(new Pair<>(steps.getY().getCoordinate(), getLogicBoard().getBlock(steps.getY().getCoordinate())));
+        changes.add(new Pair<>(oldCoord, getLogicBoard().getBlock(oldCoord)));
+        changes.add(new Pair<>(endCoord, getLogicBoard().getBlock(endCoord)));
         if (steps.getX().getDeadPiece().isPresent()) {
             changes.add(new Pair<>(steps.getX().getDeadPiece().get().getX(),
                     getLogicBoard().getBlock(steps.getX().getDeadPiece().get().getX())));
@@ -138,19 +151,27 @@ public abstract class AbstractEngine implements Engine {
             changes.add(new Pair<>(steps.getY().getDeadPiece().get().getX(),
                     getLogicBoard().getBlock(steps.getY().getDeadPiece().get().getX())));
         }
-        // The move is now in progress.
-        setMoveInProgress(true);
+
         // Kill the pieces.
         killPiece(steps.getX());
         checkIfSomeoneDied(killPiece(steps.getY()));
         // Move the piece.
-        final Piece piecetoMove = getLogicBoard().getBlock(steps.getX().getCoordinate()).removePiece().get();
-        getLogicBoard().getBlock(steps.getY().getCoordinate()).setPiece(piecetoMove);
+        final Piece piecetoMove = getLogicBoard().getBlock(oldCoord).removePiece().get();
+        getLogicBoard().getBlock(endCoord).setPiece(piecetoMove);
+        this.coordinateOfLastPieceMoved = Optional.of(endCoord);
         // Replace pieces if needed.
         replacePieces();
         // Add the two steps to the move factory.
         getMoveFactory().addValue(steps.getX());
         getMoveFactory().addValue(steps.getY());
+        if (!getStepTreeFromCoord(oldCoord).get().getChildren().isEmpty()) {
+            // The move is now in progress.
+            setMoveInProgress(true);
+            // Delete all the trees of steps but the one
+            this.allStepTrees.put(endCoord, getStepTreeFromCoord(oldCoord).get().getAllNodes().stream()
+                    .filter(t -> t.getRoot().getCoordinate().equals(endCoord)).findFirst().get());
+            this.allStepTrees.entrySet().removeIf(e -> !e.getKey().equals(endCoord));
+        }
         return changes;
     }
 
@@ -428,16 +449,14 @@ public abstract class AbstractEngine implements Engine {
     }
 
     /**
-     *
-     * @return true if the move is still in progress.
+     * {@inheritDoc}
      */
-    protected boolean isMoveInProgress() {
+    public boolean isMoveInProgress() {
         return moveInProgress;
     }
 
     /**
-     *
-     * @param moveInProgress status of the moveInProgress.
+     * {@inheritDoc}
      */
     protected void setMoveInProgress(final boolean moveInProgress) {
         this.moveInProgress = moveInProgress;

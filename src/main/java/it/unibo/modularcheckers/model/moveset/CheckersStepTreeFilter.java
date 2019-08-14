@@ -40,8 +40,8 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
         filterByEat(); // Surely Works
         filterKing();
         leaveOnlyKingEat();
-        trimAllTreesByHeight();
-        trimAllTreesByEat();
+        trimAllTreesByHeight(); //
+        trimAllTreesByEat(); // Works
     }
 
     /**
@@ -57,6 +57,9 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
                 .collect(Collectors.toMap(e -> e.getKey(), e -> e.getValue())));
     }
 
+    /**
+     * Leave only the steps where a piece can eat another one.
+     */
     private void filterByEat() {
         Predicate<Coordinate> predicate = k -> getStepTrees().get(k)
                 .levelOfFirstAppearance(tree -> tree.getRoot().getDeadPiece().isPresent()).isPresent();

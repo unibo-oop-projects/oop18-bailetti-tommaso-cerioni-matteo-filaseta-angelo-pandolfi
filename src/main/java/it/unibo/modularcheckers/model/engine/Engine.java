@@ -48,6 +48,11 @@ public interface Engine {
     GameStatus getStatus();
 
     /**
+     * @return true if the move is still in progress.
+     */
+    boolean isMoveInProgress();
+
+    /**
      * Calculate the Tree of Steps for every piece on the board of the actualTurn
      * color.
      *
@@ -64,6 +69,11 @@ public interface Engine {
      *         empty if not present.
      */
     Optional<Tree<Step>> getStepTreeFromCoord(Coordinate coordSelected);
+
+    /**
+     * @return the coordinate of the last piece that moved, if present.
+     */
+    Optional<Coordinate> getCoordinateOfLastPieceMoved();
 
     /**
      * Execute the steps chosen by the player. (Method ChooseStep)
