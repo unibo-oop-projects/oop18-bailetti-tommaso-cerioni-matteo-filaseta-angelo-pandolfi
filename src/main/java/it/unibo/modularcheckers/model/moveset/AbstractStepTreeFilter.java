@@ -1,5 +1,6 @@
 package it.unibo.modularcheckers.model.moveset;
 
+import java.util.HashMap;
 import java.util.Map;
 
 import it.unibo.modularcheckers.model.Chessboard;
@@ -23,7 +24,7 @@ public abstract class AbstractStepTreeFilter implements StepTreeFilter {
     @Override
     public Map<Coordinate, Tree<Step>> filter(final Map<Coordinate, Tree<Step>> allStepTrees, final Chessboard board,
             final Color color) {
-        setStepTrees(allStepTrees);
+        this.stepTrees = new HashMap<Coordinate, Tree<Step>>(allStepTrees);
         setBoard(board);
         setActualTurn(color);
         applyProperFilters();

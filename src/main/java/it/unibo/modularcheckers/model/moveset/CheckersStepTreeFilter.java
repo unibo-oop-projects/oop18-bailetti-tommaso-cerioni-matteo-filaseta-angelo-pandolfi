@@ -35,12 +35,13 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
      */
     @Override
     protected void applyProperFilters() {
-        calculateKingCoordinates();
-        filterByHeight();
-        filterByEat();
+        calculateKingCoordinates(); // Surely works
+        filterByHeight(); // Surely works
+        filterByEat(); // Surely Works
         filterKing();
         leaveOnlyKingEat();
-        trimAllTrees();
+        trimAllTreesByHeight();
+        trimAllTreesByEat();
     }
 
     /**
@@ -148,9 +149,22 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
     }
 
     /**
+     * 
+     */
+    private void trimAllTreesByEat() {
+        // If at least a piece dies in a Tree
+        if (getStepTrees().values().stream().flatMap(t -> t.getAllValues().stream())
+                .filter(s -> s.getDeadPiece().isPresent()).findAny().isPresent()) {
+            getStepTrees().entrySet().stream()
+                    .forEach(e -> e.getValue().getChildren().removeIf(c -> !c.getRoot().getDeadPiece().isPresent()));
+        }
+
+    }
+
+    /**
      * Delete all the branches shorter than maxHeight on every Tree.
      */
-    private void trimAllTrees() {
+    private void trimAllTreesByHeight() {
         getStepTrees().values().stream().peek(t -> t.balanceToHeight(t.height()));
     }
 }

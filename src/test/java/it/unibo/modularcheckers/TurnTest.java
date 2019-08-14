@@ -28,12 +28,13 @@ public class TurnTest {
      */
     @Test
     public final void testTurnOrder() {
+        assertEquals("Testing first turn", turns.getActualTurn(), Color.WHITE);
         for (int i = 0; i < ATTEMPTS; i++) {
             assertTrue("No colors are in the skipped list yet.", turns.hasNext());
             if (i % 2 == 0) {
-                assertEquals(i + "° turn : WHITE ", Color.WHITE, turns.next());
+                assertEquals(i + "° turn : WHITE ", Color.BLACK, turns.next());
             } else {
-                assertEquals(i + "° turn : BLACK ", Color.BLACK, turns.next());
+                assertEquals(i + "° turn : BLACK ", Color.WHITE, turns.next());
             }
         }
     }
