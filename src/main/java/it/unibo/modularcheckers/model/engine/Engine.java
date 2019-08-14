@@ -1,9 +1,11 @@
 package it.unibo.modularcheckers.model.engine;
 
+import java.util.List;
 import java.util.Map;
 
 import com.google.common.base.Optional;
 
+import it.unibo.modularcheckers.model.Block;
 import it.unibo.modularcheckers.model.Chessboard;
 import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.Pair;
@@ -20,7 +22,7 @@ public interface Engine {
 
     /**
      * This method is called to return the Board status in a certain situation.
-     * 
+     *
      * @return the Board status.
      */
     Chessboard getLogicBoard();
@@ -28,7 +30,7 @@ public interface Engine {
     /**
      * This method is called to return the player that needs to choose the move to
      * do.
-     * 
+     *
      * @return the Player whose turn is now.
      */
     Player getActualPlayer();
@@ -36,7 +38,7 @@ public interface Engine {
     /**
      * Calculate the Tree of Steps for every piece on the board of the actualTurn
      * color.
-     * 
+     *
      * @return A map where every piece in that coordinate have its relative
      *         Step-Tree.
      */
@@ -44,7 +46,7 @@ public interface Engine {
 
     /**
      * Return the specific Tree of steps of a Piece.
-     * 
+     *
      * @param coordSelected The Coordinate of the piece chosen.
      * @return An Optional tree containing the steps of the piece chosen. Optional
      *         empty if not present.
@@ -53,11 +55,12 @@ public interface Engine {
 
     /**
      * Execute the steps chosen by the player. (Method ChooseStep)
-     * 
+     *
      * @param steps X: the step containing the coordinate where the piece is. Y: The
      *              step containing the coordinate where to move.
+     * @return A list of the changes happened on the chessboard.
      */
-    void executeStep(Pair<Step, Step> steps);
+    List<Pair<Coordinate, Block>> executeStep(Pair<Step, Step> steps);
 
     /**
      * Called when the Tree of step is over. Adds the move to the History, skips to
@@ -74,5 +77,4 @@ public interface Engine {
      * Removes all the pieces of the player that decide to surrender.
      */
     void surrender();
-
 }

@@ -1,6 +1,5 @@
 package it.unibo.modularcheckers.view.observers;
 
-import java.util.List;
 import java.util.Optional;
 
 import it.unibo.modularcheckers.model.Coordinate;
@@ -19,9 +18,8 @@ public interface GameTableViewObservable {
      * Select the Piece to move.
      *
      * @param pieceSelected the piece chosen on the view. Empty if none is selected.
-     * @return first branch of coordinate given by the tree to be moved into
      */
-    List<Coordinate> selectPiece(Optional<Coordinate> pieceSelected);
+    void selectPiece(Optional<Coordinate> pieceSelected);
 
     /**
      * Make the step chosen for the selected piece.

@@ -2,6 +2,7 @@ package it.unibo.modularcheckers.model.moveset;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 import com.google.common.base.Optional;
@@ -35,6 +36,7 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
     protected void applyProperFilters() {
         calculateKingCoordinates();
         filterByHeight();
+        filterByEat();
         filterKing();
         leaveOnlyKingEat();
         trimAllTrees();
@@ -53,8 +55,18 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
                 .collect(Collectors.toMap(e -> e.getKey(), e -> e.getValue())));
     }
 
+    private void filterByEat() {
+        Predicate<Coordinate> predicate = k -> getStepTrees().get(k)
+                .levelOfFirstAppearance(tree -> tree.getRoot().getDeadPiece().isPresent()).isPresent();
+        if (getStepTrees().keySet().stream().anyMatch(predicate)) {
+            setStepTrees(getStepTrees().keySet().stream().filter(predicate)
+                    .collect(Collectors.toMap(k -> k, k -> getStepTrees().get(k))));
+        }
+    }
+
     /**
-     * Leave only Trees where the piece moving is a King.
+     * Leave only Trees where the piece moving is a King. leave everything as it is
+     * otherwise.
      */
     private void filterKing() {
         if (kings.values().contains(this.getActualTurn())) {
