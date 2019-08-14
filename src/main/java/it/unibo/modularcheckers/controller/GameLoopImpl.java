@@ -105,8 +105,8 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
         }
         this.pieceSelected = selectedPiece;
         if (selectedPiece.isPresent() && this.engine.getStepTreeFromCoord(selectedPiece.get()).isPresent()) {
-            view.setNextMoves(this.engine.getStepTreeFromCoord(selectedPiece.get()).get()
-                    .getFirstChildren().stream().map(s -> s.getCoordinate()).collect(Collectors.toList()));
+            view.setNextMoves(this.engine.getStepTreeFromCoord(selectedPiece.get()).get().getFirstChildren().stream()
+                    .map(s -> s.getCoordinate()).collect(Collectors.toList()));
         } else {
             view.setNextMoves(Collections.emptyList());
         }
@@ -129,7 +129,8 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
             throw new NoSuchElementException("No steps available for the coordinate: " + whereToMove.toString());
         }
         // Execute the step StepFound.
-        final List<Pair<Coordinate, Block>> changes = getEngine().executeStep(new Pair<>(selectedPieceStepTree.getRoot(), stepFound.get()));
+        final List<Pair<Coordinate, Block>> changes = getEngine()
+                .executeStep(new Pair<>(selectedPieceStepTree.getRoot(), stepFound.get()));
         selectedPieceStepTree = selectedPieceStepTree.getChildren().stream()
                 .filter(t -> t.getRoot().getCoordinate().equals(whereToMove)).findFirst().get();
         // change turn if the same piece cannot move again.
