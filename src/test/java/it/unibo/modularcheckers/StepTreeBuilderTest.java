@@ -179,7 +179,7 @@ public class StepTreeBuilderTest {
         treeFact.addValue(new StepImpl(new Coordinate(4, 2), new Pair<>(new Coordinate(3, 1), new Man(Color.BLACK))));
         treeFact.addValue(new StepImpl(new Coordinate(1, 1)));
         treeFact.goToNextChild();
-        treeFact.addValue(new StepImpl(new Coordinate(2, 4)));
+        treeFact.addValue(new StepImpl(new Coordinate(2, 4), new Pair<>(new Coordinate(3, 3), new Man(Color.BLACK))));
         Tree<Step> actualTree = treeFact.returnTree();
         assertEquals("Testing white Man multiple eat move.", resultingTree, actualTree);
         // TODO
