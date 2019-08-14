@@ -126,7 +126,7 @@ public abstract class AbstractEngine implements Engine {
     @Override
     public List<Pair<Coordinate, Block>> executeStep(final Pair<Step, Step> steps) {
         // Put the coordinates that could change in the collection to return.
-        List<Pair<Coordinate, Block>> changes = new ArrayList<Pair<Coordinate, Block>>();
+        final List<Pair<Coordinate, Block>> changes = new ArrayList<Pair<Coordinate, Block>>();
         changes.add(new Pair<>(steps.getX().getCoordinate(), getLogicBoard().getBlock(steps.getX().getCoordinate())));
         changes.add(new Pair<>(steps.getY().getCoordinate(), getLogicBoard().getBlock(steps.getY().getCoordinate())));
         if (steps.getX().getDeadPiece().isPresent()) {
@@ -358,8 +358,10 @@ public abstract class AbstractEngine implements Engine {
      */
     protected Map<Color, List<Piece>> getPiecesOnBoard() {
         Map<Color, List<Piece>> piecesOnBoard;
-        piecesOnBoard = getPlayers().keySet().stream().collect(Collectors.toMap(c -> c, c -> Collections.emptyList()));
-        logicBoard.getBlocks().values().stream().filter(b -> b.getPiece().isPresent()).map(b -> b.getPiece().get())
+        piecesOnBoard = getPlayers().keySet().stream().collect(Collectors.toMap(c -> c, c -> new ArrayList<>()));
+        logicBoard.getBlocks().values().stream()
+                .filter(b -> b.getPiece().isPresent())
+                .map(b -> b.getPiece().get())
                 .forEach(p -> piecesOnBoard.get(p.getColor()).add(p));
         return piecesOnBoard;
     }

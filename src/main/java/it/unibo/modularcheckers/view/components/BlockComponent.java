@@ -1,14 +1,13 @@
 package it.unibo.modularcheckers.view.components;
 
-import java.awt.Color;
-import java.awt.Insets;
-
-import javax.swing.Icon;
-import javax.swing.JButton;
-
 import it.unibo.modularcheckers.model.Block;
 import it.unibo.modularcheckers.model.Pair;
 import it.unibo.modularcheckers.util.SpriteSelector;
+
+import javax.swing.Icon;
+import javax.swing.JButton;
+import java.awt.Color;
+import java.awt.Insets;
 
 /**
  * JButton for the Chess Board.

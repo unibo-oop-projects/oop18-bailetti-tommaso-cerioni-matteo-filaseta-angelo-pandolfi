@@ -1,17 +1,5 @@
 package it.unibo.modularcheckers.view;
 
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.GridBagLayout;
-import java.io.IOException;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-
-import javax.swing.JButton;
-import javax.swing.JPanel;
-
 import it.unibo.modularcheckers.model.Block;
 import it.unibo.modularcheckers.model.Chessboard;
 import it.unibo.modularcheckers.model.Coordinate;
@@ -20,6 +8,17 @@ import it.unibo.modularcheckers.util.GameDataDeserializer;
 import it.unibo.modularcheckers.view.components.BlockComponent;
 import it.unibo.modularcheckers.view.components.ChessBoardComponent;
 import it.unibo.modularcheckers.view.observers.GameTableViewObservable;
+
+import javax.swing.JButton;
+import javax.swing.JPanel;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.GridBagLayout;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
 /**
  * View defining the base of a chess board.
@@ -92,8 +91,11 @@ public class GameTableViewImpl extends View implements GameTableView {
      */
     @Override
     public void applyChanges(final List<Pair<Coordinate, Block>> changes) {
-        changes.stream().forEach(pair -> map.entrySet().stream()
-                .filter(entry -> entry.getValue().getX().equals(pair))
-                .forEach(entry -> ((BlockComponent) entry.getKey()).setBlock(entry.getValue().getY())));
+        map.entrySet().stream().filter(entry -> ((BlockComponent) entry.getKey()).isNextMove())
+                .forEach(entry -> ((BlockComponent) entry.getKey()).setNextMove(false));
+        changes.forEach(change ->
+                map.entrySet().stream()
+                        .filter(entry -> entry.getValue().getX().equals(change.getX()))
+                        .forEach(val -> ((BlockComponent) val.getKey()).setBlock(change.getY())));
     }
 }

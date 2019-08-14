@@ -8,6 +8,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import it.unibo.modularcheckers.checkers.model.engine.CheckersEngine;
+import it.unibo.modularcheckers.model.Block;
 import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.GameType;
 import it.unibo.modularcheckers.model.Pair;
@@ -116,7 +117,6 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
      */
     @Override
     public void makeStepChosen(final Coordinate whereToMove) {
-        // TODO View Part.
         // Check if the piece was previously selected.
         if (this.pieceSelected.isEmpty()) {
             throw new IllegalStateException("No piece selected!");
@@ -129,7 +129,7 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
             throw new NoSuchElementException("No steps available for the coordinate: " + whereToMove.toString());
         }
         // Execute the step StepFound.
-        getEngine().executeStep(new Pair<>(selectedPieceStepTree.getRoot(), stepFound.get()));
+        final List<Pair<Coordinate, Block>> changes = getEngine().executeStep(new Pair<>(selectedPieceStepTree.getRoot(), stepFound.get()));
         selectedPieceStepTree = selectedPieceStepTree.getChildren().stream()
                 .filter(t -> t.getRoot().getCoordinate().equals(whereToMove)).findFirst().get();
         // change turn if the same piece cannot move again.
@@ -137,7 +137,7 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
             setmoveStillInProgress(false);
             getEngine().moveFinished();
         }
-        // TODO UPDATE VIEW
+        view.applyChanges(changes);
     }
 
 }
