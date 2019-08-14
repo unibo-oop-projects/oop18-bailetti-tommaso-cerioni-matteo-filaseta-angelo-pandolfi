@@ -11,7 +11,6 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
-import it.unibo.modularcheckers.model.PlayerType;
 import it.unibo.modularcheckers.view.components.GameSelection;
 import it.unibo.modularcheckers.view.components.PlayerSelection;
 import it.unibo.modularcheckers.view.observers.StartViewObservable;

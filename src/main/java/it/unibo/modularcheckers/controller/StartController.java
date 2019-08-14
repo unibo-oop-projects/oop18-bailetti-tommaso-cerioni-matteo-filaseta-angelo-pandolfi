@@ -4,7 +4,7 @@ import it.unibo.modularcheckers.model.RandomPlayer;
 import it.unibo.modularcheckers.model.GameType;
 import it.unibo.modularcheckers.model.HumanPlayer;
 import it.unibo.modularcheckers.model.Player;
-import it.unibo.modularcheckers.model.PlayerType;
+import it.unibo.modularcheckers.view.PlayerType;
 import it.unibo.modularcheckers.view.StartViewImpl;
 import it.unibo.modularcheckers.view.observers.StartViewObservable;
 

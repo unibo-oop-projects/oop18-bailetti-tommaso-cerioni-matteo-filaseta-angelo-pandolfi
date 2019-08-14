@@ -5,7 +5,7 @@ import java.util.Map;
 
 import it.unibo.modularcheckers.model.GameType;
 import it.unibo.modularcheckers.model.Player;
-import it.unibo.modularcheckers.model.PlayerType;
+import it.unibo.modularcheckers.view.PlayerType;
 
 /**
  * Observer for the Start View.

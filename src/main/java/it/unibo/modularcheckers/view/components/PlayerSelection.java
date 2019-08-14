@@ -8,7 +8,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
-import it.unibo.modularcheckers.model.PlayerType;
+import it.unibo.modularcheckers.view.PlayerType;
 
 /**
  * GUI component for player selection.
