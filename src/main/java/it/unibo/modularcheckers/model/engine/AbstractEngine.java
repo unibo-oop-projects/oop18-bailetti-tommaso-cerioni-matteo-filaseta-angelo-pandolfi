@@ -12,6 +12,7 @@ import java.util.stream.IntStream;
 
 import com.google.common.base.Optional;
 
+import it.unibo.modularcheckers.model.Block;
 import it.unibo.modularcheckers.model.Chessboard;
 import it.unibo.modularcheckers.model.Color;
 import it.unibo.modularcheckers.model.Coordinate;
@@ -123,7 +124,20 @@ public abstract class AbstractEngine implements Engine {
      * {@inheritDoc}
      */
     @Override
-    public final void executeStep(final Pair<Step, Step> steps) {
+    public List<Pair<Coordinate, Block>> executeStep(final Pair<Step, Step> steps) {
+        // Put the coordinates that could change in the collection to return.
+        List<Pair<Coordinate, Block>> changes = new ArrayList<Pair<Coordinate, Block>>();
+        changes.add(new Pair<>(steps.getX().getCoordinate(), getLogicBoard().getBlock(steps.getX().getCoordinate())));
+        changes.add(new Pair<>(steps.getY().getCoordinate(), getLogicBoard().getBlock(steps.getY().getCoordinate())));
+        if (steps.getX().getDeadPiece().isPresent()) {
+            changes.add(new Pair<>(steps.getX().getDeadPiece().get().getX(),
+                    getLogicBoard().getBlock(steps.getX().getDeadPiece().get().getX())));
+        }
+        if (steps.getY().getDeadPiece().isPresent()) {
+            changes.add(new Pair<>(steps.getY().getDeadPiece().get().getX(),
+                    getLogicBoard().getBlock(steps.getY().getDeadPiece().get().getX())));
+        }
+        // The move is now in progress.
         setMoveInProgress(true);
         // Kill the pieces.
         killPiece(steps.getX());
@@ -131,11 +145,12 @@ public abstract class AbstractEngine implements Engine {
         // Move the piece.
         final Piece piecetoMove = getLogicBoard().getBlock(steps.getX().getCoordinate()).removePiece().get();
         getLogicBoard().getBlock(steps.getY().getCoordinate()).setPiece(piecetoMove);
-        // Replace kings instead of men if needed.
+        // Replace pieces if needed.
         replacePieces();
         // Add the two steps to the move factory.
         getMoveFactory().addValue(steps.getX());
         getMoveFactory().addValue(steps.getY());
+        return changes;
     }
 
     /**

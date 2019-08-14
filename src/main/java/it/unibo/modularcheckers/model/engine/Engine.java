@@ -1,9 +1,12 @@
 package it.unibo.modularcheckers.model.engine;
 
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import com.google.common.base.Optional;
 
+import it.unibo.modularcheckers.model.Block;
 import it.unibo.modularcheckers.model.Chessboard;
 import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.Pair;
@@ -56,8 +59,9 @@ public interface Engine {
      * 
      * @param steps X: the step containing the coordinate where the piece is. Y: The
      *              step containing the coordinate where to move.
+     * @return A list of the changes happened on the chessboard.
      */
-    void executeStep(Pair<Step, Step> steps);
+    List<Pair<Coordinate, Block>> executeStep(Pair<Step, Step> steps);
 
     /**
      * Called when the Tree of step is over. Adds the move to the History, skips to
@@ -74,5 +78,25 @@ public interface Engine {
      * Removes all the pieces of the player that decide to surrender.
      */
     void surrender();
+
+    /**
+     * Select a piece to move on the Chessboard.
+     * 
+     * @param movablePieces A set containing all the coordinates of the pieces that
+     *                      can move on the Chessboard.
+     * @return the coordinate of the piece that will move.
+     */
+    Optional<Coordinate> selectedPiece(Set<Coordinate> movablePieces);
+
+    /**
+     * The player choose the step from all the possible pool of legal steps. Note: A
+     * move is made of 2 or more steps.
+     * 
+     * @param allSteps a tree containing all the possible steps.
+     * @return A pair of step, the first is the actual position, the second is the
+     *         step chosen.
+     * 
+     */
+    Pair<Step, Step> chooseStep(Tree<Step> allSteps);
 
 }
