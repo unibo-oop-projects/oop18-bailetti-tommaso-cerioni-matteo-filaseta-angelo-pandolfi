@@ -1,6 +1,17 @@
 package it.unibo.modularcheckers.model.engine;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+
 import com.google.common.base.Optional;
+
 import it.unibo.modularcheckers.model.Block;
 import it.unibo.modularcheckers.model.BotPlayer;
 import it.unibo.modularcheckers.model.Chessboard;
@@ -16,16 +27,6 @@ import it.unibo.modularcheckers.model.move.MoveFactoryImpl;
 import it.unibo.modularcheckers.model.move.Step;
 import it.unibo.modularcheckers.model.move.Tree;
 import it.unibo.modularcheckers.model.piece.Piece;
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 
 /**
  * The abstract Engine can be sub-classed to create Engines with different
@@ -369,9 +370,7 @@ public abstract class AbstractEngine implements Engine {
     protected Map<Color, List<Piece>> getPiecesOnBoard() {
         Map<Color, List<Piece>> piecesOnBoard;
         piecesOnBoard = getPlayers().keySet().stream().collect(Collectors.toMap(c -> c, c -> new ArrayList<>()));
-        logicBoard.getBlocks().values().stream()
-                .filter(b -> b.getPiece().isPresent())
-                .map(b -> b.getPiece().get())
+        logicBoard.getBlocks().values().stream().filter(b -> b.getPiece().isPresent()).map(b -> b.getPiece().get())
                 .forEach(p -> piecesOnBoard.get(p.getColor()).add(p));
         return piecesOnBoard;
     }
@@ -401,9 +400,9 @@ public abstract class AbstractEngine implements Engine {
     }
 
     /**
-     * @return the status.
+     * {@inheritDoc}
      */
-    protected final GameStatus getStatus() {
+    public final GameStatus getStatus() {
         return status;
     }
 
@@ -422,9 +421,9 @@ public abstract class AbstractEngine implements Engine {
     }
 
     /**
-     * @return the winners
+     * {@inheritDoc}
      */
-    protected Set<Player> getWinners() {
+    public Set<Player> getWinners() {
         return winners;
     }
 
