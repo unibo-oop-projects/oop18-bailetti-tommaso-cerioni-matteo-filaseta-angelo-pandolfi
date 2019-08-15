@@ -38,7 +38,6 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
         calculateKingCoordinates(); // Surely works
         filterByHeight(); // Surely works
         filterByEat(); // Surely Works
-        filterKing();
         leaveOnlyKingEat();
         trimAllTreesByHeight(); //
         trimAllTreesByEat(); // Works
@@ -66,17 +65,6 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
         if (getStepTrees().keySet().stream().anyMatch(predicate)) {
             setStepTrees(getStepTrees().keySet().stream().filter(predicate)
                     .collect(Collectors.toMap(k -> k, k -> getStepTrees().get(k))));
-        }
-    }
-
-    /**
-     * Leave only Trees where the piece moving is a King. leave everything as it is
-     * otherwise.
-     */
-    private void filterKing() {
-        if (kings.values().contains(this.getActualTurn())) {
-            setStepTrees(getStepTrees().entrySet().stream().filter(e -> kings.keySet().contains(e.getKey()))
-                    .collect(Collectors.toMap(e -> e.getKey(), e -> e.getValue())));
         }
     }
 

@@ -184,9 +184,6 @@ public abstract class AbstractEngine implements Engine {
         getHistory().setMove(getMoveFactory().returnMove());
         getMoveFactory().reset();
         nextTurn();
-        if (winCondition().isEmpty()) {
-            calculateAllSteps();
-        }
         if (getActualPlayer() instanceof BotPlayer) {
             botPlayerTurn();
         }
@@ -207,6 +204,7 @@ public abstract class AbstractEngine implements Engine {
     @Override
     public final void surrender() {
         this.killPlayer(this.getActualTurn());
+        this.nextTurn();
     }
 
     /**
@@ -268,7 +266,13 @@ public abstract class AbstractEngine implements Engine {
      * @return the next color in the turn iteration.
      */
     private Color nextTurn() {
-        return this.getTurnSequence().next();
+        Color nextTurn = this.getTurnSequence().next();
+        if (winCondition().isEmpty()) {
+            calculateAllSteps();
+        } else {
+            System.out.println(getWinners());
+        }
+        return nextTurn;
     }
 
     /**
