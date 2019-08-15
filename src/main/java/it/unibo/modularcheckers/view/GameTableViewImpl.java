@@ -10,7 +10,9 @@ import it.unibo.modularcheckers.view.components.ChessBoardComponent;
 import it.unibo.modularcheckers.view.observers.GameTableViewObservable;
 
 import javax.swing.JButton;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JToolBar;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.GridBagLayout;
@@ -43,6 +45,12 @@ public class GameTableViewImpl extends View implements GameTableView {
         final JPanel container = new JPanel(new GridBagLayout());
         final JPanel grid = new ChessBoardComponent(chessboard);
 
+        final JToolBar toolBar = new JToolBar();
+        final JButton btnSurrender = new JButton("Surrender");
+        btnSurrender.addActionListener(l -> observable.surrender());
+        toolBar.add(btnSurrender);
+        toolBar.setFloatable(true);
+        panel.add(toolBar, BorderLayout.NORTH);
 
         for (int j = chessboard.getSize().getX() - 1; j >= 0; j--) {
             for (int i = 0; i < chessboard.getSize().getY(); i++) {
@@ -97,5 +105,22 @@ public class GameTableViewImpl extends View implements GameTableView {
                 map.entrySet().stream()
                         .filter(entry -> entry.getValue().getX().equals(change.getX()))
                         .forEach(val -> ((BlockComponent) val.getKey()).setBlock(change.getY())));
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public int surrenderDialog(final String message, final String title) {
+        return JOptionPane.showConfirmDialog(null, message, title, JOptionPane.YES_NO_OPTION);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void winnerDialog(final String message) {
+        JOptionPane.showMessageDialog(null, message);
+        this.dispose();
     }
 }

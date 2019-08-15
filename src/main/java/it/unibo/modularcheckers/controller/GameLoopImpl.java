@@ -1,12 +1,6 @@
 package it.unibo.modularcheckers.controller;
 
-import java.io.IOException;
-import java.util.Collections;
-import java.util.List;
-import java.util.NoSuchElementException;
-import java.util.Optional;
-import java.util.stream.Collectors;
-
+import com.google.common.base.Joiner;
 import it.unibo.modularcheckers.checkers.model.engine.CheckersEngine;
 import it.unibo.modularcheckers.model.Block;
 import it.unibo.modularcheckers.model.Coordinate;
@@ -19,6 +13,14 @@ import it.unibo.modularcheckers.model.move.Tree;
 import it.unibo.modularcheckers.view.GameTableView;
 import it.unibo.modularcheckers.view.GameTableViewImpl;
 import it.unibo.modularcheckers.view.observers.GameTableViewObservable;
+
+import javax.swing.JOptionPane;
+import java.io.IOException;
+import java.util.Collections;
+import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 /**
  * Basic implementation of GameLoop. This class is the implementation of the
@@ -73,8 +75,15 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
      */
     @Override
     public final void surrender() {
-        getEngine().surrender();
-        // TODO View part.
+        final int res = view.surrenderDialog(
+                "Player " + getEngine().getActualPlayer().getName() + " are you sure to surrender?",
+                "Surrender?");
+        if (res == JOptionPane.YES_OPTION) {
+            getEngine().surrender();
+            view.winnerDialog("Player " + Joiner.on(",").join(getEngine().getWinners().stream()
+                    .map(Player::getName).collect(Collectors.toList())) + " wins!");
+            new StartController();
+        }
     }
 
     /**
@@ -82,10 +91,8 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
      */
     @Override
     public void selectPiece(final Optional<Coordinate> selectedPiece) {
-        if (getEngine().isMoveInProgress()) {
-            if (!getEngine().getCoordinateOfLastPieceMoved().get().equals(selectedPiece.get())) {
-                return;
-            }
+        if (getEngine().isMoveInProgress() && !getEngine().getCoordinateOfLastPieceMoved().get().equals(selectedPiece.get())) {
+            return;
         }
         this.pieceSelected = selectedPiece;
         if (selectedPiece.isPresent() && this.engine.getStepTreeFromCoord(selectedPiece.get()).isPresent()) {
