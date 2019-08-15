@@ -289,19 +289,22 @@ public abstract class AbstractEngine implements Engine {
      * Map.This method is often used in combination with {@link #killPiece(Step)}.
      *
      * @param coord The coordinate where the piece to kill is.
-     * @return true, because the piece will always be killed. The passed coordinate
-     *         is always correct.
+     * @return true,if the piece existed, false if the piece was alredy killed in
+     *         the previous step.
      */
     private boolean killPiece(final Coordinate coord) {
-        final Piece killedPiece = getLogicBoard().getBlocks().get(coord).getPiece().get();
-        final Color deadPieceColor = killedPiece.getColor();
-        // Add the piece to piecesRemoved.
-        this.getPiecesRemoved().get(deadPieceColor).add(killedPiece);
-        // Remove the piece from the board.
-        getLogicBoard().getBlocks().get(coord).removePiece();
-        // Check if the player is still alive.
-        isPlayerStillAlive(deadPieceColor);
-        return true;
+        if (getLogicBoard().getBlock(coord).pieceExists()) {
+            final Piece killedPiece = getLogicBoard().getBlock(coord).getPiece().get();
+            final Color deadPieceColor = killedPiece.getColor();
+            // Add the piece to piecesRemoved.
+            this.getPiecesRemoved().get(deadPieceColor).add(killedPiece);
+            // Remove the piece from the board.
+            getLogicBoard().getBlocks().get(coord).removePiece();
+            // Check if the player is still alive.
+            isPlayerStillAlive(deadPieceColor);
+            return true;
+        }
+        return false;
     }
 
     /**
