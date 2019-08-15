@@ -49,7 +49,7 @@ public class GameTableViewImpl extends View implements GameTableView {
         final JButton btnSurrender = new JButton("Surrender");
         btnSurrender.addActionListener(l -> observable.surrender());
         toolBar.add(btnSurrender);
-        toolBar.setFloatable(true);
+        toolBar.setFloatable(false);
         panel.add(toolBar, BorderLayout.NORTH);
 
         for (int j = chessboard.getSize().getX() - 1; j >= 0; j--) {
