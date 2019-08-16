@@ -269,8 +269,6 @@ public abstract class AbstractEngine implements Engine {
         Color nextTurn = this.getTurnSequence().next();
         if (winCondition().isEmpty()) {
             calculateAllSteps();
-        } else {
-            System.out.println(getWinners());
         }
         return nextTurn;
     }
