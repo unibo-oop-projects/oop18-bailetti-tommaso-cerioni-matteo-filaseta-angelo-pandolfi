@@ -13,7 +13,6 @@ import java.util.stream.IntStream;
 import com.google.common.base.Optional;
 
 import it.unibo.modularcheckers.model.Block;
-import it.unibo.modularcheckers.model.BotPlayer;
 import it.unibo.modularcheckers.model.Chessboard;
 import it.unibo.modularcheckers.model.Color;
 import it.unibo.modularcheckers.model.Coordinate;
@@ -128,6 +127,13 @@ public abstract class AbstractEngine implements Engine {
     /**
      * {@inheritDoc}
      */
+    public Set<Coordinate> getCoordsOfMovablePieces() {
+        return Collections.unmodifiableSet(this.allStepTrees.keySet());
+    }
+
+    /**
+     * {@inheritDoc}
+     */
     public Optional<Coordinate> getCoordinateOfLastPieceMoved() {
         return this.coordinateOfLastPieceMoved;
     }
@@ -184,9 +190,6 @@ public abstract class AbstractEngine implements Engine {
         getHistory().setMove(getMoveFactory().returnMove());
         getMoveFactory().reset();
         nextTurn();
-        if (getActualPlayer() instanceof BotPlayer) {
-            botPlayerTurn();
-        }
     }
 
     /**
@@ -252,13 +255,6 @@ public abstract class AbstractEngine implements Engine {
     /**
      * PRIVATE METHODS.
      */
-
-    /**
-     * Let the bot player do some moves until the turn is of a HumanPlayer.
-     */
-    private void botPlayerTurn() {
-
-    }
 
     /**
      * This method is called when a color ends its turn.

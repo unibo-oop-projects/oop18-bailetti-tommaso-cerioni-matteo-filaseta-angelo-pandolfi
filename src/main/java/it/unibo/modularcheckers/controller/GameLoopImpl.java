@@ -13,6 +13,7 @@ import com.google.common.base.Joiner;
 
 import it.unibo.modularcheckers.checkers.model.engine.CheckersEngine;
 import it.unibo.modularcheckers.model.Block;
+import it.unibo.modularcheckers.model.BotPlayer;
 import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.GameType;
 import it.unibo.modularcheckers.model.Pair;
@@ -69,6 +70,9 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
     @Override
     public void startLoop() {
         getEngine().start();
+        if (getEngine().getActualPlayer() instanceof BotPlayer) {
+            botTurn();
+        }
     }
 
     /**
@@ -130,8 +134,26 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
         if (!getEngine().getWinners().isEmpty()) {
             showWinnersAndRestart();
         }
+        if (getEngine().getActualPlayer() instanceof BotPlayer) {
+            botTurn();
+        }
     }
 
+    /**
+     * Bot Player actions.
+     */
+    private void botTurn() {
+        BotPlayer bot = (BotPlayer) getEngine().getActualPlayer();
+        Optional<Coordinate> selectedCoord = bot.selectedPiece(getEngine().getLogicBoard(),
+                getEngine().getCoordsOfMovablePieces());
+        selectPiece(selectedCoord);
+        makeStepChosen(bot.chooseStep(getEngine().getLogicBoard(),
+                getEngine().getStepTreeFromCoord(selectedCoord.get()).get().getFirstChildren()));
+    }
+
+    /**
+     * Shows the winners and restart the StartController.
+     */
     private void showWinnersAndRestart() {
         view.winnerDialog("Player "
                 + Joiner.on(",")

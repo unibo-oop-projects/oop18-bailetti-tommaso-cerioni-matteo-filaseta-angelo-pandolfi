@@ -2,7 +2,7 @@ package it.unibo.modularcheckers.view;
 
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 import javax.swing.JButton;
@@ -54,15 +54,14 @@ public class StartViewImpl extends View {
         // Action Assignment
         btnNewGame.addActionListener(l -> {
             if (playerHaveSameName()) {
-                JOptionPane.showMessageDialog(
-                        null,
-                        "You can't have two players with the same name.",
-                        "Error",
+                JOptionPane.showMessageDialog(null, "You can't have two players with the same name.", "Error",
                         JOptionPane.ERROR_MESSAGE);
             } else {
-                final Map<String, PlayerType> playerMap = new HashMap<>();
-                playerMap.put(this.playerOneSelection.getTextField().getText(), this.playerOneSelection.getPlayerType());
-                playerMap.put(this.playerTwoSelection.getTextField().getText(), this.playerTwoSelection.getPlayerType());
+                final Map<String, PlayerType> playerMap = new LinkedHashMap<>();
+                playerMap.put(this.playerOneSelection.getTextField().getText(),
+                        this.playerOneSelection.getPlayerType());
+                playerMap.put(this.playerTwoSelection.getTextField().getText(),
+                        this.playerTwoSelection.getPlayerType());
                 this.observer.insertPlayers(playerMap);
                 this.observer.chooseGame(this.gameSelection.getSelected());
                 this.observer.newGame();
@@ -101,7 +100,8 @@ public class StartViewImpl extends View {
     }
 
     private boolean playerHaveSameName() {
-        return this.playerOneSelection.getTextField().getText().equals(this.playerTwoSelection.getTextField().getText());
+        return this.playerOneSelection.getTextField().getText()
+                .equals(this.playerTwoSelection.getTextField().getText());
     }
 
 }

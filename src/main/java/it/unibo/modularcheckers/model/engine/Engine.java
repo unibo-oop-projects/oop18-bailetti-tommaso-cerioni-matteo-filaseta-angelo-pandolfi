@@ -71,6 +71,12 @@ public interface Engine {
     Optional<Tree<Step>> getStepTreeFromCoord(Coordinate coordSelected);
 
     /**
+     * @return A set containing the coordinates of all the pieces that can move in
+     *         the turn.
+     */
+    Set<Coordinate> getCoordsOfMovablePieces();
+
+    /**
      * @return the coordinate of the last piece that moved, if present.
      */
     Optional<Coordinate> getCoordinateOfLastPieceMoved();
