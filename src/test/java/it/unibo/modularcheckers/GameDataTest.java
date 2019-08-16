@@ -16,6 +16,8 @@ public class GameDataTest {
 
     /**
      * Deserialize the default objects, than tries to serialize them again.
+     * 
+     * @throws IOException file read exceptions.
      */
     @Test
     public void testDeserializeCheckers() throws IOException {

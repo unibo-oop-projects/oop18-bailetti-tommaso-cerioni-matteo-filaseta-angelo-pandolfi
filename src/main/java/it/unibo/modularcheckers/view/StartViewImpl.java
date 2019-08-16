@@ -32,6 +32,7 @@ public class StartViewImpl extends View {
      * Builds the view.
      *
      * @param obs observer of the view, spoiler: is the controller
+     * CHECKSTYLE: MagicNumber OFF
      */
     public StartViewImpl(final StartViewObservable obs) {
         super();
