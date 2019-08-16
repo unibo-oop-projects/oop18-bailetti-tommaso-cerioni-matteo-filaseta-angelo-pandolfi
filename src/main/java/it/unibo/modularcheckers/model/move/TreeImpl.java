@@ -181,7 +181,7 @@ public class TreeImpl<X> implements Tree<X> {
      */
     @Override
     public String toString() {
-        return root.toString() + "\n\t\t" + children.toString() + "\n\t";
+        return "{TreeImpl Root:" + root.toString() + ", Children["+children.size()+"] =\n" + children.toString() + "] Root:" + root.toString() + "}";
     }
 
 }

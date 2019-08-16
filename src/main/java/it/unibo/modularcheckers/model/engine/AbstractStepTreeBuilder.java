@@ -13,10 +13,17 @@ import it.unibo.modularcheckers.model.piece.Piece;
  * StepTree abstract implementation.
  */
 public abstract class AbstractStepTreeBuilder implements StepTreeBuilder {
-    protected Chessboard chessboard;
-    protected Block block;
-    protected Piece piece;
-    protected Coordinate coordinate;
+    private Chessboard chessboard;
+    private Block block;
+    private Piece piece;
+    private Coordinate coordinate;
+
+
+    /**
+     * Convert the relative moveset to the absolute Tree of step.
+     * @return the absolute Tree of step
+     */
+    protected abstract Tree<Step> generateTreeStep();
 
     /**
      * {@inheritDoc}
@@ -37,8 +44,34 @@ public abstract class AbstractStepTreeBuilder implements StepTreeBuilder {
     }
 
     /**
-     * Convert the relative moveset to the absolute Tree of step.
-     * @return the absolute Tree of step
+     * Get the chessboard.
+     * @return the chessboard
      */
-    protected abstract Tree<Step> generateTreeStep();
+    protected Chessboard getChessboard() {
+        return this.chessboard;
+    }
+
+    /**
+     * Get the selected block.
+     * @return the selected block
+     */
+    protected Block getBlock() {
+        return this.block;
+    }
+
+    /**
+     * Get the piece over the block.
+     * @return the piece over the block
+     */
+    protected Piece getPiece() {
+        return this.piece;
+    }
+
+    /**
+     * Get thecoordinate of the block.
+     * @return the coordinate of the block
+     */
+    protected Coordinate getCoordinate() {
+        return this.coordinate;
+    }
 }

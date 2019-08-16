@@ -37,7 +37,7 @@ public class CheckersStepTreeBuilder extends AbstractStepTreeBuilder {
      */
     @Override
     protected Tree<Step> generateTreeStep() {
-        return new TreeImpl<Step>(new StepImpl(this.coordinate), this.internalGenerateTreeStep(coordinate, false, new ArrayList<Coordinate>()));
+        return new TreeImpl<Step>(new StepImpl(this.getCoordinate()), this.internalGenerateTreeStep(this.getCoordinate(), false, new ArrayList<Coordinate>()));
     }
 
     /**
@@ -63,10 +63,10 @@ public class CheckersStepTreeBuilder extends AbstractStepTreeBuilder {
             Coordinate eatingCoordinate = new Coordinate(p.getY());
             Coordinate relativeMove = new Coordinate(p.getX());
             Coordinate finalCoordinate = new Coordinate(p.getY());
-            Optional<Piece> optionalEatingPiece = chessboard.getBlock(eatingCoordinate).getPiece();
+            Optional<Piece> optionalEatingPiece = this.getChessboard().getBlock(eatingCoordinate).getPiece();
             if (optionalEatingPiece.isPresent()) {
                 Piece eatingPiece = optionalEatingPiece.get();
-                if (this.piece.getColor() != eatingPiece.getColor() && !alreadyEatenPiece.contains(eatingCoordinate)) {
+                if (this.getPiece().getColor() != eatingPiece.getColor() && !alreadyEatenPiece.contains(eatingCoordinate)) {
                     finalCoordinate.translate(relativeMove); //Traslate again if can eat.
                     Step stepEating = new StepImpl(finalCoordinate, new Pair<Coordinate, Piece>(eatingCoordinate, eatingPiece));
                     alreadyEatenPiece.add(eatingCoordinate);
@@ -83,19 +83,19 @@ public class CheckersStepTreeBuilder extends AbstractStepTreeBuilder {
         ) //Refilter if leaving the chessboard
         .filter(t -> {
             Coordinate finalCoordinate = t.getRoot().getCoordinate();
-            return !chessboard.getBlock(finalCoordinate).pieceExists() || alreadyEatenPiece.contains(finalCoordinate);
+            return !this.getChessboard().getBlock(finalCoordinate).pieceExists() || alreadyEatenPiece.contains(finalCoordinate);
         }) //Filter if there is another piece after the eat
         .collect(Collectors.toList());
     }
 
     private boolean coordinateInsideBorderPredicate(final Coordinate c) {
-        return c.isInsideBorders(0, 0, this.chessboard.getSize().getX() - 1, this.chessboard.getSize().getY() - 1);
+        return c.isInsideBorders(0, 0, this.getChessboard().getSize().getX() - 1, this.getChessboard().getSize().getY() - 1);
     }
 
     private Stream<Coordinate> getPieceRelativeMoveSet() {
-        Stream<Coordinate> moveSet = this.piece.getMoveSet();
+        Stream<Coordinate> moveSet = this.getPiece().getMoveSet();
 
-        if (this.piece.getColor() == this.invertedColor) {
+        if (this.getPiece().getColor() == this.invertedColor) {
             moveSet = moveSet.peek(Coordinate::invertY); //Invert Y Axis
         }
         return moveSet;
