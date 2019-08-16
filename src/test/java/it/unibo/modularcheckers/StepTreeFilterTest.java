@@ -21,8 +21,7 @@ import it.unibo.modularcheckers.model.moveset.CheckersStepTreeFilter;
 import it.unibo.modularcheckers.model.moveset.StepTreeFilter;
 
 /**
- * Basic class test for StepTreeFilter.
- * CHECKSTYLE: MagicNumber OFF
+ * Basic class test for StepTreeFilter. CHECKSTYLE: MagicNumber OFF
  */
 public class StepTreeFilterTest {
 
@@ -56,11 +55,9 @@ public class StepTreeFilterTest {
         Map<Coordinate, Tree<Step>> unfiltered = board.getBlocks().keySet().stream()
                 .filter(c -> board.getBlock(c).pieceExists())
                 .collect(Collectors.toMap(c -> c, c -> treeBuilder.build(board, c)));
-         Map<Coordinate, Tree<Step>> filtered = treeFilter.filter(unfiltered, board,
-         Color.WHITE);
-        //System.out.println(unfiltered);
-         assertEquals("No changes between the builded and the filtered", unfiltered,
-         filtered);
+        Map<Coordinate, Tree<Step>> filtered = treeFilter.filter(unfiltered, board, Color.WHITE);
+        // System.out.println(unfiltered);
+        assertEquals("No changes between the builded and the filtered", unfiltered, filtered);
     }
 
     /**
@@ -75,10 +72,28 @@ public class StepTreeFilterTest {
         Map<Coordinate, Tree<Step>> unfiltered = board.getBlocks().keySet().stream()
                 .filter(c -> board.getBlock(c).pieceExists())
                 .collect(Collectors.toMap(c -> c, c -> treeBuilder.build(board, c)));
-        Map<Coordinate, Tree<Step>> filtered = treeFilter.filter(unfiltered, board,
-        Color.BLACK);
-        assertEquals("Must be no changes between the builded and the filtered", unfiltered,
-        filtered);
+        Map<Coordinate, Tree<Step>> filtered = treeFilter.filter(unfiltered, board, Color.BLACK);
+        assertEquals("Must be no changes between the builded and the filtered", unfiltered, filtered);
+    }
+
+    /**
+     * Test if the King can only eat where there are more pieces.
+     */
+    @Test
+    public void testKingConsecutiveEatPriority() {
+        Chessboard board = new ChessboardImpl();
+        board.getBlock(new Coordinate(2, 0)).setPiece(new King(Color.WHITE));
+        board.getBlock(new Coordinate(3, 1)).setPiece(new Man(Color.BLACK));
+        board.getBlock(new Coordinate(5, 3)).setPiece(new Man(Color.BLACK));
+        board.getBlock(new Coordinate(1, 1)).setPiece(new Man(Color.BLACK));
+        Map<Coordinate, Tree<Step>> unfiltered = board.getBlocks().keySet().stream()
+                .filter(c -> board.getBlock(c).pieceExists())
+                .filter(c -> board.getBlock(c).getPiece().get().getColor().equals(Color.WHITE))
+                .collect(Collectors.toMap(c -> c, c -> treeBuilder.build(board, c)));
+        System.out.println(unfiltered.values());
+        Map<Coordinate, Tree<Step>> filtered = treeFilter.filter(unfiltered, board, Color.BLACK);
+        System.out.println(filtered.values());
+        assertEquals("Must be no changes between the builded and the filtered", unfiltered, filtered);
     }
 
 }

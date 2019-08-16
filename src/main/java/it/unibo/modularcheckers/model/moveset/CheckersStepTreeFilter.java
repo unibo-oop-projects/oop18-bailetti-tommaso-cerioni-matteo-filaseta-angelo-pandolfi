@@ -38,7 +38,7 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
         calculateKingCoordinates(); // Surely works
         filterByHeight(); // Surely works
         filterByEat(); // Surely Works
-        leaveOnlyKingEat();
+        leaveOnlyKingEaten();
         trimAllTreesByHeight(); //
         trimAllTreesByEat(); // Works
     }
@@ -66,6 +66,21 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
             setStepTrees(getStepTrees().keySet().stream().filter(predicate)
                     .collect(Collectors.toMap(k -> k, k -> getStepTrees().get(k))));
         }
+        // If at least a piece moving is a King execute filterByEatKing
+        if (getStepTrees().keySet().stream().filter(c -> getBoard().getBlock(c).pieceExists())
+                .anyMatch(c -> getBoard().getBlock(c).getPiece().get().getType().equals(PieceType.KING))) {
+            filterByEatKing();
+        }
+    }
+
+    /**
+     * Leave only trees where the piece eating is a King.
+     */
+    private void filterByEatKing() {
+        Predicate<Coordinate> predicate = c -> getBoard().getBlock(c).pieceExists()
+                && getBoard().getBlock(c).getPiece().get().getType().equals(PieceType.KING);
+        setStepTrees(getStepTrees().keySet().stream().filter(predicate)
+                .collect(Collectors.toMap(c -> c, c -> getStepTrees().get(c))));
     }
 
     /**
@@ -73,7 +88,7 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
      * the others, then run leaveMajorKingEat method, else leave everything as it
      * is.
      */
-    private void leaveOnlyKingEat() {
+    private void leaveOnlyKingEaten() {
         Predicate<Entry<Coordinate, Tree<Step>>> predicate = e -> e.getValue()
                 .levelOfFirstAppearance(tree -> tree.getRoot().getDeadPiece().isPresent()
                         && tree.getRoot().getDeadPiece().get().getY().getType().equals(PieceType.KING))
@@ -149,7 +164,6 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
             getStepTrees().entrySet().stream()
                     .forEach(e -> e.getValue().getChildren().removeIf(c -> !c.getRoot().getDeadPiece().isPresent()));
         }
-
     }
 
     /**
