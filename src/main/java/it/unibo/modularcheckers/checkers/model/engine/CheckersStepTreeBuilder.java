@@ -84,7 +84,7 @@ public class CheckersStepTreeBuilder extends AbstractStepTreeBuilder {
         ) //Refilter if leaving the chessboard
         .filter(t -> {
             Coordinate finalCoordinate = t.getRoot().getCoordinate();
-            return !this.getChessboard().getBlock(finalCoordinate).pieceExists() || !alreadyEatenPiece.contains(finalCoordinate);
+            return !this.getChessboard().getBlock(finalCoordinate).pieceExists() || alreadyEatenPiece.contains(finalCoordinate) || finalCoordinate.equals(from);
         }) //Filter if there is another piece after the eat
         .collect(Collectors.toList());
     }
