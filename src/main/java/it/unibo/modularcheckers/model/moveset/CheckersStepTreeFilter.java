@@ -122,9 +122,7 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
     }
 
     /**
-     * <<<<<<< Updated upstream Delete all the branches shorter than maxHeight on
-     * every Tree. ======= Trim the Tree by leaving only the branches where the
-     * Kings appear firsts. >>>>>>> Stashed changes
+     * Delete all the branches shorter than maxHeight on every Tree.
      */
     private void trimAllTreesByHeight() {
         getStepTrees().values().stream().peek(t -> t.balanceToHeight(t.height()));
