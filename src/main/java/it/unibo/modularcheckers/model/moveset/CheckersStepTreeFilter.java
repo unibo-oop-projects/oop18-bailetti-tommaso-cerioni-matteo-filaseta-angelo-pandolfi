@@ -40,7 +40,7 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
         filterByEat(); // Surely Works
         leaveOnlyKingEaten();
         trimAllTreesByHeight(); //
-        trimAllTreesByEat(); // Works
+        trimAllTreesByEat();
     }
 
     /**
@@ -65,16 +65,17 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
         if (getStepTrees().keySet().stream().anyMatch(predicate)) {
             setStepTrees(getStepTrees().keySet().stream().filter(predicate)
                     .collect(Collectors.toMap(k -> k, k -> getStepTrees().get(k))));
-        }
-        // If at least a piece moving is a King execute filterByEatKing
-        if (getStepTrees().keySet().stream().filter(c -> getBoard().getBlock(c).pieceExists())
-                .anyMatch(c -> getBoard().getBlock(c).getPiece().get().getType().equals(PieceType.KING))) {
-            filterByEatKing();
+            // If at least a piece moving is a King execute filterByEatKing
+            if (getStepTrees().keySet().stream().filter(c -> getBoard().getBlock(c).pieceExists())
+                    .anyMatch(c -> getBoard().getBlock(c).getPiece().get().getType().equals(PieceType.KING))) {
+                filterByEatKing();
+            }
         }
     }
 
     /**
-     * Leave only trees where the piece eating is a King.
+     * Leave only trees where the piece eating is a King. This method runs only if a
+     * King can eat.
      */
     private void filterByEatKing() {
         Predicate<Coordinate> predicate = c -> getBoard().getBlock(c).pieceExists()
@@ -85,8 +86,7 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
 
     /**
      * Check if some trees contains a Step where a King is eaten. if so, delete all
-     * the others, then run leaveMajorKingEat method, else leave everything as it
-     * is.
+     * the others.
      */
     private void leaveOnlyKingEaten() {
         Predicate<Entry<Coordinate, Tree<Step>>> predicate = e -> e.getValue()
@@ -99,63 +99,17 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
                     .collect(Collectors.toMap(e -> e.getKey(), e -> e.getValue()));
             if (!kingsEatean.isEmpty()) {
                 setStepTrees(kingsEatean);
-                leaveMajorKingEat();
             }
         }
     }
 
-    /**
-     * Called after leaveOnlyKingEat, leave only trees where the number of kings
-     * eatable is max. Call
-     */
-    private void leaveMajorKingEat() {
-        if (getStepTrees().keySet().size() > 1) {
-            int max = Math.toIntExact(getStepTrees().values().stream()
-                    .mapToLong(t -> t.getAllValues().stream().filter(s -> s.getDeadPiece().isPresent())
-                            .filter(s -> s.getDeadPiece().get().getY().getType().equals(PieceType.KING)).count())
-                    .max().getAsLong());
-            setStepTrees(getStepTrees().entrySet().stream()
-                    .filter(e -> e.getValue().getAllValues().stream().filter(s -> s.getDeadPiece().isPresent())
-                            .filter(s -> s.getDeadPiece().get().getY().getType().equals(PieceType.KING)).count() >= max)
-                    .collect(Collectors.toMap(e -> e.getKey(), e -> e.getValue())));
-            leaveOnlyFirstKing();
-        }
-    }
+    /*************************/
+    /*** TRIMMING METHODS ****/
+    /*************************/
 
     /**
-     * Eliminate all the trees where the King appears farther than the others.
-     */
-    private void leaveOnlyFirstKing() {
-        if (getStepTrees().keySet().size() > 1) {
-            int level = getStepTrees().values().stream().filter(t -> calculateFirstKingLevel(t).isPresent())
-                    .mapToInt(t -> calculateFirstKingLevel(t).get()).min().getAsInt();
-            setStepTrees(
-                    getStepTrees().entrySet().stream().filter(e -> calculateFirstKingLevel(e.getValue()).isPresent())
-                            .filter(e -> calculateFirstKingLevel(e.getValue()).get() <= level)
-                            .collect(Collectors.toMap(e -> e.getKey(), e -> e.getValue())));
-        }
-    }
-
-    private Optional<Integer> calculateFirstKingLevel(final Tree<Step> tree) {
-        return tree.levelOfFirstAppearance(
-                t -> t.getRoot().getDeadPiece().isPresent() && isKing(t.getRoot().getDeadPiece().get().getX())); // TODO
-    }
-
-    /**
-     * Place in the King set the coordinates of the kings.
-     */
-    private void calculateKingCoordinates() {
-        this.kings = getBoard().getBlocks().keySet().stream().filter(c -> getBoard().getBlock(c).getPiece().isPresent())
-                .filter(c -> getBoard().getBlock(c).getPiece().get().getType().equals(PieceType.KING))
-                .collect(Collectors.toMap(c -> c, c -> getBoard().getBlock(c).getPiece().get().getColor()));
-    }
-
-    private boolean isKing(final Coordinate coord) {
-        return kings.containsKey(coord);
-    }
-
-    /**
-     * 
+     * Delete the branches where pieces are not eaten if at least one trees eat a
+     * piece.
      */
     private void trimAllTreesByEat() {
         // If at least a piece dies in a Tree
@@ -172,4 +126,49 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
     private void trimAllTreesByHeight() {
         getStepTrees().values().stream().peek(t -> t.balanceToHeight(t.height()));
     }
+
+    /**
+     * Trim the tree by leaving only branches where more Kings are eaten. The run
+     * leaveOnlyFirstKing method if there are 2 branches or more.
+     */
+    private void leaveMajorKingEat() {
+        // If at least a King is eaten
+        if (getStepTrees().values().stream().flatMap(t -> t.getAllValues().stream())
+                .filter(s -> s.getDeadPiece().isPresent())
+                .anyMatch(s -> s.getDeadPiece().get().getY().getType().equals(PieceType.KING))) {
+            // TODO
+        }
+
+    }
+
+    /**
+     * Trim the Tree by leaving only the branches where the Kings appear firsts.
+     */
+    private void leaveOnlyFirstKing() {
+        // TODO
+    }
+
+    /*************************/
+    /**** UTILITY METHODS ****/
+    /*************************/
+
+    /**
+     * Place in the King set the coordinates of the kings.
+     */
+    private void calculateKingCoordinates() {
+        this.kings = getBoard().getBlocks().keySet().stream().filter(c -> getBoard().getBlock(c).getPiece().isPresent())
+                .filter(c -> getBoard().getBlock(c).getPiece().get().getType().equals(PieceType.KING))
+                .collect(Collectors.toMap(c -> c, c -> getBoard().getBlock(c).getPiece().get().getColor()));
+    }
+
+    /** Calculate the level of the tree where the kings appear as deadPiece. */
+    private Optional<Integer> calculateFirstKingLevel(final Tree<Step> tree) {
+        return tree.levelOfFirstAppearance(
+                t -> t.getRoot().getDeadPiece().isPresent() && isKing(t.getRoot().getDeadPiece().get().getX()));
+    }
+
+    private boolean isKing(final Coordinate coord) {
+        return kings.containsKey(coord);
+    }
+
 }

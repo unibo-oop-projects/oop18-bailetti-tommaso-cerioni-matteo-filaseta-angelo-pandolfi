@@ -64,7 +64,6 @@ public class StepTreeFilterTest {
                 .filter(c -> board.getBlock(c).pieceExists())
                 .collect(Collectors.toMap(c -> c, c -> treeBuilder.build(board, c)));
         Map<Coordinate, Tree<Step>> filtered = treeFilter.filter(unfiltered, board, Color.WHITE);
-        // System.out.println(unfiltered);
         assertNotEquals("No changes between the builded and the filtered", unfiltered, filtered);
     }
 
@@ -88,6 +87,24 @@ public class StepTreeFilterTest {
      * Test if the King can only eat where there are more pieces.
      */
     @Test
+    public void testManConsecutiveEatPriority() {
+        Chessboard board = new ChessboardImpl();
+        board.getBlock(new Coordinate(2, 0)).setPiece(new Man(Color.WHITE));
+        board.getBlock(new Coordinate(3, 1)).setPiece(new Man(Color.BLACK));
+        board.getBlock(new Coordinate(5, 3)).setPiece(new Man(Color.BLACK));
+        board.getBlock(new Coordinate(1, 1)).setPiece(new Man(Color.BLACK));
+        Map<Coordinate, Tree<Step>> unfiltered = board.getBlocks().keySet().stream()
+                .filter(c -> board.getBlock(c).pieceExists())
+                .filter(c -> board.getBlock(c).getPiece().get().getColor().equals(Color.WHITE))
+                .collect(Collectors.toMap(c -> c, c -> treeBuilder.build(board, c)));
+        Map<Coordinate, Tree<Step>> filtered = treeFilter.filter(unfiltered, board, Color.BLACK);
+        assertNotEquals("One Step is deleted.", unfiltered, filtered);
+    }
+
+    /**
+     * Test if the King can only eat where there are more pieces.
+     */
+    @Test
     public void testKingConsecutiveEatPriority() {
         Chessboard board = new ChessboardImpl();
         board.getBlock(new Coordinate(2, 0)).setPiece(new King(Color.WHITE));
@@ -98,10 +115,8 @@ public class StepTreeFilterTest {
                 .filter(c -> board.getBlock(c).pieceExists())
                 .filter(c -> board.getBlock(c).getPiece().get().getColor().equals(Color.WHITE))
                 .collect(Collectors.toMap(c -> c, c -> treeBuilder.build(board, c)));
-        System.out.println(unfiltered.values());
         Map<Coordinate, Tree<Step>> filtered = treeFilter.filter(unfiltered, board, Color.BLACK);
-        System.out.println(filtered.values());
-        assertEquals("Must be no changes between the builded and the filtered", unfiltered, filtered);
+        assertNotEquals("One Step is deleted.", unfiltered, filtered);
     }
 
     /**
@@ -116,29 +131,32 @@ public class StepTreeFilterTest {
         board.getBlock(new Coordinate(5, 1)).setPiece(new Man(Color.BLACK));
         board.getBlock(new Coordinate(5, 3)).setPiece(new Man(Color.BLACK));
 
-        //BUILDING
+        // BUILDING
         Tree<Step> unfiltered = treeBuilder.build(board, new Coordinate(2, 2));
-        //FILTER
+        // FILTER
         Map<Coordinate, Tree<Step>> unfilteredMap = new HashMap<Coordinate, Tree<Step>>();
         unfilteredMap.put(new Coordinate(2, 2), unfiltered);
         Map<Coordinate, Tree<Step>> filteredMap = treeFilter.filter(unfilteredMap, board, Color.WHITE);
 
         TreeFactory<Step> factory = new StepTreeFactoryImpl();
-        factory.startNewTree(new StepImpl(new Coordinate(4, 4), new Pair<>(new Coordinate(3, 3), new Man(Color.BLACK))));
+        factory.startNewTree(
+                new StepImpl(new Coordinate(4, 4), new Pair<>(new Coordinate(3, 3), new Man(Color.BLACK))));
         factory.addValue(new StepImpl(new Coordinate(6, 2), new Pair<>(new Coordinate(5, 3), new Man(Color.BLACK))));
         factory.goToNextChild();
         factory.addValue(new StepImpl(new Coordinate(4, 0), new Pair<>(new Coordinate(5, 1), new Man(Color.BLACK))));
         factory.goToNextChild();
         factory.addValue(new StepImpl(new Coordinate(2, 2), new Pair<>(new Coordinate(3, 1), new Man(Color.BLACK))));
         Tree<Step> firstEat = factory.returnTree();
-        factory.startNewTree(new StepImpl(new Coordinate(4, 0), new Pair<>(new Coordinate(3, 1), new Man(Color.BLACK))));
+        factory.startNewTree(
+                new StepImpl(new Coordinate(4, 0), new Pair<>(new Coordinate(3, 1), new Man(Color.BLACK))));
         factory.addValue(new StepImpl(new Coordinate(6, 2), new Pair<>(new Coordinate(5, 1), new Man(Color.BLACK))));
         factory.goToNextChild();
         factory.addValue(new StepImpl(new Coordinate(4, 4), new Pair<>(new Coordinate(5, 3), new Man(Color.BLACK))));
         factory.goToNextChild();
         factory.addValue(new StepImpl(new Coordinate(2, 2), new Pair<>(new Coordinate(3, 3), new Man(Color.BLACK))));
         Tree<Step> secondEat = factory.returnTree();
-        Tree<Step> completeTree = new TreeImpl<Step>(new StepImpl(new Coordinate(2, 2)), Arrays.asList(firstEat, secondEat));
+        Tree<Step> completeTree = new TreeImpl<Step>(new StepImpl(new Coordinate(2, 2)),
+                Arrays.asList(firstEat, secondEat));
         assertEquals("The filtered map is not like the expected.", completeTree, filteredMap);
     }
 }
