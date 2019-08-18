@@ -67,10 +67,11 @@ public class CheckersStepTreeBuilder extends AbstractStepTreeBuilder {
             if (optionalEatingPiece.isPresent()) {
                 Piece eatingPiece = optionalEatingPiece.get();
                 if (this.getPiece().getColor() != eatingPiece.getColor() && !alreadyEatenPiece.contains(eatingCoordinate)) {
+                    List<Coordinate> newAlreadyEatenPiece = new ArrayList<>(alreadyEatenPiece);
                     finalCoordinate.translate(relativeMove); //Traslate again if can eat.
                     Step stepEating = new StepImpl(finalCoordinate, new Pair<Coordinate, Piece>(eatingCoordinate, eatingPiece));
-                    alreadyEatenPiece.add(eatingCoordinate);
-                    return new TreeImpl<Step>(stepEating, internalGenerateTreeStep(finalCoordinate, true, alreadyEatenPiece)); //After eating recall the recursive method.
+                    newAlreadyEatenPiece.add(eatingCoordinate);
+                    return new TreeImpl<Step>(stepEating, internalGenerateTreeStep(finalCoordinate, true, newAlreadyEatenPiece)); //After eating recall the recursive method.
                 }
             }
             return new TreeImpl<Step>(new StepImpl(finalCoordinate));
@@ -83,7 +84,7 @@ public class CheckersStepTreeBuilder extends AbstractStepTreeBuilder {
         ) //Refilter if leaving the chessboard
         .filter(t -> {
             Coordinate finalCoordinate = t.getRoot().getCoordinate();
-            return !this.getChessboard().getBlock(finalCoordinate).pieceExists() || alreadyEatenPiece.contains(finalCoordinate);
+            return !this.getChessboard().getBlock(finalCoordinate).pieceExists() || !alreadyEatenPiece.contains(finalCoordinate);
         }) //Filter if there is another piece after the eat
         .collect(Collectors.toList());
     }
