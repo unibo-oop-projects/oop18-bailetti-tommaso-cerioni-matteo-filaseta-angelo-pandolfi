@@ -7,9 +7,10 @@ import static org.junit.Assert.assertTrue;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import com.google.common.base.Optional;
 
 import org.junit.Test;
+
+import com.google.common.base.Optional;
 
 import it.unibo.modularcheckers.model.move.Tree;
 import it.unibo.modularcheckers.model.move.TreeImpl;
@@ -102,6 +103,23 @@ public class TreeTest {
 
         result = t.levelOfFirstAppearance(tree -> tree.getRoot().contains("AAAAACA"));
         assertFalse("Such an element is not present in the Tree", result.isPresent());
+    }
+
+    /**
+     * Testing the numberOfNodesForCondition.
+     */
+    @Test
+    public void testNumberOfNodesForCondition() {
+        Tree<String> t = initMultipleLevelTree();
+        System.out.println(t);
+        int result = t.numberOfNodesForCondition(tree -> tree.getRoot().contains("A"));
+        assertEquals("There are 7 A in the tree.", 7, result);
+        result = t.numberOfNodesForCondition(tree -> tree.getRoot().contains("CA"));
+        assertEquals("There is 1 CA in the tree.", 1, result);
+        result = t.numberOfNodesForCondition(tree -> tree.getRoot().contains("C"));
+        assertEquals("There are 3 C in the tree.", 3, result);
+        result = t.numberOfNodesForCondition(tree -> tree.getRoot().contains("AAAAACA"));
+        assertEquals("There are no AAAAACA in the tree.", 0, result);
     }
 
     /**

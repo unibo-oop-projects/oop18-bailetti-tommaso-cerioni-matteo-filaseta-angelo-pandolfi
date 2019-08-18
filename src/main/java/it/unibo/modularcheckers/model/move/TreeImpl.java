@@ -135,6 +135,19 @@ public class TreeImpl<X> implements Tree<X> {
      * {@inheritDoc}
      */
     @Override
+    public int numberOfNodesForCondition(final Predicate<Tree<X>> condition) {
+        if (this.getChildren().size() > 0) {
+            return this.getChildren().stream().mapToInt(t -> t.numberOfNodesForCondition(condition)).sum()
+                    + Math.toIntExact(this.getChildren().stream().filter(condition).count());
+        } else {
+            return 0;
+        }
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public int hashCode() {
         final int prime = 31;
         int result = 1;
@@ -181,7 +194,8 @@ public class TreeImpl<X> implements Tree<X> {
      */
     @Override
     public String toString() {
-        return "{TreeImpl Root:" + root.toString() + ", Children[" + children.size() + "] =" + children.toString() + "}";
+        return "{TreeImpl Root:" + root.toString() + ", Children[" + children.size() + "] =" + children.toString()
+                + "}";
     }
 
 }

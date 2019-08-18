@@ -65,4 +65,13 @@ public interface Tree<X> {
      */
     Optional<Integer> levelOfFirstAppearance(Predicate<Tree<X>> condition);
 
+    /**
+     * Return the number of nodes that respects the condition in the Tree. Root is
+     * excluded.
+     * 
+     * @param condition the condition to check.
+     * @return the number of nodes that respects the condition
+     */
+    int numberOfNodesForCondition(Predicate<Tree<X>> condition);
+
 }

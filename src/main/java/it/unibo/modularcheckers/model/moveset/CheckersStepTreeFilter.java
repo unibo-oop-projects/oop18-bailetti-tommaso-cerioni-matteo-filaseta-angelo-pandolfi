@@ -118,10 +118,13 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
             getStepTrees().entrySet().stream()
                     .forEach(e -> e.getValue().getChildren().removeIf(c -> !c.getRoot().getDeadPiece().isPresent()));
         }
+
     }
 
     /**
-     * Delete all the branches shorter than maxHeight on every Tree.
+     * <<<<<<< Updated upstream Delete all the branches shorter than maxHeight on
+     * every Tree. ======= Trim the Tree by leaving only the branches where the
+     * Kings appear firsts. >>>>>>> Stashed changes
      */
     private void trimAllTreesByHeight() {
         getStepTrees().values().stream().peek(t -> t.balanceToHeight(t.height()));
@@ -139,13 +142,6 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
             // TODO
         }
 
-    }
-
-    /**
-     * Trim the Tree by leaving only the branches where the Kings appear firsts.
-     */
-    private void leaveOnlyFirstKing() {
-        // TODO
     }
 
     /*************************/

@@ -79,7 +79,9 @@ public class StepTreeFilterTest {
         Map<Coordinate, Tree<Step>> unfiltered = board.getBlocks().keySet().stream()
                 .filter(c -> board.getBlock(c).pieceExists())
                 .collect(Collectors.toMap(c -> c, c -> treeBuilder.build(board, c)));
+
         Map<Coordinate, Tree<Step>> filtered = treeFilter.filter(unfiltered, board, Color.BLACK);
+
         assertEquals("Must be no changes between the builded and the filtered", unfiltered, filtered);
     }
 
@@ -137,7 +139,6 @@ public class StepTreeFilterTest {
         Map<Coordinate, Tree<Step>> unfilteredMap = new HashMap<Coordinate, Tree<Step>>();
         unfilteredMap.put(new Coordinate(2, 2), unfiltered);
         Map<Coordinate, Tree<Step>> filteredMap = treeFilter.filter(unfilteredMap, board, Color.WHITE);
-
         TreeFactory<Step> factory = new StepTreeFactoryImpl();
         factory.startNewTree(
                 new StepImpl(new Coordinate(4, 4), new Pair<>(new Coordinate(3, 3), new Man(Color.BLACK))));
@@ -157,6 +158,52 @@ public class StepTreeFilterTest {
         Tree<Step> secondEat = factory.returnTree();
         Tree<Step> completeTree = new TreeImpl<Step>(new StepImpl(new Coordinate(2, 2)),
                 Arrays.asList(firstEat, secondEat));
-        assertEquals("The filtered map is not like the expected.", completeTree, filteredMap);
+
+        assertEquals("The filtered map is not like the expected.", completeTree,
+                filteredMap.values().stream().findFirst().get());
+    }
+
+    /**
+     * Test if the King eats where there are more Kings.
+     */
+    @Test
+    public void testKingEatWhereMoreKingsAreEaten() {
+        Chessboard board = new ChessboardImpl();
+        board.getBlock(new Coordinate(4, 0)).setPiece(new King(Color.WHITE));
+        board.getBlock(new Coordinate(3, 1)).setPiece(new King(Color.BLACK));
+        board.getBlock(new Coordinate(1, 3)).setPiece(new King(Color.BLACK));
+        board.getBlock(new Coordinate(5, 1)).setPiece(new Man(Color.BLACK));
+        board.getBlock(new Coordinate(5, 3)).setPiece(new King(Color.BLACK));
+        Map<Coordinate, Tree<Step>> unfilteredMap = board.getBlocks().keySet().stream()
+                .filter(c -> board.getBlock(c).pieceExists())
+                .filter(c -> board.getBlock(c).getPiece().get().getColor().equals(Color.WHITE))
+                .collect(Collectors.toMap(c -> c, c -> treeBuilder.build(board, c)));
+        System.out.println(unfilteredMap.values());
+        System.out.println();
+        Map<Coordinate, Tree<Step>> filteredMap = treeFilter.filter(unfilteredMap, board, Color.BLACK);
+        System.out.println(filteredMap.values());
+        assertNotEquals(unfilteredMap, filteredMap);
+    }
+
+    /**
+     * Test if the best move is when the king appears first in the Tree.
+     */
+    @Test
+    public void testKingEatWhenKingIsFirst() {
+        Chessboard board = new ChessboardImpl();
+        board.getBlock(new Coordinate(4, 0)).setPiece(new King(Color.WHITE));
+        board.getBlock(new Coordinate(3, 1)).setPiece(new King(Color.BLACK));
+        board.getBlock(new Coordinate(1, 3)).setPiece(new Man(Color.BLACK));
+        board.getBlock(new Coordinate(5, 1)).setPiece(new Man(Color.BLACK));
+        board.getBlock(new Coordinate(5, 3)).setPiece(new King(Color.BLACK));
+        Map<Coordinate, Tree<Step>> unfilteredMap = board.getBlocks().keySet().stream()
+                .filter(c -> board.getBlock(c).pieceExists())
+                .filter(c -> board.getBlock(c).getPiece().get().getColor().equals(Color.WHITE))
+                .collect(Collectors.toMap(c -> c, c -> treeBuilder.build(board, c)));
+        // System.out.println(unfilteredMap.values());
+        // System.out.println();
+        Map<Coordinate, Tree<Step>> filteredMap = treeFilter.filter(unfilteredMap, board, Color.BLACK);
+        // System.out.println(filteredMap.values());
+        assertNotEquals(unfilteredMap, filteredMap);
     }
 }
