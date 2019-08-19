@@ -4,6 +4,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotEquals;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -48,7 +49,6 @@ public class StepTreeFilterTest {
                 .filter(c -> board.getBlock(c).pieceExists())
                 .collect(Collectors.toMap(c -> c, c -> treeBuilder.build(board, c)));
         Map<Coordinate, Tree<Step>> filtered = treeFilter.filter(unfiltered, board, Color.WHITE);
-        // System.out.println(unfiltered);
         assertEquals("No changes between the builded and the filtered", unfiltered, filtered);
     }
 
@@ -60,10 +60,12 @@ public class StepTreeFilterTest {
         Chessboard board = new ChessboardImpl();
         board.getBlock(new Coordinate(2, 0)).setPiece(new Man(Color.WHITE));
         board.getBlock(new Coordinate(3, 1)).setPiece(new Man(Color.BLACK));
-        Map<Coordinate, Tree<Step>> unfiltered = board.getBlocks().keySet().stream()
+        final Map<Coordinate, Tree<Step>> unfiltered = board.getBlocks().keySet().stream()
                 .filter(c -> board.getBlock(c).pieceExists())
+                .filter(c -> board.getBlock(c).getPiece().get().getColor().equals(Color.WHITE))
                 .collect(Collectors.toMap(c -> c, c -> treeBuilder.build(board, c)));
-        Map<Coordinate, Tree<Step>> filtered = treeFilter.filter(unfiltered, board, Color.WHITE);
+        Map<Coordinate, Tree<Step>> filtered = treeFilter.filter(Collections.unmodifiableMap(unfiltered), board,
+                Color.WHITE);
         assertNotEquals("No changes between the builded and the filtered", unfiltered, filtered);
     }
 
@@ -78,11 +80,27 @@ public class StepTreeFilterTest {
         board.getBlock(new Coordinate(0, 0)).setPiece(new Man(Color.WHITE));
         Map<Coordinate, Tree<Step>> unfiltered = board.getBlocks().keySet().stream()
                 .filter(c -> board.getBlock(c).pieceExists())
+                .filter(c -> board.getBlock(c).getPiece().get().getColor().equals(Color.WHITE))
                 .collect(Collectors.toMap(c -> c, c -> treeBuilder.build(board, c)));
-
         Map<Coordinate, Tree<Step>> filtered = treeFilter.filter(unfiltered, board, Color.BLACK);
-
         assertEquals("Must be no changes between the builded and the filtered", unfiltered, filtered);
+    }
+
+    /**
+     * Test if the King can only eat where there are more pieces.
+     */
+    @Test
+    public void testManConsecutiveEat() {
+        Chessboard board = new ChessboardImpl();
+        board.getBlock(new Coordinate(2, 0)).setPiece(new Man(Color.WHITE));
+        board.getBlock(new Coordinate(3, 1)).setPiece(new Man(Color.BLACK));
+        board.getBlock(new Coordinate(5, 3)).setPiece(new Man(Color.BLACK));
+        Map<Coordinate, Tree<Step>> unfiltered = board.getBlocks().keySet().stream()
+                .filter(c -> board.getBlock(c).pieceExists())
+                .filter(c -> board.getBlock(c).getPiece().get().getColor().equals(Color.WHITE))
+                .collect(Collectors.toMap(c -> c, c -> treeBuilder.build(board, c)));
+        Map<Coordinate, Tree<Step>> filtered = treeFilter.filter(unfiltered, board, Color.BLACK);
+        assertNotEquals("One Step is deleted.", unfiltered, filtered);
     }
 
     /**
@@ -158,7 +176,6 @@ public class StepTreeFilterTest {
         Tree<Step> secondEat = factory.returnTree();
         Tree<Step> completeTree = new TreeImpl<Step>(new StepImpl(new Coordinate(2, 2)),
                 Arrays.asList(firstEat, secondEat));
-
         assertEquals("The filtered map is not like the expected.", completeTree,
                 filteredMap.values().stream().findFirst().get());
     }
@@ -178,10 +195,7 @@ public class StepTreeFilterTest {
                 .filter(c -> board.getBlock(c).pieceExists())
                 .filter(c -> board.getBlock(c).getPiece().get().getColor().equals(Color.WHITE))
                 .collect(Collectors.toMap(c -> c, c -> treeBuilder.build(board, c)));
-        System.out.println(unfilteredMap.values());
-        System.out.println();
         Map<Coordinate, Tree<Step>> filteredMap = treeFilter.filter(unfilteredMap, board, Color.BLACK);
-        System.out.println(filteredMap.values());
         assertNotEquals(unfilteredMap, filteredMap);
     }
 
@@ -200,10 +214,7 @@ public class StepTreeFilterTest {
                 .filter(c -> board.getBlock(c).pieceExists())
                 .filter(c -> board.getBlock(c).getPiece().get().getColor().equals(Color.WHITE))
                 .collect(Collectors.toMap(c -> c, c -> treeBuilder.build(board, c)));
-        // System.out.println(unfilteredMap.values());
-        // System.out.println();
         Map<Coordinate, Tree<Step>> filteredMap = treeFilter.filter(unfilteredMap, board, Color.BLACK);
-        // System.out.println(filteredMap.values());
         assertNotEquals(unfilteredMap, filteredMap);
     }
 }

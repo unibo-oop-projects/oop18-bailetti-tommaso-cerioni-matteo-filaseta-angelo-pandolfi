@@ -41,6 +41,7 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
         leaveOnlyKingEaten();
         trimAllTreesByHeight(); //
         trimAllTreesByEat();
+        leaveMajorKingEat();
     }
 
     /**
@@ -125,7 +126,9 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
      * Delete all the branches shorter than maxHeight on every Tree.
      */
     private void trimAllTreesByHeight() {
-        getStepTrees().values().stream().peek(t -> t.balanceToHeight(t.height()));
+        setStepTrees(getStepTrees().entrySet().stream().peek(e -> e.getValue().balanceToHeight(e.getValue().height()))
+                .collect(Collectors.toMap(e -> e.getKey(), e -> e.getValue())));
+
     }
 
     /**
@@ -137,8 +140,23 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
         if (getStepTrees().values().stream().flatMap(t -> t.getAllValues().stream())
                 .filter(s -> s.getDeadPiece().isPresent())
                 .anyMatch(s -> s.getDeadPiece().get().getY().getType().equals(PieceType.KING))) {
-            // TODO
+            // Calculate the number of kings in children
+            int maxNumberOfKingsEaten = getStepTrees().values().stream()
+                    .mapToInt(t -> t.numberOfNodesForCondition(
+                            tree -> tree.getRoot().getDeadPiece().get().getY().getType().equals(PieceType.KING)))
+                    .max().getAsInt();
+            // Delete the branches where there are < Kings
+            getStepTrees().entrySet().stream()
+                    .forEach(e -> e.getValue().getChildren().removeIf(c -> c.numberOfNodesForCondition(n -> n.getRoot()
+                            .getDeadPiece().get().getY().getType().equals(PieceType.KING)) < maxNumberOfKingsEaten));
+
+            if (getStepTrees().values().stream().anyMatch(t -> t.getChildren().size() >= 2)) {
+                leaveOnlyFirstKing();
+            }
         }
+    }
+
+    private void leaveOnlyFirstKing() {
 
     }
 
