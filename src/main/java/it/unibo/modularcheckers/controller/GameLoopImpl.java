@@ -8,6 +8,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import javax.swing.JOptionPane;
+import javax.swing.Timer;
 
 import com.google.common.base.Joiner;
 
@@ -33,6 +34,8 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
 
     private final Engine engine;
     private final GameTableView view;
+
+    private static final int BOT_DELAY = 500; //milliseconds
 
     private Optional<Coordinate> pieceSelected;
 
@@ -146,9 +149,17 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
         BotPlayer bot = (BotPlayer) getEngine().getActualPlayer();
         Optional<Coordinate> selectedCoord = bot.selectedPiece(getEngine().getLogicBoard(),
                 getEngine().getCoordsOfMovablePieces());
-        selectPiece(selectedCoord);
-        makeStepChosen(bot.chooseStep(getEngine().getLogicBoard(),
-                getEngine().getStepTreeFromCoord(selectedCoord.get()).get().getFirstChildren()));
+        Timer t = new Timer(BOT_DELAY, (e) -> {
+            selectPiece(selectedCoord);
+        });
+        t.setRepeats(false);
+        t.start();
+        Timer t2 = new Timer(BOT_DELAY * 2, (e) -> {
+            makeStepChosen(bot.chooseStep(getEngine().getLogicBoard(),
+                    getEngine().getStepTreeFromCoord(selectedCoord.get()).get().getFirstChildren()));
+        });
+        t2.setRepeats(false);
+        t2.start();
     }
 
     /**
