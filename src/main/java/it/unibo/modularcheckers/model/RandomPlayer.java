@@ -1,7 +1,9 @@
 package it.unibo.modularcheckers.model;
 
+import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
+import java.util.Random;
 import java.util.Set;
 
 import it.unibo.modularcheckers.model.move.Step;
@@ -26,11 +28,12 @@ public class RandomPlayer extends AbstractPlayer implements BotPlayer {
      */
     @Override
     public Optional<Coordinate> selectedPiece(final Chessboard chessboard, final Set<Coordinate> movablePieces) {
-        final Optional<Coordinate> chosenPiece = movablePieces.stream().findAny();
-        if (chosenPiece.isEmpty()) {
-            throw new IllegalStateException("No pieces can move.");
+        int index = new Random().nextInt(movablePieces.size());
+        Iterator<Coordinate> iter = movablePieces.iterator();
+        for (int i = 0; i < index; i++) {
+            iter.next();
         }
-        return chosenPiece;
+        return Optional.of(iter.next());
     }
 
     /**
@@ -40,7 +43,7 @@ public class RandomPlayer extends AbstractPlayer implements BotPlayer {
      */
     @Override
     public Coordinate chooseStep(final Chessboard chessboard, final List<Step> steps) {
-        return steps.stream().map(s -> s.getCoordinate()).findAny().get();
+        return steps.get(new Random().nextInt(steps.size())).getCoordinate();
     }
 
 }
