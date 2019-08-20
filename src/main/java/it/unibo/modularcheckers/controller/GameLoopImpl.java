@@ -136,8 +136,7 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
         view.applyChanges(changes);
         if (!getEngine().getWinners().isEmpty()) {
             showWinnersAndRestart();
-        }
-        if (getEngine().getActualPlayer() instanceof BotPlayer) {
+        } else if (getEngine().getActualPlayer() instanceof BotPlayer) {
             botTurn();
         }
     }
