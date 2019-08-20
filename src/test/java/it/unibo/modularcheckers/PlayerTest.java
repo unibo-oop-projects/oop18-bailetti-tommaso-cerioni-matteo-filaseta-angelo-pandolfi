@@ -2,23 +2,35 @@ package it.unibo.modularcheckers;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import org.junit.Test;
 
-import it.unibo.modularcheckers.model.RandomPlayer;
+import it.unibo.modularcheckers.model.BotPlayer;
+import it.unibo.modularcheckers.model.Chessboard;
+import it.unibo.modularcheckers.model.ChessboardImpl;
+import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.Player;
+import it.unibo.modularcheckers.model.RandomPlayer;
+import it.unibo.modularcheckers.model.move.Step;
+import it.unibo.modularcheckers.model.move.StepImpl;
+import it.unibo.modularcheckers.util.CoordinateFactory;
+import it.unibo.modularcheckers.util.InfiniteXCoordinateFactory;
 
 /**
  * Basic Player Test.
  */
 public class PlayerTest {
 
-    /*
-     * private final Random randGen = new Random(); private final CoordinateFactory
-     * coordFactory = new InfiniteXCoordinateFactory(); private static final int
-     * MAX_MOVABLE_PIECES = 10; private static final int MAX_STEPS = 3; private
-     * static final int TEST_ITERATIONS = 50;
-     */
+    private final CoordinateFactory factory = new InfiniteXCoordinateFactory();
+
+    private static final int INSERTIONS = 100;
 
     /**
      * test Player Equals.
@@ -38,4 +50,38 @@ public class PlayerTest {
         System.out.println("testPlayer Passed! OK!");
     }
 
+    /**
+     * test BotPlayer random selection.
+     */
+    @Test
+    public void botSelectRandomPiece() {
+        final BotPlayer p0 = new RandomPlayer("Mario");
+        final Chessboard board = new ChessboardImpl();
+        final Set<Coordinate> movable = new HashSet<>();
+        for (int i = 0; i < INSERTIONS; i++) {
+            movable.add(factory.next());
+        }
+        for (int i = 0; i < INSERTIONS; i++) {
+            assertTrue("Player can choose pieces that can't move",
+                    movable.contains(p0.selectedPiece(board, movable).get()));
+        }
+    }
+
+    /**
+     * test BotPlayer random stepMake.
+     */
+    @Test
+    public void botMoveRandom() {
+        final BotPlayer p0 = new RandomPlayer("Mario");
+        final Chessboard board = new ChessboardImpl();
+        final List<Step> steps = new ArrayList<>();
+        for (int i = 0; i < INSERTIONS; i++) {
+            steps.add(new StepImpl(factory.next()));
+        }
+        List<Coordinate> stepsCoord = steps.stream().map(s -> s.getCoordinate()).collect(Collectors.toList());
+        for (int i = 0; i < INSERTIONS; i++) {
+            final Coordinate chosenCoord = p0.chooseStep(board, steps);
+            assertTrue("Player can choose steps that can't choose", stepsCoord.contains(chosenCoord));
+        }
+    }
 }
