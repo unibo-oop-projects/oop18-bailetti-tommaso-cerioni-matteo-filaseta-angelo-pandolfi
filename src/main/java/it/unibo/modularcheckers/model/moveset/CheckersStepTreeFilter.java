@@ -160,8 +160,14 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
     }
 
     private void leaveOnlyFirstKing() {
-        int levelOfKingMin = getStepTrees().values().stream().flatMap(t -> t.getChildren().stream())
+        int minKingLevel = getStepTrees().values().stream().flatMap(t -> t.getChildren().stream())
                 .mapToInt(t -> calculateFirstKingLevel(t).get()).min().getAsInt();
+
+        setStepTrees(getStepTrees().entrySet().stream()
+                .peek(e -> e.getValue().getChildren().removeIf(
+                        t -> calculateFirstKingLevel(t).isPresent() && calculateFirstKingLevel(t).get() > minKingLevel))
+                .collect(Collectors.toMap(e -> e.getKey(), e -> e.getValue())));
+
     }
 
     /*************************/

@@ -133,9 +133,6 @@ public class StepTreeFilterTest {
         board.getBlock(new Coordinate(3, 3)).setPiece(new Man(Color.BLACK));
         board.getBlock(new Coordinate(5, 1)).setPiece(new Man(Color.BLACK));
         board.getBlock(new Coordinate(5, 3)).setPiece(new Man(Color.BLACK));
-
-        Map<Coordinate, Tree<Step>> unf = unfilteredMap(board);
-
         factory.startNewTree(
                 new StepImpl(new Coordinate(4, 4), new Pair<>(new Coordinate(3, 3), new Man(Color.BLACK))));
         factory.addValue(new StepImpl(new Coordinate(6, 2), new Pair<>(new Coordinate(5, 3), new Man(Color.BLACK))));
@@ -154,9 +151,6 @@ public class StepTreeFilterTest {
         Tree<Step> secondEat = factory.returnTree();
         Tree<Step> completeTree = new TreeImpl<Step>(new StepImpl(new Coordinate(2, 2)),
                 Arrays.asList(firstEat, secondEat));
-        printChildrenHeight(unf.values().stream().findFirst().get());
-        printChildrenHeight(filteredMap(board).values().stream().findFirst().get());
-        printChildrenHeight(completeTree);
 
         assertEquals("The filtered map is not like the expected.", completeTree,
                 filteredMap(board).values().stream().findFirst().get());
@@ -195,6 +189,7 @@ public class StepTreeFilterTest {
         board.getBlock(new Coordinate(5, 3)).setPiece(new King(Color.BLACK));
         factory.startNewTree(new StepImpl(new Coordinate(4, 0)));
         factory.addValue(new StepImpl(new Coordinate(2, 2), new Pair<>(new Coordinate(3, 1), new King(Color.BLACK))));
+        factory.goToNextChild();
         factory.addValue(new StepImpl(new Coordinate(0, 4), new Pair<>(new Coordinate(1, 3), new Man(Color.BLACK))));
         Tree<Step> exactTree = factory.returnTree();
         assertNotEquals(unfilteredMap(board), filteredMap(board));
@@ -214,10 +209,4 @@ public class StepTreeFilterTest {
     private Map<Coordinate, Tree<Step>> filteredMap(final Chessboard board) {
         return treeFilter.filter(unfilteredMap(board), board, Color.BLACK);
     }
-
-    private void printChildrenHeight(final Tree<Step> tree) {
-        tree.getChildren().forEach(c -> System.out.println(c.height()));
-        System.out.println();
-    }
-
 }
