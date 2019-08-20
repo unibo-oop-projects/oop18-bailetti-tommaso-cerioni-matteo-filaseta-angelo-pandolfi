@@ -136,12 +136,8 @@ public class TreeImpl<X> implements Tree<X> {
      */
     @Override
     public int numberOfNodesForCondition(final Predicate<Tree<X>> condition) {
-        if (this.getChildren().size() > 0) {
-            return this.getChildren().stream().mapToInt(t -> t.numberOfNodesForCondition(condition)).sum()
-                    + Math.toIntExact(this.getChildren().stream().filter(condition).count());
-        } else {
-            return 0;
-        }
+        return (condition.test(this) ? 1 : 0)
+                + this.getChildren().stream().mapToInt(t -> t.numberOfNodesForCondition(condition)).sum();
     }
 
     /**

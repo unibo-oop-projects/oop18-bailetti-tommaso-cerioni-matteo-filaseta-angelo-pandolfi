@@ -67,10 +67,10 @@ public interface Tree<X> {
 
     /**
      * Return the number of nodes that respects the condition in the Tree. Root is
-     * excluded.
+     * included.
      * 
      * @param condition the condition to check.
-     * @return the number of nodes that respects the condition
+     * @return the number of nodes that respects the condition.
      */
     int numberOfNodesForCondition(Predicate<Tree<X>> condition);
 

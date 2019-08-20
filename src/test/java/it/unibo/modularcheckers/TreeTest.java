@@ -113,7 +113,7 @@ public class TreeTest {
         Tree<String> t = initMultipleLevelTree();
         System.out.println(t);
         int result = t.numberOfNodesForCondition(tree -> tree.getRoot().contains("A"));
-        assertEquals("There are 7 A in the tree.", 7, result);
+        assertEquals("There are 8 A in the tree.", 8, result);
         result = t.numberOfNodesForCondition(tree -> tree.getRoot().contains("CA"));
         assertEquals("There is 1 CA in the tree.", 1, result);
         result = t.numberOfNodesForCondition(tree -> tree.getRoot().contains("C"));

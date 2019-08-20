@@ -10,9 +10,6 @@ import java.util.Map;
 
 public class ChessboardImpl implements Chessboard {
 
-    /**
-     * 
-     */
     private static final long serialVersionUID = -9101326225025439206L;
 
     /**
