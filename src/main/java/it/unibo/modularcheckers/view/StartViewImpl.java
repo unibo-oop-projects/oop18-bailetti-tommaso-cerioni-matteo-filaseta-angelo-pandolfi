@@ -11,6 +11,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
+import it.unibo.modularcheckers.model.GameType;
 import it.unibo.modularcheckers.view.components.GameSelection;
 import it.unibo.modularcheckers.view.components.PlayerSelection;
 import it.unibo.modularcheckers.view.observers.StartViewObservable;
@@ -31,8 +32,8 @@ public class StartViewImpl extends View {
     /**
      * Builds the view.
      *
-     * @param obs observer of the view, spoiler: is the controller
-     * CHECKSTYLE: MagicNumber OFF
+     * @param obs observer of the view, spoiler: is the controller CHECKSTYLE:
+     *            MagicNumber OFF
      */
     public StartViewImpl(final StartViewObservable obs) {
         super();
@@ -57,6 +58,9 @@ public class StartViewImpl extends View {
             if (playerHaveSameName()) {
                 JOptionPane.showMessageDialog(null, "You can't have two players with the same name.", "Error",
                         JOptionPane.ERROR_MESSAGE);
+            } else if (gameNotImplemented()) {
+                JOptionPane.showMessageDialog(null, "This function is not implemented yet.", "Error",
+                        JOptionPane.ERROR_MESSAGE);
             } else {
                 final Map<String, PlayerType> playerMap = new LinkedHashMap<>();
                 playerMap.put(this.playerOneSelection.getTextField().getText(),
@@ -65,7 +69,13 @@ public class StartViewImpl extends View {
                         this.playerTwoSelection.getPlayerType());
                 this.observer.insertPlayers(playerMap);
                 this.observer.chooseGame(this.gameSelection.getSelected());
-                this.observer.newGame();
+                try {
+                    this.observer.newGame();
+                } catch (Exception e) {
+                    JOptionPane.showMessageDialog(null, "This function is not implemented yet.", "Error",
+                            JOptionPane.ERROR_MESSAGE);
+                }
+
                 this.dispose();
             }
         });
@@ -103,6 +113,10 @@ public class StartViewImpl extends View {
     private boolean playerHaveSameName() {
         return this.playerOneSelection.getTextField().getText()
                 .equals(this.playerTwoSelection.getTextField().getText());
+    }
+
+    private boolean gameNotImplemented() {
+        return !this.gameSelection.getSelected().equals(GameType.CHECKERS);
     }
 
 }
