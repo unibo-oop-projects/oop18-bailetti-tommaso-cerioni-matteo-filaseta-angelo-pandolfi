@@ -36,10 +36,9 @@ public abstract class AbstractPiece implements Piece {
             return false;
         }
         final AbstractPiece other = (AbstractPiece) obj;
-        if (color != other.color) {
-            return false;
-        }
-        return true;
+
+        return color == other.color;
+
     }
 
     /**

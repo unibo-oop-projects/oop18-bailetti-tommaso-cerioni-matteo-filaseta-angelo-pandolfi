@@ -22,15 +22,15 @@ import it.unibo.modularcheckers.model.move.TreeFactory;
 /** Test for StepTreeBuilder. **/
 public class StepTreeBuilderTest {
 
-    private StepTreeBuilder builder = new CheckersStepTreeBuilder(Color.BLACK);
-    private TreeFactory<Step> treeFact = new StepTreeFactoryImpl();
+    private final StepTreeBuilder builder = new CheckersStepTreeBuilder(Color.BLACK);
+    private final TreeFactory<Step> treeFact = new StepTreeFactoryImpl();
 
     // CHECKSTYLE: MagicNumber OFF
 
     /** Test the single man basic movements. */
     @Test
     public void testSingleManForward() {
-        Chessboard exampleBoard = new ChessboardImpl();
+        final Chessboard exampleBoard = new ChessboardImpl();
         exampleBoard.getBlock(new Coordinate(2, 0)).setPiece(new Man(Color.WHITE));
         Tree<Step> resultingTree = builder.build(exampleBoard, new Coordinate(2, 0));
         treeFact.startNewTree(new StepImpl(new Coordinate(2, 0)));
@@ -53,7 +53,7 @@ public class StepTreeBuilderTest {
      */
     @Test
     public void testSingleManForwardBlocked() {
-        Chessboard exampleBoard = new ChessboardImpl();
+        final Chessboard exampleBoard = new ChessboardImpl();
         exampleBoard.getBlock(new Coordinate(0, 0)).setPiece(new Man(Color.WHITE));
         Tree<Step> resultingTree = builder.build(exampleBoard, new Coordinate(0, 0));
         treeFact.startNewTree(new StepImpl(new Coordinate(0, 0)));
@@ -71,7 +71,7 @@ public class StepTreeBuilderTest {
     /** Test the single King basic movements. */
     @Test
     public void testSimpleKingMovements() {
-        Chessboard exampleBoard = new ChessboardImpl();
+        final Chessboard exampleBoard = new ChessboardImpl();
         exampleBoard.getBlock(new Coordinate(3, 1)).setPiece(new King(Color.WHITE));
         Tree<Step> resultingTree = builder.build(exampleBoard, new Coordinate(3, 1));
         treeFact.startNewTree(new StepImpl(new Coordinate(3, 1)));
@@ -95,7 +95,7 @@ public class StepTreeBuilderTest {
     /** Test the single King basic movements in the corner. */
     @Test
     public void testSimpleKingMovementsBlocked() {
-        Chessboard exampleBoard = new ChessboardImpl();
+        final Chessboard exampleBoard = new ChessboardImpl();
         exampleBoard.getBlock(new Coordinate(0, 2)).setPiece(new King(Color.WHITE));
         Tree<Step> resultingTree = builder.build(exampleBoard, new Coordinate(0, 2));
         treeFact.startNewTree(new StepImpl(new Coordinate(0, 2)));
@@ -115,7 +115,7 @@ public class StepTreeBuilderTest {
     /** Test the single Man basic Eat. */
     @Test
     public void testSimpleManEat() {
-        Chessboard exampleBoard = new ChessboardImpl();
+        final Chessboard exampleBoard = new ChessboardImpl();
         exampleBoard.getBlock(new Coordinate(2, 0)).setPiece(new Man(Color.WHITE));
         exampleBoard.getBlock(new Coordinate(3, 1)).setPiece(new Man(Color.BLACK));
         Tree<Step> resultingTree = builder.build(exampleBoard, new Coordinate(2, 0));
@@ -137,7 +137,7 @@ public class StepTreeBuilderTest {
     /** Test the single King basic Eat. */
     @Test
     public void testSimpleKingEat() {
-        Chessboard exampleBoard = new ChessboardImpl();
+        final Chessboard exampleBoard = new ChessboardImpl();
         exampleBoard.getBlock(new Coordinate(2, 2)).setPiece(new King(Color.WHITE));
         exampleBoard.getBlock(new Coordinate(1, 3)).setPiece(new Man(Color.BLACK));
         exampleBoard.getBlock(new Coordinate(1, 1)).setPiece(new Man(Color.BLACK));
@@ -170,19 +170,18 @@ public class StepTreeBuilderTest {
     /** Test the multiple Man Eat. */
     @Test
     public void testMultipleManEat() {
-        Chessboard exampleBoard = new ChessboardImpl();
+        final Chessboard exampleBoard = new ChessboardImpl();
         exampleBoard.getBlock(new Coordinate(2, 0)).setPiece(new Man(Color.WHITE));
         exampleBoard.getBlock(new Coordinate(3, 1)).setPiece(new Man(Color.BLACK));
         exampleBoard.getBlock(new Coordinate(3, 3)).setPiece(new Man(Color.BLACK));
-        Tree<Step> resultingTree = builder.build(exampleBoard, new Coordinate(2, 0));
+        final Tree<Step> resultingTree = builder.build(exampleBoard, new Coordinate(2, 0));
         treeFact.startNewTree(new StepImpl(new Coordinate(2, 0)));
         treeFact.addValue(new StepImpl(new Coordinate(4, 2), new Pair<>(new Coordinate(3, 1), new Man(Color.BLACK))));
         treeFact.addValue(new StepImpl(new Coordinate(1, 1)));
         treeFact.goToNextChild();
         treeFact.addValue(new StepImpl(new Coordinate(2, 4), new Pair<>(new Coordinate(3, 3), new Man(Color.BLACK))));
-        Tree<Step> actualTree = treeFact.returnTree();
+        final Tree<Step> actualTree = treeFact.returnTree();
         assertEquals("Testing white Man multiple eat move.", resultingTree, actualTree);
-        // TODO
     }
 
 }

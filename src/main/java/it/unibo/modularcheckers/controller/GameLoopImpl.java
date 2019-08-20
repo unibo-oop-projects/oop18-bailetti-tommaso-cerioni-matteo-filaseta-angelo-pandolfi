@@ -35,7 +35,7 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
     private final Engine engine;
     private final GameTableView view;
 
-    private static final int BOT_DELAY = 500; //milliseconds
+    private static final int BOT_DELAY = 500; // milliseconds
 
     private Optional<Coordinate> pieceSelected;
 
@@ -135,6 +135,7 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
         }
         view.applyChanges(changes);
         if (!getEngine().getWinners().isEmpty()) {
+            getEngine().saveMatchToFile();
             showWinnersAndRestart();
         } else if (getEngine().getActualPlayer() instanceof BotPlayer) {
             botTurn();
@@ -145,15 +146,15 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
      * Bot Player actions.
      */
     private void botTurn() {
-        BotPlayer bot = (BotPlayer) getEngine().getActualPlayer();
-        Optional<Coordinate> selectedCoord = bot.selectedPiece(getEngine().getLogicBoard(),
+        final BotPlayer bot = (BotPlayer) getEngine().getActualPlayer();
+        final Optional<Coordinate> selectedCoord = bot.selectedPiece(getEngine().getLogicBoard(),
                 getEngine().getCoordsOfMovablePieces());
-        Timer t = new Timer(BOT_DELAY, (e) -> {
+        final Timer t = new Timer(BOT_DELAY, (e) -> {
             selectPiece(selectedCoord);
         });
         t.setRepeats(false);
         t.start();
-        Timer t2 = new Timer(BOT_DELAY * 2, (e) -> {
+        final Timer t2 = new Timer(BOT_DELAY * 2, (e) -> {
             makeStepChosen(bot.chooseStep(getEngine().getLogicBoard(),
                     getEngine().getStepTreeFromCoord(selectedCoord.get()).get().getFirstChildren()));
         });

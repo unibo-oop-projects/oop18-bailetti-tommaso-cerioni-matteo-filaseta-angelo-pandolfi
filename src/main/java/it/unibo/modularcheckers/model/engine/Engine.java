@@ -105,4 +105,9 @@ public interface Engine {
      * Removes all the pieces of the player that decide to surrender.
      */
     void surrender();
+
+    /**
+     * Saves the match finished to a file.
+     */
+    void saveMatchToFile();
 }

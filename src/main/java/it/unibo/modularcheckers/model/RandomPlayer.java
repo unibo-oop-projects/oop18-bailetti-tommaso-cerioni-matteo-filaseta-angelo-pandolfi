@@ -28,8 +28,8 @@ public class RandomPlayer extends AbstractPlayer implements BotPlayer {
      */
     @Override
     public Optional<Coordinate> selectedPiece(final Chessboard chessboard, final Set<Coordinate> movablePieces) {
-        int index = new Random().nextInt(movablePieces.size());
-        Iterator<Coordinate> iter = movablePieces.iterator();
+        final int index = new Random().nextInt(movablePieces.size());
+        final Iterator<Coordinate> iter = movablePieces.iterator();
         for (int i = 0; i < index; i++) {
             iter.next();
         }

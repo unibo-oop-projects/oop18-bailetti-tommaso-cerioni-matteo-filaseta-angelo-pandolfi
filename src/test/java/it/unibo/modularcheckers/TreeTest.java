@@ -32,7 +32,7 @@ public class TreeTest {
         assertEquals("Height of one level tree must be 1", 1, t1.height());
 
         // testing all nodes list
-        List<Integer> allNodes = t1.getAllValues();
+        final List<Integer> allNodes = t1.getAllValues();
         assertEquals("nodes number must be 1", 1, allNodes.size());
         assertTrue("nodes not contain the right element", allNodes.contains(5));
     }
@@ -64,7 +64,7 @@ public class TreeTest {
         assertEquals("Tree height must be 3", 3, t.height());
 
         // testing all nodes list
-        List<String> allNodes = t.getAllValues();
+        final List<String> allNodes = t.getAllValues();
         assertEquals("nodes number must be 8", 8, allNodes.size());
         assertTrue("nodes not contains one or more elements that should contains",
                 allNodes.containsAll(Arrays.asList("A", "AA", "AB", "ABA", "ABB", "ABC", "AC", "ACA")));
@@ -75,8 +75,8 @@ public class TreeTest {
      */
     @Test
     public void testBalanceToHeight() {
-        Tree<String> t = initMultipleLevelTree();
-        Tree<String> aba = t.getAllNodes().stream().filter(c -> c.getRoot().equals("ABA")).findFirst().get();
+        final Tree<String> t = initMultipleLevelTree();
+        final Tree<String> aba = t.getAllNodes().stream().filter(c -> c.getRoot().equals("ABA")).findFirst().get();
         aba.getChildren().add(new TreeImpl<String>("ABAA"));
 
         t.balanceToHeight(3);
@@ -93,7 +93,7 @@ public class TreeTest {
      */
     @Test
     public void testLevelOfFirstAppearance() {
-        Tree<String> t = initMultipleLevelTree();
+        final Tree<String> t = initMultipleLevelTree();
 
         Optional<Integer> result = t.levelOfFirstAppearance(tree -> tree.getRoot().contains("B"));
         assertEquals("First level when contains 'B' should be the second", Integer.valueOf(2), result.get());
@@ -110,7 +110,7 @@ public class TreeTest {
      */
     @Test
     public void testNumberOfNodesForCondition() {
-        Tree<String> t = initMultipleLevelTree();
+        final Tree<String> t = initMultipleLevelTree();
         System.out.println(t);
         int result = t.numberOfNodesForCondition(tree -> tree.getRoot().contains("A"));
         assertEquals("There are 8 A in the tree.", 8, result);
@@ -127,24 +127,24 @@ public class TreeTest {
      */
     @Test
     public void testEquals() {
-        Tree<String> t1 = initMultipleLevelTree();
-        Tree<String> t2 = initMultipleLevelTree();
-        assertTrue("The trees are identical", t1.equals(t2));
+        final Tree<String> t1 = initMultipleLevelTree();
+        final Tree<String> t2 = initMultipleLevelTree();
+        assertEquals("The trees are identical", t1, t2);
 
         t1.getChildren().get(0).getChildren().add(new TreeImpl<String>("NEW"));
         assertFalse("The first tree has new node", t1.equals(t2));
 
-        Tree<String> aa = new TreeImpl<String>("AA");
-        Tree<String> ab = new TreeImpl<String>("AB");
+        final Tree<String> aa = new TreeImpl<String>("AA");
+        final Tree<String> ab = new TreeImpl<String>("AB");
         List<Tree<String>> childrens = new ArrayList<Tree<String>>();
         childrens.add(aa);
         childrens.add(ab);
-        Tree<String> t3 = new TreeImpl<String>("A", childrens);
+        final Tree<String> t3 = new TreeImpl<String>("A", childrens);
         childrens = new ArrayList<Tree<String>>();
         childrens.add(ab);
         childrens.add(aa);
-        Tree<String> t4 = new TreeImpl<String>("A", childrens);
-        assertTrue("The trees are equals also if the order of the childrens is different", t3.equals(t4));
+        final Tree<String> t4 = new TreeImpl<String>("A", childrens);
+        assertEquals("The trees are equals also if the order of the childrens is different", t3, t4);
     }
 
     /**

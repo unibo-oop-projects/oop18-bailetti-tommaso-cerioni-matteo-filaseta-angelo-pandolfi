@@ -143,8 +143,8 @@ public abstract class AbstractEngine implements Engine {
      */
     @Override
     public List<Pair<Coordinate, Block>> executeStep(final Pair<Step, Step> steps) {
-        Coordinate oldCoord = steps.getX().getCoordinate();
-        Coordinate endCoord = steps.getY().getCoordinate();
+        final Coordinate oldCoord = steps.getX().getCoordinate();
+        final Coordinate endCoord = steps.getY().getCoordinate();
         // Put the coordinates that could change in the collection to return.
         final List<Pair<Coordinate, Block>> changes = new ArrayList<Pair<Coordinate, Block>>();
         changes.add(new Pair<>(oldCoord, getLogicBoard().getBlock(oldCoord)));
@@ -157,7 +157,6 @@ public abstract class AbstractEngine implements Engine {
             changes.add(new Pair<>(steps.getY().getDeadPiece().get().getX(),
                     getLogicBoard().getBlock(steps.getY().getDeadPiece().get().getX())));
         }
-
         // Kill the pieces.
         killPiece(steps.getX());
         checkIfSomeoneDied(killPiece(steps.getY()));
@@ -208,6 +207,13 @@ public abstract class AbstractEngine implements Engine {
     public final void surrender() {
         this.killPlayer(this.getActualTurn());
         this.nextTurn();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public void saveMatchToFile() {
+        getHistory().saveToFile();
     }
 
     /**
@@ -262,9 +268,13 @@ public abstract class AbstractEngine implements Engine {
      * @return the next color in the turn iteration.
      */
     private Color nextTurn() {
-        Color nextTurn = this.getTurnSequence().next();
+        final Color nextTurn = this.getTurnSequence().next();
         if (winCondition().isEmpty()) {
             calculateAllSteps();
+            if (this.allStepTrees.isEmpty()) {
+                this.killPlayer(getActualTurn());
+                nextTurn();
+            }
         }
         return nextTurn;
     }

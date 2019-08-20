@@ -52,7 +52,7 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
         if (getStepTrees().values().isEmpty()) {
             throw new IllegalStateException("No moves are possible anymore.");
         }
-        int maxHeight = getStepTrees().values().stream().mapToInt(t -> t.height()).max().getAsInt();
+        final int maxHeight = getStepTrees().values().stream().mapToInt(t -> t.height()).max().getAsInt();
         setStepTrees(getStepTrees().entrySet().stream().filter(e -> e.getValue().height() >= maxHeight)
                 .collect(Collectors.toMap(e -> e.getKey(), e -> e.getValue())));
     }
@@ -61,7 +61,7 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
      * Leave only the steps where a piece can eat another one.
      */
     private void filterByEat() {
-        Predicate<Coordinate> predicate = k -> getStepTrees().get(k)
+        final Predicate<Coordinate> predicate = k -> getStepTrees().get(k)
                 .levelOfFirstAppearance(tree -> tree.getRoot().getDeadPiece().isPresent()).isPresent();
         if (getStepTrees().keySet().stream().anyMatch(predicate)) {
             setStepTrees(getStepTrees().keySet().stream().filter(predicate)
@@ -79,7 +79,7 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
      * King can eat.
      */
     private void filterByEatKing() {
-        Predicate<Coordinate> predicate = c -> getBoard().getBlock(c).pieceExists()
+        final Predicate<Coordinate> predicate = c -> getBoard().getBlock(c).pieceExists()
                 && getBoard().getBlock(c).getPiece().get().getType().equals(PieceType.KING);
         setStepTrees(getStepTrees().keySet().stream().filter(predicate)
                 .collect(Collectors.toMap(c -> c, c -> getStepTrees().get(c))));
@@ -90,13 +90,13 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
      * the others.
      */
     private void leaveOnlyKingEaten() {
-        Predicate<Entry<Coordinate, Tree<Step>>> predicate = e -> e.getValue()
+        final Predicate<Entry<Coordinate, Tree<Step>>> predicate = e -> e.getValue()
                 .levelOfFirstAppearance(tree -> tree.getRoot().getDeadPiece().isPresent()
                         && tree.getRoot().getDeadPiece().get().getY().getType().equals(PieceType.KING))
                 .isPresent();
         // If there are opposing Kings.
         if (kings.values().stream().anyMatch(c -> !c.equals(getActualTurn()))) {
-            Map<Coordinate, Tree<Step>> kingsEatean = getStepTrees().entrySet().stream().filter(predicate)
+            final Map<Coordinate, Tree<Step>> kingsEatean = getStepTrees().entrySet().stream().filter(predicate)
                     .collect(Collectors.toMap(e -> e.getKey(), e -> e.getValue()));
             if (!kingsEatean.isEmpty()) {
                 setStepTrees(kingsEatean);
@@ -142,9 +142,9 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
                 .anyMatch(s -> s.getDeadPiece().get().getY().getType().equals(PieceType.KING))) {
             // Calculate the number of kings in children
 
-            Predicate<Tree<Step>> predicate = t -> t.getRoot().getDeadPiece().get().getY().getType()
+            final Predicate<Tree<Step>> predicate = t -> t.getRoot().getDeadPiece().get().getY().getType()
                     .equals(PieceType.KING);
-            int maxNumberOfKingsEaten = getStepTrees().values().stream().flatMap(t -> t.getChildren().stream())
+            final int maxNumberOfKingsEaten = getStepTrees().values().stream().flatMap(t -> t.getChildren().stream())
                     .mapToInt(t -> t.numberOfNodesForCondition(predicate)).max().getAsInt();
             // Delete the branches where there are < Kings
 
@@ -160,7 +160,7 @@ public class CheckersStepTreeFilter extends AbstractStepTreeFilter {
     }
 
     private void leaveOnlyFirstKing() {
-        int minKingLevel = getStepTrees().values().stream().flatMap(t -> t.getChildren().stream())
+        final int minKingLevel = getStepTrees().values().stream().flatMap(t -> t.getChildren().stream())
                 .mapToInt(t -> calculateFirstKingLevel(t).get()).min().getAsInt();
 
         setStepTrees(getStepTrees().entrySet().stream()

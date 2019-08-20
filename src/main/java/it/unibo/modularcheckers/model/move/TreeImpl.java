@@ -59,7 +59,7 @@ public class TreeImpl<X> implements Tree<X> {
      */
     @Override
     public List<Tree<X>> getAllNodes() {
-        List<Tree<X>> nodes = new ArrayList<>();
+        final List<Tree<X>> nodes = new ArrayList<>();
         nodes.add(this);
         this.getChildren().stream().forEach(n -> {
             nodes.addAll(n.getAllNodes());
@@ -166,8 +166,8 @@ public class TreeImpl<X> implements Tree<X> {
         if (getClass() != obj.getClass()) {
             return false;
         }
-        @SuppressWarnings("unchecked")
-        TreeImpl<X> other = (TreeImpl<X>) obj;
+        @SuppressWarnings("unchecked") // TODO
+        final TreeImpl<X> other = (TreeImpl<X>) obj;
         if (children == null) {
             if (other.children != null) {
                 return false;

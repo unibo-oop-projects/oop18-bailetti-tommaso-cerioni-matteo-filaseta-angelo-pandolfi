@@ -1,6 +1,7 @@
 package it.unibo.modularcheckers.model.move;
 
 import com.google.common.base.Optional;
+
 import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.Pair;
 import it.unibo.modularcheckers.model.piece.Piece;
@@ -10,6 +11,7 @@ import it.unibo.modularcheckers.model.piece.Piece;
  */
 public class StepImpl implements Step {
 
+    private static final long serialVersionUID = 8862852941415965259L;
     private final Coordinate coordinate;
     private Pair<Coordinate, Piece> deadPiece;
 

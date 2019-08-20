@@ -1,24 +1,26 @@
 package it.unibo.modularcheckers.model;
 
-import it.unibo.modularcheckers.model.move.Move;
-import it.unibo.modularcheckers.util.LocalFilesUtils;
-
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.io.Serializable;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+import it.unibo.modularcheckers.model.move.Move;
+import it.unibo.modularcheckers.util.LocalFilesUtils;
+
 /**
  * Tracks all of the movements in the game.
  */
-public class History {
+public class History implements Serializable {
 
+    private static final long serialVersionUID = -5202543937802148522L;
     private final List<Move> actions;
     private int currentMove;
 
@@ -71,7 +73,7 @@ public class History {
     /**
      * Inserts the move in the index, destroying every Move done afterwards.
      *
-     * @param move move to be added to the list
+     * @param move  move to be added to the list
      * @param index index of the list where the move should be inserted
      */
     public void setMove(final Move move, final int index) {
@@ -129,11 +131,9 @@ public class History {
      * Deletes from list and returns the last move removed.
      *
      * @return the last move that has been removed
-
-    public Move undoLastMove() {
-        final Move m = new MoveImpl(this.actions.remove(this.actions.size() - 1).getSteps());
-        this.currentMove--;
-        return m;
-    }
-    */
+     * 
+     *         public Move undoLastMove() { final Move m = new
+     *         MoveImpl(this.actions.remove(this.actions.size() - 1).getSteps());
+     *         this.currentMove--; return m; }
+     */
 }

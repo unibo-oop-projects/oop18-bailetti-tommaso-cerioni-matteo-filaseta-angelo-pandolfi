@@ -9,6 +9,8 @@ import java.util.List;
  */
 public class MoveImpl implements Move {
 
+    private static final long serialVersionUID = 5027321220146050359L;
+
     private final List<Step> stepList;
 
     /**
@@ -31,7 +33,7 @@ public class MoveImpl implements Move {
      */
     @Override
     public List<Step> getSteps() {
-       return Collections.unmodifiableList(stepList);
+        return Collections.unmodifiableList(stepList);
     }
 
     /**

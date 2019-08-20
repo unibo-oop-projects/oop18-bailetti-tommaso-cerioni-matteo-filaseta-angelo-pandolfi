@@ -41,7 +41,7 @@ public class StepTreeFilterTest {
      */
     @Test
     public void testNoChange() {
-        Chessboard board = new ChessboardImpl();
+        final Chessboard board = new ChessboardImpl();
         board.getBlock(new Coordinate(2, 0)).setPiece(new Man(Color.WHITE));
         board.getBlock(new Coordinate(4, 0)).setPiece(new Man(Color.WHITE));
         assertEquals("No changes between the builded and the filtered", unfilteredMap(board), filteredMap(board));
@@ -52,7 +52,7 @@ public class StepTreeFilterTest {
      */
     @Test
     public void testDeleteSimpleEat() {
-        Chessboard board = new ChessboardImpl();
+        final Chessboard board = new ChessboardImpl();
         board.getBlock(new Coordinate(2, 0)).setPiece(new Man(Color.WHITE));
         board.getBlock(new Coordinate(3, 1)).setPiece(new Man(Color.BLACK));
         assertNotEquals("No changes between the builded and the filtered", unfilteredMap(board), filteredMap(board));
@@ -63,7 +63,7 @@ public class StepTreeFilterTest {
      */
     @Test
     public void testKingFilterPriority() {
-        Chessboard board = new ChessboardImpl();
+        final Chessboard board = new ChessboardImpl();
         board.getBlock(new Coordinate(4, 0)).setPiece(new King(Color.BLACK));
         board.getBlock(new Coordinate(5, 7)).setPiece(new Man(Color.BLACK));
         board.getBlock(new Coordinate(0, 0)).setPiece(new Man(Color.WHITE));
@@ -76,7 +76,7 @@ public class StepTreeFilterTest {
      */
     @Test
     public void testManConsecutiveEat() {
-        Chessboard board = new ChessboardImpl();
+        final Chessboard board = new ChessboardImpl();
         board.getBlock(new Coordinate(2, 0)).setPiece(new Man(Color.WHITE));
         board.getBlock(new Coordinate(3, 1)).setPiece(new Man(Color.BLACK));
         board.getBlock(new Coordinate(5, 3)).setPiece(new Man(Color.BLACK));
@@ -88,7 +88,7 @@ public class StepTreeFilterTest {
      */
     @Test
     public void testManConsecutiveEatPriority() {
-        Chessboard board = new ChessboardImpl();
+        final Chessboard board = new ChessboardImpl();
         board.getBlock(new Coordinate(2, 0)).setPiece(new Man(Color.WHITE));
         board.getBlock(new Coordinate(3, 1)).setPiece(new Man(Color.BLACK));
         board.getBlock(new Coordinate(5, 3)).setPiece(new Man(Color.BLACK));
@@ -99,7 +99,8 @@ public class StepTreeFilterTest {
         factory.addValue(new StepImpl(new Coordinate(6, 4), new Pair<>(new Coordinate(5, 3), new Man(Color.BLACK))));
         final Tree<Step> expectedTree = factory.returnTree();
         assertNotEquals("One Step is deleted.", unfilteredMap(board), filteredMap(board));
-        assertEquals(expectedTree, filteredMap(board).values().stream().findFirst().get());
+        assertEquals("The expected tree and the filtered are different", expectedTree,
+                filteredMap(board).values().stream().findFirst().get());
     }
 
     /**
@@ -107,7 +108,7 @@ public class StepTreeFilterTest {
      */
     @Test
     public void testKingConsecutiveEatPriority() {
-        Chessboard board = new ChessboardImpl();
+        final Chessboard board = new ChessboardImpl();
         board.getBlock(new Coordinate(2, 0)).setPiece(new King(Color.WHITE));
         board.getBlock(new Coordinate(3, 1)).setPiece(new Man(Color.BLACK));
         board.getBlock(new Coordinate(5, 3)).setPiece(new Man(Color.BLACK));
@@ -118,7 +119,8 @@ public class StepTreeFilterTest {
         factory.addValue(new StepImpl(new Coordinate(6, 4), new Pair<>(new Coordinate(5, 3), new Man(Color.BLACK))));
         final Tree<Step> expectedTree = factory.returnTree();
         assertNotEquals("One Step is deleted.", unfilteredMap(board), filteredMap(board));
-        assertEquals(expectedTree, filteredMap(board).values().stream().findFirst().get());
+        assertEquals("The expected tree and the filtered one are different", expectedTree,
+                filteredMap(board).values().stream().findFirst().get());
 
     }
 
@@ -127,7 +129,7 @@ public class StepTreeFilterTest {
      */
     @Test
     public void testKingCircularEat() {
-        Chessboard board = new ChessboardImpl();
+        final Chessboard board = new ChessboardImpl();
         board.getBlock(new Coordinate(2, 2)).setPiece(new King(Color.WHITE));
         board.getBlock(new Coordinate(3, 1)).setPiece(new Man(Color.BLACK));
         board.getBlock(new Coordinate(3, 3)).setPiece(new Man(Color.BLACK));
@@ -140,7 +142,7 @@ public class StepTreeFilterTest {
         factory.addValue(new StepImpl(new Coordinate(4, 0), new Pair<>(new Coordinate(5, 1), new Man(Color.BLACK))));
         factory.goToNextChild();
         factory.addValue(new StepImpl(new Coordinate(2, 2), new Pair<>(new Coordinate(3, 1), new Man(Color.BLACK))));
-        Tree<Step> firstEat = factory.returnTree();
+        final Tree<Step> firstEat = factory.returnTree();
         factory.startNewTree(
                 new StepImpl(new Coordinate(4, 0), new Pair<>(new Coordinate(3, 1), new Man(Color.BLACK))));
         factory.addValue(new StepImpl(new Coordinate(6, 2), new Pair<>(new Coordinate(5, 1), new Man(Color.BLACK))));
@@ -148,8 +150,8 @@ public class StepTreeFilterTest {
         factory.addValue(new StepImpl(new Coordinate(4, 4), new Pair<>(new Coordinate(5, 3), new Man(Color.BLACK))));
         factory.goToNextChild();
         factory.addValue(new StepImpl(new Coordinate(2, 2), new Pair<>(new Coordinate(3, 3), new Man(Color.BLACK))));
-        Tree<Step> secondEat = factory.returnTree();
-        Tree<Step> completeTree = new TreeImpl<Step>(new StepImpl(new Coordinate(2, 2)),
+        final Tree<Step> secondEat = factory.returnTree();
+        final Tree<Step> completeTree = new TreeImpl<Step>(new StepImpl(new Coordinate(2, 2)),
                 Arrays.asList(firstEat, secondEat));
 
         assertEquals("The filtered map is not like the expected.", completeTree,
@@ -161,7 +163,7 @@ public class StepTreeFilterTest {
      */
     @Test
     public void testKingEatWhereMoreKingsAreEaten() {
-        Chessboard board = new ChessboardImpl();
+        final Chessboard board = new ChessboardImpl();
         board.getBlock(new Coordinate(4, 0)).setPiece(new King(Color.WHITE));
         board.getBlock(new Coordinate(3, 1)).setPiece(new King(Color.BLACK));
         board.getBlock(new Coordinate(1, 3)).setPiece(new King(Color.BLACK));
@@ -173,7 +175,8 @@ public class StepTreeFilterTest {
         factory.addValue(new StepImpl(new Coordinate(0, 4), new Pair<>(new Coordinate(1, 3), new King(Color.BLACK))));
         final Tree<Step> completeTree = factory.returnTree();
         assertNotEquals("A branch is deleted", unfilteredMap(board), filteredMap(board));
-        assertEquals(completeTree, filteredMap(board).values().stream().findFirst().get());
+        assertEquals("The expected tree and the filtered one are different", completeTree,
+                filteredMap(board).values().stream().findFirst().get());
     }
 
     /**
@@ -181,7 +184,7 @@ public class StepTreeFilterTest {
      */
     @Test
     public void testKingEatWhenKingIsFirst() {
-        Chessboard board = new ChessboardImpl();
+        final Chessboard board = new ChessboardImpl();
         board.getBlock(new Coordinate(4, 0)).setPiece(new King(Color.WHITE));
         board.getBlock(new Coordinate(3, 1)).setPiece(new King(Color.BLACK));
         board.getBlock(new Coordinate(1, 3)).setPiece(new Man(Color.BLACK));
@@ -191,9 +194,10 @@ public class StepTreeFilterTest {
         factory.addValue(new StepImpl(new Coordinate(2, 2), new Pair<>(new Coordinate(3, 1), new King(Color.BLACK))));
         factory.goToNextChild();
         factory.addValue(new StepImpl(new Coordinate(0, 4), new Pair<>(new Coordinate(1, 3), new Man(Color.BLACK))));
-        Tree<Step> exactTree = factory.returnTree();
+        final Tree<Step> exactTree = factory.returnTree();
         assertNotEquals(unfilteredMap(board), filteredMap(board));
-        assertEquals(exactTree, filteredMap(board).values().stream().findFirst().get());
+        assertEquals("The expected tree and the filtered one are different", exactTree,
+                filteredMap(board).values().stream().findFirst().get());
     }
 
     /////////////////////

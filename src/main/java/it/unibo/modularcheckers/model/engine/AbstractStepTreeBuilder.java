@@ -18,9 +18,9 @@ public abstract class AbstractStepTreeBuilder implements StepTreeBuilder {
     private Piece piece;
     private Coordinate coordinate;
 
-
     /**
      * Convert the relative moveset to the absolute Tree of step.
+     * 
      * @return the absolute Tree of step
      */
     protected abstract Tree<Step> generateTreeStep();
@@ -34,7 +34,7 @@ public abstract class AbstractStepTreeBuilder implements StepTreeBuilder {
         this.coordinate = coordinate;
         this.block = chessboard.getBlock(coordinate);
 
-        Optional<Piece> optionalPiece = this.block.getPiece();
+        final Optional<Piece> optionalPiece = this.block.getPiece();
         if (!optionalPiece.isPresent()) {
             throw new IllegalStateException();
         }
@@ -45,6 +45,7 @@ public abstract class AbstractStepTreeBuilder implements StepTreeBuilder {
 
     /**
      * Get the chessboard.
+     * 
      * @return the chessboard
      */
     protected Chessboard getChessboard() {
@@ -53,6 +54,7 @@ public abstract class AbstractStepTreeBuilder implements StepTreeBuilder {
 
     /**
      * Get the selected block.
+     * 
      * @return the selected block
      */
     protected Block getBlock() {
@@ -61,6 +63,7 @@ public abstract class AbstractStepTreeBuilder implements StepTreeBuilder {
 
     /**
      * Get the piece over the block.
+     * 
      * @return the piece over the block
      */
     protected Piece getPiece() {
@@ -69,6 +72,7 @@ public abstract class AbstractStepTreeBuilder implements StepTreeBuilder {
 
     /**
      * Get thecoordinate of the block.
+     * 
      * @return the coordinate of the block
      */
     protected Coordinate getCoordinate() {

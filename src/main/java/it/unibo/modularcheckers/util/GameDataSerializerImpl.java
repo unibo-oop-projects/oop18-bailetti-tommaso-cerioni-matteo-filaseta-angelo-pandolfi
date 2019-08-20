@@ -25,7 +25,7 @@ public class GameDataSerializerImpl implements GameDataSerializer {
 
     // CHECKSTYLE: MagicNumber OFF
     private static Chessboard initCheckersChessboard() {
-        Chessboard board = new ChessboardImpl();
+        final Chessboard board = new ChessboardImpl();
         board.getBlock(new Coordinate(0, 0)).setPiece(new Man(Color.WHITE));
         board.getBlock(new Coordinate(2, 0)).setPiece(new Man(Color.WHITE));
         board.getBlock(new Coordinate(4, 0)).setPiece(new Man(Color.WHITE));
@@ -59,7 +59,7 @@ public class GameDataSerializerImpl implements GameDataSerializer {
      */
     @Override
     public void serializeColors() {
-        List<Color> colors = new ArrayList<>();
+        final List<Color> colors = new ArrayList<>();
         colors.add(0, Color.WHITE);
         colors.add(1, Color.BLACK);
         try {
@@ -77,7 +77,7 @@ public class GameDataSerializerImpl implements GameDataSerializer {
      */
     @Override
     public void serializeCheckersBoard() {
-        Chessboard cb = initCheckersChessboard();
+        final Chessboard cb = initCheckersChessboard();
         try {
             openStreams(ConfPathHelper.getCheckersPath().toURI());
             outStr.writeObject(cb);
