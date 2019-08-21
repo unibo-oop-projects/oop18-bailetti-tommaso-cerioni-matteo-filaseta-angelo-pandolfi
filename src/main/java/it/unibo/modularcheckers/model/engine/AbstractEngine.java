@@ -94,9 +94,48 @@ public abstract class AbstractEngine implements Engine {
     /**
      * {@inheritDoc}
      */
+    public boolean isMoveInProgress() {
+        return moveInProgress;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public final Player getActualPlayer() {
         return getPlayers().get(getActualTurn());
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Chessboard getLogicBoard() {
+        return logicBoard;
+    }
+
+    /**
+     * This method is called to know who's turn is it.
+     *
+     * @return The Color that has to do the move in the turn in which this method is
+     *         called.
+     */
+    public final Color getActualTurn() {
+        return this.turnSequence.getActualTurn();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public final GameStatus getStatus() {
+        return status;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public Set<Player> getWinners() {
+        return winners;
     }
 
     /**
@@ -368,14 +407,6 @@ public abstract class AbstractEngine implements Engine {
      */
 
     /**
-     * {@inheritDoc}
-     */
-    @Override
-    public Chessboard getLogicBoard() {
-        return logicBoard;
-    }
-
-    /**
      * @return the history
      */
     protected History getHistory() {
@@ -422,23 +453,6 @@ public abstract class AbstractEngine implements Engine {
     }
 
     /**
-     * This method is called to know who's turn is it.
-     *
-     * @return The Color that has to do the move in the turn in which this method is
-     *         called.
-     */
-    public final Color getActualTurn() {
-        return this.turnSequence.getActualTurn();
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public final GameStatus getStatus() {
-        return status;
-    }
-
-    /**
      * @param status the updated status.
      */
     protected final void setStatus(final GameStatus status) {
@@ -450,20 +464,6 @@ public abstract class AbstractEngine implements Engine {
      */
     protected MoveFactory getMoveFactory() {
         return moveFactory;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public Set<Player> getWinners() {
-        return winners;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    public boolean isMoveInProgress() {
-        return moveInProgress;
     }
 
     /**
