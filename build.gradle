@@ -4,6 +4,11 @@ plugins {
     id 'application'
 }
 
+compileJava {
+    targetCompatibility = 1.8
+    sourceCompatibility = 1.8
+}
+
 mainClassName = 'it.unibo.modularcheckers.App'
 
 dependencies {
@@ -14,4 +19,14 @@ dependencies {
 
 repositories {
     jcenter()
+}
+
+jar {
+    manifest {
+        attributes "Main-Class": "it.unibo.modularcheckers.App"
+    }
+
+    from {
+        configurations.compile.collect { it.isDirectory() ? it : zipTree(it) }
+    }
 }
