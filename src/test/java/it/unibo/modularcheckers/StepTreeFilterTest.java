@@ -20,9 +20,9 @@ import it.unibo.modularcheckers.model.Pair;
 import it.unibo.modularcheckers.model.engine.StepTreeBuilder;
 import it.unibo.modularcheckers.model.move.Step;
 import it.unibo.modularcheckers.model.move.StepImpl;
-import it.unibo.modularcheckers.model.move.StepTreeFactoryImpl;
+import it.unibo.modularcheckers.model.move.StepTreeBuilderImpl;
 import it.unibo.modularcheckers.model.move.Tree;
-import it.unibo.modularcheckers.model.move.TreeFactory;
+import it.unibo.modularcheckers.model.move.TreeBuilder;
 import it.unibo.modularcheckers.model.move.TreeImpl;
 import it.unibo.modularcheckers.model.moveset.CheckersStepTreeFilter;
 import it.unibo.modularcheckers.model.moveset.StepTreeFilter;
@@ -34,7 +34,7 @@ public class StepTreeFilterTest {
 
     private final StepTreeBuilder treeBuilder = new CheckersStepTreeBuilder(Color.BLACK);
     private final StepTreeFilter treeFilter = new CheckersStepTreeFilter();
-    private final TreeFactory<Step> factory = new StepTreeFactoryImpl();
+    private final TreeBuilder<Step> factory = new StepTreeBuilderImpl();
 
     /**
      * Test the map that doesn't need to be filtered.

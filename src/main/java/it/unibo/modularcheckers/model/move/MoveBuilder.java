@@ -1,9 +1,9 @@
 package it.unibo.modularcheckers.model.move;
 
 /**
- * Factory to create moves.
+ * Builder to create moves.
  */
-public interface MoveFactory extends BaseConstructionFactory<Step> {
+public interface MoveBuilder extends BaseCollectableBuilder<Step> {
 
     /**
      * Return the move built.

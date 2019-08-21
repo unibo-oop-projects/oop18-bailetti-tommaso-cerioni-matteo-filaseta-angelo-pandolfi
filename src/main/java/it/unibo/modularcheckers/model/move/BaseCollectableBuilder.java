@@ -1,15 +1,15 @@
 package it.unibo.modularcheckers.model.move;
 
 /**
- * Interface containing basic methods of evevry factory. Every new Factory must
- * implements this interface.
+ * Interface containing basic methods of every builder for collectable classes.
+ * Every new builder for collectable classes must implements this interface.
  * 
  * @param <X> the generic value of the factory.
  */
-public interface BaseConstructionFactory<X> {
+public interface BaseCollectableBuilder<X> {
 
     /**
-     * Add a value to the factory.
+     * Add a value to the builder.
      * 
      * @param value the value to add.
      */

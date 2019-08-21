@@ -21,8 +21,8 @@ import it.unibo.modularcheckers.model.Pair;
 import it.unibo.modularcheckers.model.Player;
 import it.unibo.modularcheckers.model.TurnIterator;
 import it.unibo.modularcheckers.model.TurnIteratorSequential;
-import it.unibo.modularcheckers.model.move.MoveFactory;
-import it.unibo.modularcheckers.model.move.MoveFactoryImpl;
+import it.unibo.modularcheckers.model.move.MoveBuilder;
+import it.unibo.modularcheckers.model.move.MoveBuilderImpl;
 import it.unibo.modularcheckers.model.move.Step;
 import it.unibo.modularcheckers.model.move.Tree;
 import it.unibo.modularcheckers.model.piece.Piece;
@@ -32,6 +32,7 @@ import it.unibo.modularcheckers.model.piece.Piece;
  * rule-set.
  *
  */
+
 public abstract class AbstractEngine implements Engine {
     /** The board situation. */
     private final Chessboard logicBoard;
@@ -45,8 +46,8 @@ public abstract class AbstractEngine implements Engine {
     private final Map<Color, List<Piece>> piecesRemoved;
     /** The turns sequence. */
     private final TurnIterator turnSequence;
-    /** Move Factory to insert moves in History. */
-    private final MoveFactory moveFactory;
+    /** Move Builder to insert moves in History. */
+    private final MoveBuilder moveBuilder;
     /**
      * Contains the Player that won, the players that tied, or nothing is game is
      * still in progress.
@@ -82,7 +83,7 @@ public abstract class AbstractEngine implements Engine {
         this.alivePlayers = playerList.stream().collect(Collectors.toSet());
         this.piecesRemoved = colorList.stream().collect(Collectors.toMap(c -> c, c -> new ArrayList<>()));
         this.turnSequence = new TurnIteratorSequential(colorList);
-        this.moveFactory = new MoveFactoryImpl();
+        this.moveBuilder = new MoveBuilderImpl();
         this.winners = new HashSet<>();
         this.setStatus(GameStatus.NOT_IN_PROGRESS);
         this.allStepTrees = new HashMap<>();
@@ -205,9 +206,9 @@ public abstract class AbstractEngine implements Engine {
         this.coordinateOfLastPieceMoved = Optional.of(endCoord);
         // Replace pieces if needed.
         replacePieces();
-        // Add the two steps to the move factory.
-        getMoveFactory().addValue(steps.getX());
-        getMoveFactory().addValue(steps.getY());
+        // Add the two steps to the move builder.
+        getMoveBuilder().addValue(steps.getX());
+        getMoveBuilder().addValue(steps.getY());
         if (!getStepTreeFromCoord(oldCoord).get().getChildren().isEmpty()) {
             // The move is now in progress.
             setMoveInProgress(true);
@@ -225,8 +226,8 @@ public abstract class AbstractEngine implements Engine {
     @Override
     public void moveFinished() {
         setMoveInProgress(false);
-        getHistory().setMove(getMoveFactory().returnMove());
-        getMoveFactory().reset();
+        getHistory().setMove(getMoveBuilder().returnMove());
+        getMoveBuilder().reset();
         nextTurn();
     }
 
@@ -460,10 +461,10 @@ public abstract class AbstractEngine implements Engine {
     }
 
     /**
-     * @return the move factory.
+     * @return the move builder.
      */
-    protected MoveFactory getMoveFactory() {
-        return moveFactory;
+    protected MoveBuilder getMoveBuilder() {
+        return moveBuilder;
     }
 
     /**

@@ -6,16 +6,16 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
- * Simple implementation for MoveFactory.
+ * Simple implementation for MoveBuilder.
  */
-public class MoveFactoryImpl implements MoveFactory {
+public class MoveBuilderImpl implements MoveBuilder {
 
     private final Set<Step> stepOrderedSet;
 
     /**
      * Constructor to initialize the set.
      */
-    public MoveFactoryImpl() {
+    public MoveBuilderImpl() {
         this.stepOrderedSet = new LinkedHashSet<>();
     }
 

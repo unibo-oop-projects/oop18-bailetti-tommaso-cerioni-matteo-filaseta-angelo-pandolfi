@@ -15,15 +15,15 @@ import it.unibo.modularcheckers.model.Pair;
 import it.unibo.modularcheckers.model.engine.StepTreeBuilder;
 import it.unibo.modularcheckers.model.move.Step;
 import it.unibo.modularcheckers.model.move.StepImpl;
-import it.unibo.modularcheckers.model.move.StepTreeFactoryImpl;
+import it.unibo.modularcheckers.model.move.StepTreeBuilderImpl;
 import it.unibo.modularcheckers.model.move.Tree;
-import it.unibo.modularcheckers.model.move.TreeFactory;
+import it.unibo.modularcheckers.model.move.TreeBuilder;
 
 /** Test for StepTreeBuilder. **/
 public class StepTreeBuilderTest {
 
     private final StepTreeBuilder builder = new CheckersStepTreeBuilder(Color.BLACK);
-    private final TreeFactory<Step> treeFact = new StepTreeFactoryImpl();
+    private final TreeBuilder<Step> treeFact = new StepTreeBuilderImpl();
 
     // CHECKSTYLE: MagicNumber OFF
 

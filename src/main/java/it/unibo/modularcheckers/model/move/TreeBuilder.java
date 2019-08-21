@@ -1,11 +1,11 @@
 package it.unibo.modularcheckers.model.move;
 
 /**
- * A basic factory to create Trees of Steps.
+ * A basic builder to create Trees of Steps.
  * 
- * @param <X> the generic type for the Tree factory construction
+ * @param <X> the generic type for the Tree builder.
  */
-public interface TreeFactory<X> extends BaseConstructionFactory<X> {
+public interface TreeBuilder<X> extends BaseCollectableBuilder<X> {
 
     /**
      * After calling this method, the steps added using the method addValue will be

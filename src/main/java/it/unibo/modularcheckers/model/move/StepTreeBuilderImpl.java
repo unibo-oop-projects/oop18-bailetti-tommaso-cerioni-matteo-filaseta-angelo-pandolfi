@@ -5,9 +5,9 @@ import java.util.List;
 import java.util.Queue;
 
 /**
- * Tree Factory Implementation (specific for Step Class).
+ * Tree Builder Implementation (specific for Step Class).
  */
-public class StepTreeFactoryImpl implements TreeFactory<Step> {
+public class StepTreeBuilderImpl implements TreeBuilder<Step> {
 
     private Tree<Step> treeToReturn;
     private final Queue<Tree<Step>> treesInserted;
@@ -15,7 +15,7 @@ public class StepTreeFactoryImpl implements TreeFactory<Step> {
     /**
      * Sole constructor.
      */
-    public StepTreeFactoryImpl() {
+    public StepTreeBuilderImpl() {
         super();
         this.treesInserted = new LinkedList<>();
     }
