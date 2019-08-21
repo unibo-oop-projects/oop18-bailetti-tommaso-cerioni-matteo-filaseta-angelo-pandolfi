@@ -1,7 +1,6 @@
 package it.unibo.modularcheckers.model.move;
 
 import java.util.Collections;
-import java.util.Iterator;
 import java.util.List;
 
 /**
@@ -18,14 +17,6 @@ public class MoveImpl implements Move {
      */
     public MoveImpl(final List<Step> stepList) {
         this.stepList = stepList;
-    }
-
-    /**
-     * @return an iterator for the move.
-     */
-    @Override
-    public Iterator<Step> iterator() {
-        return stepList.iterator();
     }
 
     /**

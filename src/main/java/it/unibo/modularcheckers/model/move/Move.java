@@ -8,7 +8,7 @@ import java.util.List;
  * of the piece moving. The following contains all the coordinate where the
  * piece is going.
  */
-public interface Move extends Iterable<Step>, Serializable {
+public interface Move extends Serializable {
 
     /**
      * Get a list containing all the steps done in a move.
