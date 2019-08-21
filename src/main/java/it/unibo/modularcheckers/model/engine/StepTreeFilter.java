@@ -1,4 +1,4 @@
-package it.unibo.modularcheckers.model.moveset;
+package it.unibo.modularcheckers.model.engine;
 
 import java.util.Map;
 

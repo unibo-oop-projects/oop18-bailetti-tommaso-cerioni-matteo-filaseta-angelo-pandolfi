@@ -15,10 +15,9 @@ import it.unibo.modularcheckers.model.Player;
 import it.unibo.modularcheckers.model.engine.AbstractEngine;
 import it.unibo.modularcheckers.model.engine.GameStatus;
 import it.unibo.modularcheckers.model.engine.StepTreeBuilder;
+import it.unibo.modularcheckers.model.engine.StepTreeFilter;
 import it.unibo.modularcheckers.model.move.Step;
 import it.unibo.modularcheckers.model.move.Tree;
-import it.unibo.modularcheckers.model.moveset.CheckersStepTreeFilter;
-import it.unibo.modularcheckers.model.moveset.StepTreeFilter;
 import it.unibo.modularcheckers.model.piece.PieceType;
 import it.unibo.modularcheckers.util.GameDataDeserializer;
 

@@ -1,4 +1,4 @@
-package it.unibo.modularcheckers.model.moveset;
+package it.unibo.modularcheckers.checkers.model.engine;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -10,6 +10,7 @@ import com.google.common.base.Optional;
 
 import it.unibo.modularcheckers.model.Color;
 import it.unibo.modularcheckers.model.Coordinate;
+import it.unibo.modularcheckers.model.engine.AbstractStepTreeFilter;
 import it.unibo.modularcheckers.model.move.Step;
 import it.unibo.modularcheckers.model.move.Tree;
 import it.unibo.modularcheckers.model.piece.PieceType;

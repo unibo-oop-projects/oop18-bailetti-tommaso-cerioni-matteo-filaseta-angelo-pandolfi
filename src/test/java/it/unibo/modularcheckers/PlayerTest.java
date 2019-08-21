@@ -55,7 +55,7 @@ public class PlayerTest {
      */
     @Test
     public void botSelectRandomPiece() {
-        final BotPlayer p0 = new RandomPlayer("Mario");
+        final BotPlayer p0 = new RandomPlayer("Gennaro");
         final Chessboard board = new ChessboardImpl();
         final Set<Coordinate> movable = new HashSet<>();
         for (int i = 0; i < INSERTIONS; i++) {
@@ -72,13 +72,13 @@ public class PlayerTest {
      */
     @Test
     public void botMoveRandom() {
-        final BotPlayer p0 = new RandomPlayer("Mario");
+        final BotPlayer p0 = new RandomPlayer("Gandalf");
         final Chessboard board = new ChessboardImpl();
         final List<Step> steps = new ArrayList<>();
         for (int i = 0; i < INSERTIONS; i++) {
             steps.add(new StepImpl(factory.next()));
         }
-        List<Coordinate> stepsCoord = steps.stream().map(s -> s.getCoordinate()).collect(Collectors.toList());
+        final List<Coordinate> stepsCoord = steps.stream().map(s -> s.getCoordinate()).collect(Collectors.toList());
         for (int i = 0; i < INSERTIONS; i++) {
             final Coordinate chosenCoord = p0.chooseStep(board, steps);
             assertTrue("Player can choose steps that can't choose", stepsCoord.contains(chosenCoord));

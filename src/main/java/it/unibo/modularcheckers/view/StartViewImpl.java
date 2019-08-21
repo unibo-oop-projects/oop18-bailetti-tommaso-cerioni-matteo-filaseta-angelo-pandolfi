@@ -87,6 +87,8 @@ public class StartViewImpl extends View {
         bagConstraints.ipady = COLUMNS;
         base.add(lblTitle, bagConstraints);
 
+        // NOTE: Magic numbers here are needed to create the grid view correctly
+        // CHECKSTYLE: MagicNumber OFF
         bagConstraints.ipady = 0;
         bagConstraints.gridy = 1;
         base.add(gameSelection, bagConstraints);
@@ -103,6 +105,7 @@ public class StartViewImpl extends View {
         base.add(btnNewGame, bagConstraints);
 
         bagConstraints.gridy = 5;
+        // CHECKSTYLE: MagicNumber ON
         base.add(btnExit, bagConstraints);
 
         this.add(base);

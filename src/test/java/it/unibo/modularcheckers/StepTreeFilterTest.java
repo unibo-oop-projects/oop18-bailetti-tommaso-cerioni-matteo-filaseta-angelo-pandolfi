@@ -10,6 +10,7 @@ import java.util.stream.Collectors;
 import org.junit.Test;
 
 import it.unibo.modularcheckers.checkers.model.engine.CheckersStepTreeBuilder;
+import it.unibo.modularcheckers.checkers.model.engine.CheckersStepTreeFilter;
 import it.unibo.modularcheckers.checkers.model.piece.King;
 import it.unibo.modularcheckers.checkers.model.piece.Man;
 import it.unibo.modularcheckers.model.Chessboard;
@@ -18,23 +19,22 @@ import it.unibo.modularcheckers.model.Color;
 import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.Pair;
 import it.unibo.modularcheckers.model.engine.StepTreeBuilder;
+import it.unibo.modularcheckers.model.engine.StepTreeFilter;
 import it.unibo.modularcheckers.model.move.Step;
 import it.unibo.modularcheckers.model.move.StepImpl;
 import it.unibo.modularcheckers.model.move.StepTreeBuilderImpl;
 import it.unibo.modularcheckers.model.move.Tree;
 import it.unibo.modularcheckers.model.move.TreeBuilder;
 import it.unibo.modularcheckers.model.move.TreeImpl;
-import it.unibo.modularcheckers.model.moveset.CheckersStepTreeFilter;
-import it.unibo.modularcheckers.model.moveset.StepTreeFilter;
 
 /**
  * Basic class test for StepTreeFilter. CHECKSTYLE: MagicNumber OFF
  */
 public class StepTreeFilterTest {
 
-    private final StepTreeBuilder treeBuilder = new CheckersStepTreeBuilder(Color.BLACK);
+    private final StepTreeBuilder checkTreeBuilder = new CheckersStepTreeBuilder(Color.BLACK);
     private final StepTreeFilter treeFilter = new CheckersStepTreeFilter();
-    private final TreeBuilder<Step> factory = new StepTreeBuilderImpl();
+    private final TreeBuilder<Step> builder = new StepTreeBuilderImpl();
 
     /**
      * Test the map that doesn't need to be filtered.
@@ -93,11 +93,11 @@ public class StepTreeFilterTest {
         board.getBlock(new Coordinate(3, 1)).setPiece(new Man(Color.BLACK));
         board.getBlock(new Coordinate(5, 3)).setPiece(new Man(Color.BLACK));
         board.getBlock(new Coordinate(1, 1)).setPiece(new Man(Color.BLACK));
-        factory.startNewTree(new StepImpl(new Coordinate(2, 0)));
-        factory.addValue(new StepImpl(new Coordinate(4, 2), new Pair<>(new Coordinate(3, 1), new Man(Color.BLACK))));
-        factory.goToNextChild();
-        factory.addValue(new StepImpl(new Coordinate(6, 4), new Pair<>(new Coordinate(5, 3), new Man(Color.BLACK))));
-        final Tree<Step> expectedTree = factory.returnTree();
+        builder.startNewTree(new StepImpl(new Coordinate(2, 0)));
+        builder.addValue(new StepImpl(new Coordinate(4, 2), new Pair<>(new Coordinate(3, 1), new Man(Color.BLACK))));
+        builder.goToNextChild();
+        builder.addValue(new StepImpl(new Coordinate(6, 4), new Pair<>(new Coordinate(5, 3), new Man(Color.BLACK))));
+        final Tree<Step> expectedTree = builder.returnTree();
         assertNotEquals("One Step is deleted.", unfilteredMap(board), filteredMap(board));
         assertEquals("The expected tree and the filtered are different", expectedTree,
                 filteredMap(board).values().stream().findFirst().get());
@@ -113,11 +113,11 @@ public class StepTreeFilterTest {
         board.getBlock(new Coordinate(3, 1)).setPiece(new Man(Color.BLACK));
         board.getBlock(new Coordinate(5, 3)).setPiece(new Man(Color.BLACK));
         board.getBlock(new Coordinate(1, 1)).setPiece(new Man(Color.BLACK));
-        factory.startNewTree(new StepImpl(new Coordinate(2, 0)));
-        factory.addValue(new StepImpl(new Coordinate(4, 2), new Pair<>(new Coordinate(3, 1), new Man(Color.BLACK))));
-        factory.goToNextChild();
-        factory.addValue(new StepImpl(new Coordinate(6, 4), new Pair<>(new Coordinate(5, 3), new Man(Color.BLACK))));
-        final Tree<Step> expectedTree = factory.returnTree();
+        builder.startNewTree(new StepImpl(new Coordinate(2, 0)));
+        builder.addValue(new StepImpl(new Coordinate(4, 2), new Pair<>(new Coordinate(3, 1), new Man(Color.BLACK))));
+        builder.goToNextChild();
+        builder.addValue(new StepImpl(new Coordinate(6, 4), new Pair<>(new Coordinate(5, 3), new Man(Color.BLACK))));
+        final Tree<Step> expectedTree = builder.returnTree();
         assertNotEquals("One Step is deleted.", unfilteredMap(board), filteredMap(board));
         assertEquals("The expected tree and the filtered one are different", expectedTree,
                 filteredMap(board).values().stream().findFirst().get());
@@ -135,22 +135,22 @@ public class StepTreeFilterTest {
         board.getBlock(new Coordinate(3, 3)).setPiece(new Man(Color.BLACK));
         board.getBlock(new Coordinate(5, 1)).setPiece(new Man(Color.BLACK));
         board.getBlock(new Coordinate(5, 3)).setPiece(new Man(Color.BLACK));
-        factory.startNewTree(
+        builder.startNewTree(
                 new StepImpl(new Coordinate(4, 4), new Pair<>(new Coordinate(3, 3), new Man(Color.BLACK))));
-        factory.addValue(new StepImpl(new Coordinate(6, 2), new Pair<>(new Coordinate(5, 3), new Man(Color.BLACK))));
-        factory.goToNextChild();
-        factory.addValue(new StepImpl(new Coordinate(4, 0), new Pair<>(new Coordinate(5, 1), new Man(Color.BLACK))));
-        factory.goToNextChild();
-        factory.addValue(new StepImpl(new Coordinate(2, 2), new Pair<>(new Coordinate(3, 1), new Man(Color.BLACK))));
-        final Tree<Step> firstEat = factory.returnTree();
-        factory.startNewTree(
+        builder.addValue(new StepImpl(new Coordinate(6, 2), new Pair<>(new Coordinate(5, 3), new Man(Color.BLACK))));
+        builder.goToNextChild();
+        builder.addValue(new StepImpl(new Coordinate(4, 0), new Pair<>(new Coordinate(5, 1), new Man(Color.BLACK))));
+        builder.goToNextChild();
+        builder.addValue(new StepImpl(new Coordinate(2, 2), new Pair<>(new Coordinate(3, 1), new Man(Color.BLACK))));
+        final Tree<Step> firstEat = builder.returnTree();
+        builder.startNewTree(
                 new StepImpl(new Coordinate(4, 0), new Pair<>(new Coordinate(3, 1), new Man(Color.BLACK))));
-        factory.addValue(new StepImpl(new Coordinate(6, 2), new Pair<>(new Coordinate(5, 1), new Man(Color.BLACK))));
-        factory.goToNextChild();
-        factory.addValue(new StepImpl(new Coordinate(4, 4), new Pair<>(new Coordinate(5, 3), new Man(Color.BLACK))));
-        factory.goToNextChild();
-        factory.addValue(new StepImpl(new Coordinate(2, 2), new Pair<>(new Coordinate(3, 3), new Man(Color.BLACK))));
-        final Tree<Step> secondEat = factory.returnTree();
+        builder.addValue(new StepImpl(new Coordinate(6, 2), new Pair<>(new Coordinate(5, 1), new Man(Color.BLACK))));
+        builder.goToNextChild();
+        builder.addValue(new StepImpl(new Coordinate(4, 4), new Pair<>(new Coordinate(5, 3), new Man(Color.BLACK))));
+        builder.goToNextChild();
+        builder.addValue(new StepImpl(new Coordinate(2, 2), new Pair<>(new Coordinate(3, 3), new Man(Color.BLACK))));
+        final Tree<Step> secondEat = builder.returnTree();
         final Tree<Step> completeTree = new TreeImpl<Step>(new StepImpl(new Coordinate(2, 2)),
                 Arrays.asList(firstEat, secondEat));
 
@@ -169,11 +169,11 @@ public class StepTreeFilterTest {
         board.getBlock(new Coordinate(1, 3)).setPiece(new King(Color.BLACK));
         board.getBlock(new Coordinate(5, 1)).setPiece(new Man(Color.BLACK));
         board.getBlock(new Coordinate(5, 3)).setPiece(new King(Color.BLACK));
-        factory.startNewTree(new StepImpl(new Coordinate(4, 0)));
-        factory.addValue(new StepImpl(new Coordinate(2, 2), new Pair<>(new Coordinate(3, 1), new King(Color.BLACK))));
-        factory.goToNextChild();
-        factory.addValue(new StepImpl(new Coordinate(0, 4), new Pair<>(new Coordinate(1, 3), new King(Color.BLACK))));
-        final Tree<Step> completeTree = factory.returnTree();
+        builder.startNewTree(new StepImpl(new Coordinate(4, 0)));
+        builder.addValue(new StepImpl(new Coordinate(2, 2), new Pair<>(new Coordinate(3, 1), new King(Color.BLACK))));
+        builder.goToNextChild();
+        builder.addValue(new StepImpl(new Coordinate(0, 4), new Pair<>(new Coordinate(1, 3), new King(Color.BLACK))));
+        final Tree<Step> completeTree = builder.returnTree();
         assertNotEquals("A branch is deleted", unfilteredMap(board), filteredMap(board));
         assertEquals("The expected tree and the filtered one are different", completeTree,
                 filteredMap(board).values().stream().findFirst().get());
@@ -190,11 +190,11 @@ public class StepTreeFilterTest {
         board.getBlock(new Coordinate(1, 3)).setPiece(new Man(Color.BLACK));
         board.getBlock(new Coordinate(5, 1)).setPiece(new Man(Color.BLACK));
         board.getBlock(new Coordinate(5, 3)).setPiece(new King(Color.BLACK));
-        factory.startNewTree(new StepImpl(new Coordinate(4, 0)));
-        factory.addValue(new StepImpl(new Coordinate(2, 2), new Pair<>(new Coordinate(3, 1), new King(Color.BLACK))));
-        factory.goToNextChild();
-        factory.addValue(new StepImpl(new Coordinate(0, 4), new Pair<>(new Coordinate(1, 3), new Man(Color.BLACK))));
-        final Tree<Step> exactTree = factory.returnTree();
+        builder.startNewTree(new StepImpl(new Coordinate(4, 0)));
+        builder.addValue(new StepImpl(new Coordinate(2, 2), new Pair<>(new Coordinate(3, 1), new King(Color.BLACK))));
+        builder.goToNextChild();
+        builder.addValue(new StepImpl(new Coordinate(0, 4), new Pair<>(new Coordinate(1, 3), new Man(Color.BLACK))));
+        final Tree<Step> exactTree = builder.returnTree();
         assertNotEquals(unfilteredMap(board), filteredMap(board));
         assertEquals("The expected tree and the filtered one are different", exactTree,
                 filteredMap(board).values().stream().findFirst().get());
@@ -207,7 +207,7 @@ public class StepTreeFilterTest {
     private Map<Coordinate, Tree<Step>> unfilteredMap(final Chessboard board) {
         return board.getBlocks().keySet().stream().filter(c -> board.getBlock(c).pieceExists())
                 .filter(c -> board.getBlock(c).getPiece().get().getColor().equals(Color.WHITE))
-                .collect(Collectors.toMap(c -> c, c -> treeBuilder.build(board, c)));
+                .collect(Collectors.toMap(c -> c, c -> checkTreeBuilder.build(board, c)));
     }
 
     private Map<Coordinate, Tree<Step>> filteredMap(final Chessboard board) {
