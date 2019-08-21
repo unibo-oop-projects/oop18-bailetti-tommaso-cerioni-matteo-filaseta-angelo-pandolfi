@@ -1,7 +1,5 @@
 package it.unibo.modularcheckers.util;
 
-import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.util.List;
@@ -24,13 +22,12 @@ public final class GameDataDeserializer {
      * @throws IOException when streams fail to open or close.
      * @return the deserialized list of colors.
      */
+    @SuppressWarnings("unchecked")
     public static List<Color> deserializeColor() throws IOException {
-        FileInputStream file = null;
         ObjectInputStream in = null;
         List<Color> colorList = null;
         try {
-            file = new FileInputStream(new File(ConfPathHelper.getColorsPath().toURI()));
-            in = new ObjectInputStream(file);
+            in = new ObjectInputStream(ConfPathHelper.getColorsPath());
             colorList = (List<Color>) in.readObject();
         } catch (IOException ex) {
             System.out.println("IOException is caught: " + ex.getMessage());
@@ -39,7 +36,7 @@ public final class GameDataDeserializer {
         } catch (Exception ex) {
             System.out.println("URI Malformed: " + ex.getMessage());
         } finally {
-            closeStreams(file, in);
+            closeStreams(in);
         }
         return colorList;
     }
@@ -51,12 +48,10 @@ public final class GameDataDeserializer {
      * @return the deserialized Chessboard.
      */
     public static Chessboard deserializeCheckersBoard() throws IOException {
-        FileInputStream file = null;
         ObjectInputStream in = null;
         Chessboard board = null;
         try {
-            file = new FileInputStream(new File(ConfPathHelper.getCheckersPath().toURI()));
-            in = new ObjectInputStream(file);
+            in = new ObjectInputStream(ConfPathHelper.getCheckersPath());
             board = (Chessboard) in.readObject();
         } catch (IOException ex) {
             System.out.println("IOException is caught: " + ex.getMessage());
@@ -65,14 +60,13 @@ public final class GameDataDeserializer {
         } catch (Exception ex) {
             System.out.println("URI Malformed: " + ex.getMessage());
         } finally {
-            closeStreams(file, in);
+            closeStreams(in);
         }
         return board;
     }
 
-    private static void closeStreams(final FileInputStream file, final ObjectInputStream in) throws IOException {
+    private static void closeStreams(final ObjectInputStream in) throws IOException {
         in.close();
-        file.close();
     }
 
 }

@@ -1,10 +1,8 @@
 package it.unibo.modularcheckers.util;
 
 import java.awt.image.BufferedImage;
-import java.io.File;
 import java.io.IOException;
-import java.net.URI;
-import java.net.URISyntaxException;
+import java.io.InputStream;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
@@ -39,13 +37,13 @@ public class SpriteSelector {
         Arrays.stream(GameType.values()).forEach(gameType -> {
             if (GameType.CHECKERS.equals(gameType)) {
                 try {
-                    final URI uri = getClass().getResource(BASE_URI + CHECKERS_URI).toURI();
-                    final BufferedImage bi = ImageIO.read(new File(uri));
+                    final InputStream inputStream = getClass().getResourceAsStream(BASE_URI + CHECKERS_URI);
+                    final BufferedImage bi = ImageIO.read(inputStream);
                     sprites.put(new Pair<>(PieceType.KING, Color.BLACK), new ImageIcon(bi.getSubimage(0, 0, CHECKERS_SPACING, CHECKERS_SPACING)));
                     sprites.put(new Pair<>(PieceType.MAN, Color.BLACK), new ImageIcon(bi.getSubimage(CHECKERS_SPACING, 0, CHECKERS_SPACING, CHECKERS_SPACING)));
                     sprites.put(new Pair<>(PieceType.MAN, Color.WHITE), new ImageIcon(bi.getSubimage(0, CHECKERS_SPACING, CHECKERS_SPACING, CHECKERS_SPACING)));
                     sprites.put(new Pair<>(PieceType.KING, Color.WHITE), new ImageIcon(bi.getSubimage(CHECKERS_SPACING, CHECKERS_SPACING, CHECKERS_SPACING, CHECKERS_SPACING)));
-                } catch (IOException | URISyntaxException e) {
+                } catch (IOException e) {
                     e.printStackTrace();
                 }
             }
