@@ -1,6 +1,6 @@
 package it.unibo.modularcheckers.util;
 
-import java.net.URL;
+import java.io.InputStream;
 
 /**
  * Contains the files name, used in Serialization to recover configuration
@@ -24,8 +24,8 @@ public final class ConfPathHelper {
      *
      * @return URL pointing the resource.
      */
-    public static URL getColorsPath() {
-        return ConfPathHelper.class.getResource(FILE_SEPARATOR + BASE_DIR + FILE_SEPARATOR
+    public static InputStream getColorsPath() {
+        return ConfPathHelper.class.getResourceAsStream(FILE_SEPARATOR + BASE_DIR + FILE_SEPARATOR
                 + COLORS_SERIALIZED + FILE_EXTENSION);
     }
 
@@ -34,8 +34,8 @@ public final class ConfPathHelper {
      *
      * @return URL pointing the resource.
      */
-    public static URL getCheckersPath() {
-        return ConfPathHelper.class.getResource(FILE_SEPARATOR + BASE_DIR + FILE_SEPARATOR
+    public static InputStream getCheckersPath() {
+        return ConfPathHelper.class.getResourceAsStream(FILE_SEPARATOR + BASE_DIR + FILE_SEPARATOR
                 + CHECKERS_SERIALIZED + FILE_EXTENSION);
     }
 
