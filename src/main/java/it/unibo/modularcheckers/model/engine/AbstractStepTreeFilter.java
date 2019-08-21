@@ -22,7 +22,7 @@ public abstract class AbstractStepTreeFilter implements StepTreeFilter {
      * {@inheritDoc}
      */
     @Override
-    public Map<Coordinate, Tree<Step>> filter(final Map<Coordinate, Tree<Step>> allStepTrees, final Chessboard board,
+    public final Map<Coordinate, Tree<Step>> filter(final Map<Coordinate, Tree<Step>> allStepTrees, final Chessboard board,
             final Color color) {
         this.stepTrees = new HashMap<Coordinate, Tree<Step>>(allStepTrees);
         setBoard(board);

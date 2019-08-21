@@ -29,7 +29,7 @@ public abstract class AbstractStepTreeCalculator implements StepTreeCalculator {
      * {@inheritDoc}
      */
     @Override
-    public Tree<Step> calc(final Chessboard chessboard, final Coordinate coordinate) {
+    public final Tree<Step> calc(final Chessboard chessboard, final Coordinate coordinate) {
         this.chessboard = chessboard;
         this.coordinate = coordinate;
         this.block = chessboard.getBlock(coordinate);
