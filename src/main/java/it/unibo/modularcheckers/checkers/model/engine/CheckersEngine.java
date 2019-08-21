@@ -14,7 +14,7 @@ import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.Player;
 import it.unibo.modularcheckers.model.engine.AbstractEngine;
 import it.unibo.modularcheckers.model.engine.GameStatus;
-import it.unibo.modularcheckers.model.engine.StepTreeBuilder;
+import it.unibo.modularcheckers.model.engine.StepTreeCalculator;
 import it.unibo.modularcheckers.model.engine.StepTreeFilter;
 import it.unibo.modularcheckers.model.move.Step;
 import it.unibo.modularcheckers.model.move.Tree;
@@ -34,7 +34,7 @@ public class CheckersEngine extends AbstractEngine {
 
     private final StepTreeFilter treeFilter;
 
-    private final StepTreeBuilder treeBuilder;
+    private final StepTreeCalculator treeCalculator;
 
     /** Max Number of moves before a Tie condition. */
     private static final int MOVES_BEFORE_TIE = 40;
@@ -49,7 +49,7 @@ public class CheckersEngine extends AbstractEngine {
     public CheckersEngine(final Chessboard logicBoard, final List<Color> colorList, final List<Player> playerList) {
         super(logicBoard, colorList, playerList);
         this.movesCounter = colorList.stream().collect(Collectors.toMap(c -> c, c -> 0));
-        this.treeBuilder = new CheckersStepTreeBuilder(colorList.get(1));
+        this.treeCalculator = new CheckersStepTreeCalculator(colorList.get(1));
         this.treeFilter = new CheckersStepTreeFilter();
     }
 
@@ -127,8 +127,8 @@ public class CheckersEngine extends AbstractEngine {
      * {@inheritDoc}
      */
     @Override
-    protected Tree<Step> buildTree(final Coordinate coord) {
-        return treeBuilder.build(getLogicBoard(), coord);
+    protected Tree<Step> calcTree(final Coordinate coord) {
+        return treeCalculator.calc(getLogicBoard(), coord);
     }
 
     /**

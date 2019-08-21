@@ -288,7 +288,7 @@ public abstract class AbstractEngine implements Engine {
      * @param coord the coordinate of the piece.
      * @return the Tree of Step of the selected Piece.
      */
-    protected abstract Tree<Step> buildTree(Coordinate coord);
+    protected abstract Tree<Step> calcTree(Coordinate coord);
 
     /**
      * Filter the map in the sub-class.
@@ -329,7 +329,7 @@ public abstract class AbstractEngine implements Engine {
         if (!pieceSelected.isPresent()) {
             throw new IllegalArgumentException("Can't calculate StepTree for this coordinate:" + coord.toString());
         }
-        return buildTree(coord);
+        return calcTree(coord);
     }
 
     /**

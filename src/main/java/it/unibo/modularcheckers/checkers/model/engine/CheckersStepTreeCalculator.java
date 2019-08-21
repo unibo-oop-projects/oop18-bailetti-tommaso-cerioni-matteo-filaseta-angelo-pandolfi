@@ -10,7 +10,7 @@ import com.google.common.base.Optional;
 import it.unibo.modularcheckers.model.Color;
 import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.Pair;
-import it.unibo.modularcheckers.model.engine.AbstractStepTreeBuilder;
+import it.unibo.modularcheckers.model.engine.AbstractStepTreeCalculator;
 import it.unibo.modularcheckers.model.move.Step;
 import it.unibo.modularcheckers.model.move.StepImpl;
 import it.unibo.modularcheckers.model.move.Tree;
@@ -21,7 +21,7 @@ import it.unibo.modularcheckers.model.piece.Piece;
  * StepTreeBuilder implementation for checkers game, used for generate the Tree
  * of Step.
  */
-public class CheckersStepTreeBuilder extends AbstractStepTreeBuilder {
+public class CheckersStepTreeCalculator extends AbstractStepTreeCalculator {
     private final Color invertedColor;
 
     /**
@@ -29,7 +29,7 @@ public class CheckersStepTreeBuilder extends AbstractStepTreeBuilder {
      * 
      * @param invertedColor the color of the chessboard with the direction inverted.
      */
-    public CheckersStepTreeBuilder(final Color invertedColor) {
+    public CheckersStepTreeCalculator(final Color invertedColor) {
         super();
         this.invertedColor = invertedColor;
     }

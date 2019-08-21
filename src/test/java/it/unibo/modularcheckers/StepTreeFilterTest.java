@@ -9,7 +9,7 @@ import java.util.stream.Collectors;
 
 import org.junit.Test;
 
-import it.unibo.modularcheckers.checkers.model.engine.CheckersStepTreeBuilder;
+import it.unibo.modularcheckers.checkers.model.engine.CheckersStepTreeCalculator;
 import it.unibo.modularcheckers.checkers.model.engine.CheckersStepTreeFilter;
 import it.unibo.modularcheckers.checkers.model.piece.King;
 import it.unibo.modularcheckers.checkers.model.piece.Man;
@@ -18,7 +18,7 @@ import it.unibo.modularcheckers.model.ChessboardImpl;
 import it.unibo.modularcheckers.model.Color;
 import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.Pair;
-import it.unibo.modularcheckers.model.engine.StepTreeBuilder;
+import it.unibo.modularcheckers.model.engine.StepTreeCalculator;
 import it.unibo.modularcheckers.model.engine.StepTreeFilter;
 import it.unibo.modularcheckers.model.move.Step;
 import it.unibo.modularcheckers.model.move.StepImpl;
@@ -32,7 +32,7 @@ import it.unibo.modularcheckers.model.move.TreeImpl;
  */
 public class StepTreeFilterTest {
 
-    private final StepTreeBuilder checkTreeBuilder = new CheckersStepTreeBuilder(Color.BLACK);
+    private final StepTreeCalculator treeCalculator = new CheckersStepTreeCalculator(Color.BLACK);
     private final StepTreeFilter treeFilter = new CheckersStepTreeFilter();
     private final TreeBuilder<Step> builder = new StepTreeBuilderImpl();
 
@@ -207,7 +207,7 @@ public class StepTreeFilterTest {
     private Map<Coordinate, Tree<Step>> unfilteredMap(final Chessboard board) {
         return board.getBlocks().keySet().stream().filter(c -> board.getBlock(c).pieceExists())
                 .filter(c -> board.getBlock(c).getPiece().get().getColor().equals(Color.WHITE))
-                .collect(Collectors.toMap(c -> c, c -> checkTreeBuilder.build(board, c)));
+                .collect(Collectors.toMap(c -> c, c -> treeCalculator.calc(board, c)));
     }
 
     private Map<Coordinate, Tree<Step>> filteredMap(final Chessboard board) {

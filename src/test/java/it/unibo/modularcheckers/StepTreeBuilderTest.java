@@ -4,7 +4,7 @@ import static org.junit.Assert.assertEquals;
 
 import org.junit.Test;
 
-import it.unibo.modularcheckers.checkers.model.engine.CheckersStepTreeBuilder;
+import it.unibo.modularcheckers.checkers.model.engine.CheckersStepTreeCalculator;
 import it.unibo.modularcheckers.checkers.model.piece.King;
 import it.unibo.modularcheckers.checkers.model.piece.Man;
 import it.unibo.modularcheckers.model.Chessboard;
@@ -12,7 +12,7 @@ import it.unibo.modularcheckers.model.ChessboardImpl;
 import it.unibo.modularcheckers.model.Color;
 import it.unibo.modularcheckers.model.Coordinate;
 import it.unibo.modularcheckers.model.Pair;
-import it.unibo.modularcheckers.model.engine.StepTreeBuilder;
+import it.unibo.modularcheckers.model.engine.StepTreeCalculator;
 import it.unibo.modularcheckers.model.move.Step;
 import it.unibo.modularcheckers.model.move.StepImpl;
 import it.unibo.modularcheckers.model.move.StepTreeBuilderImpl;
@@ -22,7 +22,7 @@ import it.unibo.modularcheckers.model.move.TreeBuilder;
 /** Test for StepTreeBuilder. **/
 public class StepTreeBuilderTest {
 
-    private final StepTreeBuilder builder = new CheckersStepTreeBuilder(Color.BLACK);
+    private final StepTreeCalculator calculator = new CheckersStepTreeCalculator(Color.BLACK);
     private final TreeBuilder<Step> treeBuilder = new StepTreeBuilderImpl();
 
     // CHECKSTYLE: MagicNumber OFF
@@ -32,14 +32,14 @@ public class StepTreeBuilderTest {
     public void testSingleManForward() {
         final Chessboard exampleBoard = new ChessboardImpl();
         exampleBoard.getBlock(new Coordinate(2, 0)).setPiece(new Man(Color.WHITE));
-        Tree<Step> resultingTree = builder.build(exampleBoard, new Coordinate(2, 0));
+        Tree<Step> resultingTree = calculator.calc(exampleBoard, new Coordinate(2, 0));
         treeBuilder.startNewTree(new StepImpl(new Coordinate(2, 0)));
         treeBuilder.addValue(new StepImpl(new Coordinate(1, 1)));
         treeBuilder.addValue(new StepImpl(new Coordinate(3, 1)));
         Tree<Step> actualTree = treeBuilder.returnTree();
         assertEquals("Testing white Man normal movements.", resultingTree, actualTree);
         exampleBoard.getBlock(new Coordinate(1, 7)).setPiece(new Man(Color.BLACK));
-        resultingTree = builder.build(exampleBoard, new Coordinate(1, 7));
+        resultingTree = calculator.calc(exampleBoard, new Coordinate(1, 7));
         treeBuilder.startNewTree(new StepImpl(new Coordinate(1, 7)));
         treeBuilder.addValue(new StepImpl(new Coordinate(0, 6)));
         treeBuilder.addValue(new StepImpl(new Coordinate(2, 6)));
@@ -55,13 +55,13 @@ public class StepTreeBuilderTest {
     public void testSingleManForwardBlocked() {
         final Chessboard exampleBoard = new ChessboardImpl();
         exampleBoard.getBlock(new Coordinate(0, 0)).setPiece(new Man(Color.WHITE));
-        Tree<Step> resultingTree = builder.build(exampleBoard, new Coordinate(0, 0));
+        Tree<Step> resultingTree = calculator.calc(exampleBoard, new Coordinate(0, 0));
         treeBuilder.startNewTree(new StepImpl(new Coordinate(0, 0)));
         treeBuilder.addValue(new StepImpl(new Coordinate(1, 1)));
         Tree<Step> actualTree = treeBuilder.returnTree();
         assertEquals("Testing white Man normal movements in the corner.", resultingTree, actualTree);
         exampleBoard.getBlock(new Coordinate(7, 7)).setPiece(new Man(Color.BLACK));
-        resultingTree = builder.build(exampleBoard, new Coordinate(7, 7));
+        resultingTree = calculator.calc(exampleBoard, new Coordinate(7, 7));
         treeBuilder.startNewTree(new StepImpl(new Coordinate(7, 7)));
         treeBuilder.addValue(new StepImpl(new Coordinate(6, 6)));
         actualTree = treeBuilder.returnTree();
@@ -73,7 +73,7 @@ public class StepTreeBuilderTest {
     public void testSimpleKingMovements() {
         final Chessboard exampleBoard = new ChessboardImpl();
         exampleBoard.getBlock(new Coordinate(3, 1)).setPiece(new King(Color.WHITE));
-        Tree<Step> resultingTree = builder.build(exampleBoard, new Coordinate(3, 1));
+        Tree<Step> resultingTree = calculator.calc(exampleBoard, new Coordinate(3, 1));
         treeBuilder.startNewTree(new StepImpl(new Coordinate(3, 1)));
         treeBuilder.addValue(new StepImpl(new Coordinate(2, 2)));
         treeBuilder.addValue(new StepImpl(new Coordinate(4, 2)));
@@ -82,7 +82,7 @@ public class StepTreeBuilderTest {
         Tree<Step> actualTree = treeBuilder.returnTree();
         assertEquals("Testing white King normal movements.", resultingTree, actualTree);
         exampleBoard.getBlock(new Coordinate(5, 5)).setPiece(new King(Color.BLACK));
-        resultingTree = builder.build(exampleBoard, new Coordinate(5, 5));
+        resultingTree = calculator.calc(exampleBoard, new Coordinate(5, 5));
         treeBuilder.startNewTree(new StepImpl(new Coordinate(5, 5)));
         treeBuilder.addValue(new StepImpl(new Coordinate(4, 6)));
         treeBuilder.addValue(new StepImpl(new Coordinate(6, 6)));
@@ -97,14 +97,14 @@ public class StepTreeBuilderTest {
     public void testSimpleKingMovementsBlocked() {
         final Chessboard exampleBoard = new ChessboardImpl();
         exampleBoard.getBlock(new Coordinate(0, 2)).setPiece(new King(Color.WHITE));
-        Tree<Step> resultingTree = builder.build(exampleBoard, new Coordinate(0, 2));
+        Tree<Step> resultingTree = calculator.calc(exampleBoard, new Coordinate(0, 2));
         treeBuilder.startNewTree(new StepImpl(new Coordinate(0, 2)));
         treeBuilder.addValue(new StepImpl(new Coordinate(1, 1)));
         treeBuilder.addValue(new StepImpl(new Coordinate(1, 3)));
         Tree<Step> actualTree = treeBuilder.returnTree();
         assertEquals("Testing white King normal movements in the corner.", resultingTree, actualTree);
         exampleBoard.getBlock(new Coordinate(7, 5)).setPiece(new King(Color.BLACK));
-        resultingTree = builder.build(exampleBoard, new Coordinate(7, 5));
+        resultingTree = calculator.calc(exampleBoard, new Coordinate(7, 5));
         treeBuilder.startNewTree(new StepImpl(new Coordinate(7, 5)));
         treeBuilder.addValue(new StepImpl(new Coordinate(6, 6)));
         treeBuilder.addValue(new StepImpl(new Coordinate(6, 4)));
@@ -118,7 +118,7 @@ public class StepTreeBuilderTest {
         final Chessboard exampleBoard = new ChessboardImpl();
         exampleBoard.getBlock(new Coordinate(2, 0)).setPiece(new Man(Color.WHITE));
         exampleBoard.getBlock(new Coordinate(3, 1)).setPiece(new Man(Color.BLACK));
-        Tree<Step> resultingTree = builder.build(exampleBoard, new Coordinate(2, 0));
+        Tree<Step> resultingTree = calculator.calc(exampleBoard, new Coordinate(2, 0));
         treeBuilder.startNewTree(new StepImpl(new Coordinate(2, 0)));
         treeBuilder.addValue(new StepImpl(new Coordinate(1, 1)));
         treeBuilder.addValue(new StepImpl(new Coordinate(4, 2), new Pair<>(new Coordinate(3, 1), new Man(Color.BLACK))));
@@ -126,7 +126,7 @@ public class StepTreeBuilderTest {
         assertEquals("Testing white Man normal eat move.", resultingTree, actualTree);
         exampleBoard.getBlock(new Coordinate(5, 7)).setPiece(new Man(Color.BLACK));
         exampleBoard.getBlock(new Coordinate(4, 6)).setPiece(new Man(Color.WHITE));
-        resultingTree = builder.build(exampleBoard, new Coordinate(5, 7));
+        resultingTree = calculator.calc(exampleBoard, new Coordinate(5, 7));
         treeBuilder.startNewTree(new StepImpl(new Coordinate(5, 7)));
         treeBuilder.addValue(new StepImpl(new Coordinate(3, 5), new Pair<>(new Coordinate(4, 6), new Man(Color.WHITE))));
         treeBuilder.addValue(new StepImpl(new Coordinate(6, 6)));
@@ -143,7 +143,7 @@ public class StepTreeBuilderTest {
         exampleBoard.getBlock(new Coordinate(1, 1)).setPiece(new Man(Color.BLACK));
         exampleBoard.getBlock(new Coordinate(3, 3)).setPiece(new Man(Color.BLACK));
         exampleBoard.getBlock(new Coordinate(3, 1)).setPiece(new Man(Color.BLACK));
-        Tree<Step> resultingTree = builder.build(exampleBoard, new Coordinate(2, 2));
+        Tree<Step> resultingTree = calculator.calc(exampleBoard, new Coordinate(2, 2));
         treeBuilder.startNewTree(new StepImpl(new Coordinate(2, 2)));
         treeBuilder.addValue(new StepImpl(new Coordinate(0, 4), new Pair<>(new Coordinate(1, 3), new Man(Color.BLACK))));
         treeBuilder.addValue(new StepImpl(new Coordinate(0, 0), new Pair<>(new Coordinate(1, 1), new Man(Color.BLACK))));
@@ -157,7 +157,7 @@ public class StepTreeBuilderTest {
         exampleBoard.getBlock(new Coordinate(1, 1)).setPiece(new Man(Color.WHITE));
         exampleBoard.getBlock(new Coordinate(3, 3)).setPiece(new Man(Color.WHITE));
         exampleBoard.getBlock(new Coordinate(3, 1)).setPiece(new Man(Color.WHITE));
-        resultingTree = builder.build(exampleBoard, new Coordinate(2, 2));
+        resultingTree = calculator.calc(exampleBoard, new Coordinate(2, 2));
         treeBuilder.startNewTree(new StepImpl(new Coordinate(2, 2)));
         treeBuilder.addValue(new StepImpl(new Coordinate(0, 4), new Pair<>(new Coordinate(1, 3), new Man(Color.WHITE))));
         treeBuilder.addValue(new StepImpl(new Coordinate(0, 0), new Pair<>(new Coordinate(1, 1), new Man(Color.WHITE))));
@@ -174,7 +174,7 @@ public class StepTreeBuilderTest {
         exampleBoard.getBlock(new Coordinate(2, 0)).setPiece(new Man(Color.WHITE));
         exampleBoard.getBlock(new Coordinate(3, 1)).setPiece(new Man(Color.BLACK));
         exampleBoard.getBlock(new Coordinate(3, 3)).setPiece(new Man(Color.BLACK));
-        final Tree<Step> resultingTree = builder.build(exampleBoard, new Coordinate(2, 0));
+        final Tree<Step> resultingTree = calculator.calc(exampleBoard, new Coordinate(2, 0));
         treeBuilder.startNewTree(new StepImpl(new Coordinate(2, 0)));
         treeBuilder.addValue(new StepImpl(new Coordinate(4, 2), new Pair<>(new Coordinate(3, 1), new Man(Color.BLACK))));
         treeBuilder.addValue(new StepImpl(new Coordinate(1, 1)));

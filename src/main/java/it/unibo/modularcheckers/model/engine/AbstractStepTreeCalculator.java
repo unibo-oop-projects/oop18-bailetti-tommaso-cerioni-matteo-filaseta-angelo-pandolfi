@@ -10,9 +10,9 @@ import it.unibo.modularcheckers.model.move.Tree;
 import it.unibo.modularcheckers.model.piece.Piece;
 
 /**
- * StepTree abstract implementation.
+ * StepTreeCalculator abstract implementation.
  */
-public abstract class AbstractStepTreeBuilder implements StepTreeBuilder {
+public abstract class AbstractStepTreeCalculator implements StepTreeCalculator {
     private Chessboard chessboard;
     private Block block;
     private Piece piece;
@@ -29,7 +29,7 @@ public abstract class AbstractStepTreeBuilder implements StepTreeBuilder {
      * {@inheritDoc}
      */
     @Override
-    public Tree<Step> build(final Chessboard chessboard, final Coordinate coordinate) {
+    public Tree<Step> calc(final Chessboard chessboard, final Coordinate coordinate) {
         this.chessboard = chessboard;
         this.coordinate = coordinate;
         this.block = chessboard.getBlock(coordinate);
@@ -71,7 +71,7 @@ public abstract class AbstractStepTreeBuilder implements StepTreeBuilder {
     }
 
     /**
-     * Get thecoordinate of the block.
+     * Get the coordinate of the block.
      * 
      * @return the coordinate of the block
      */
