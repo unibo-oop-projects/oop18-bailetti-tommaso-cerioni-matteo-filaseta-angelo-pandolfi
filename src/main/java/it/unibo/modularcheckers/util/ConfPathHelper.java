@@ -8,7 +8,8 @@ import java.io.InputStream;
  */
 public final class ConfPathHelper {
 
-    private static final String FILE_SEPARATOR = System.getProperty("file.separator");
+    // Seems that resource INSIDE Java works with linux-like separators, do not attempt to set Windows file separators.
+    private static final String FILE_SEPARATOR = "/";
 
     private static final String BASE_DIR = "gameData";
     private static final String CHECKERS_SERIALIZED = "checkersBoard";

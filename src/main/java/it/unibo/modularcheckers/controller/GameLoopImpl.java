@@ -115,13 +115,13 @@ public class GameLoopImpl implements GameLoop, GameTableViewObservable {
     @Override
     public void makeStepChosen(final Coordinate whereToMove) {
         // Check if the piece was previously selected.
-        if (this.pieceSelected.isEmpty()) {
+        if (!this.pieceSelected.isPresent()) {
             throw new IllegalStateException("No piece selected!");
         }
         Tree<Step> selectedPieceStepTree = this.getEngine().getStepTreeFromCoord(pieceSelected.get()).get();
         final Optional<Step> stepFound = selectedPieceStepTree.getFirstChildren().stream()
                 .filter(s -> s.getCoordinate().equals(whereToMove)).findFirst();
-        if (stepFound.isEmpty()) {
+        if (!stepFound.isPresent()) {
             throw new NoSuchElementException("No steps available for the coordinate: " + whereToMove.toString());
         }
         // Execute the step StepFound.
